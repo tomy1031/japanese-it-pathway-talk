@@ -23,7 +23,7 @@ NARRATION = {
     'y2_4': dict(show='You also learn Japanese business customs, and how IT work really gets done.', say='You also learn Japanese business customs, and how I.T. work really gets done.'),
     'y2_5': dict(show='E-learning built for Japanese IT workplaces makes it fun, with games, manga and real conversations.',
                  say='E-learning built for Japanese I.T. workplaces makes it fun, with games, manga, and real conversations.'),
-    'y2_life': dict(show='You even practice daily life in Japan, like buying a commuter pass.'),
+    'y2_life': dict(show='You even practice life in Japan, like buying a pass to ride the train to work.'),
     'y2_6': dict(show='Not just IT. Japanese IT.', say='Not just I.T. Japanese I.T.'),
     # 03 internship
     'in_1': dict(show='Then comes the internship: real work for real Japanese companies.'),

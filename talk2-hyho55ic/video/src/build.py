@@ -124,26 +124,28 @@ SCENES = [
     ]),
     dict(id='s2', kicker='Year 2 · IT', title='IT, the Japanese Way', items=[
         N('y2_1', [vid(SG, 9.0)]),
-        RS('r_ai', AI, 0.0, 9.0, [(0.0, 5.4, '勉強しているのはあなたですか？それともAIですか？', 'Who is doing the studying: you, or AI?'),
-                                  (5.9, 7.3, '私です！', 'Me!'), (7.9, 9.0, '素晴らしい！', 'Excellent!')],
-           lower=('Year 2 · AI class', 'Who does the learning?')),
+        # the class plays with no captions: a translation would make it sound easier than it is
+        RS('r_ai', AI, 0.0, 9.0, [], lower=('Year 2 · AI class', 'Taught in Japanese')),
         N('y2_3', [vid(AI, 6.0)], emph='The star of your learning\\Nis {c}you.{w}', extra=0.6),
         N('y2_4', [vid(SG, 2.0)], panel=('Japanese work style', ['Business customs & manners', 'Hō-Ren-Sō: report, inform, consult', 'How IT projects run']), extra=0.4),
         RS('r_nuance', SG, 0.0, 7.8, [(0.0, 4.9, '「アップロードは不要」というのは…', '“No upload needed” means…'),
                                       (4.9, 7.8, '「いらないんですか」と聞いています', 'they’re asking: “So it isn’t needed?”')],
            lower=('Business Japanese', 'Every word matters')),
-        N('y2_5', [vid(EK, 19.0), vid(EG, 7.4, crop=(0.27, 0.0, 0.70)), vid(EA, 5.0, crop=(0.13, 0.0, 0.74))],
-          tags=['Game · 空気読み', 'Manga · 連絡', 'Report memo · 報告メモ'], extra=0.4),
+        N('y2_5', [vid(EK, 19.0), vid(EG, 7.4, crop=(0.27, 0.0, 0.70))],
+          tags=['Game · Reading the air — Japanese culture', 'Manga · Keeping your team informed'], tag_size=52, extra=0.4),
         # the app shows his words in Japanese (with furigana) in its own box, so only English here, just above that box
         RS('r_mat1', EM, 2.2, 6.2, [(2.28, 8.32, '', 'Hello, I’m Matsui, the CEO. Thank you for researching my company.')],
            shots=[vid(EM, 3.3)], cap_y=780, lower=('E-learning · AI talk', 'Talk with CEO Matsui')),
         RS('r_mat2', EM, 10.7, 4.4, [(10.76, 14.98, '', 'You saw our website. What do you like about NEXT MAKE?')], cap_y=780),
+        # the report memo (the task) and then the meeting where it is reported, together
+        HOLD('memo', 3.2, [vid(EA, 4.0, crop=(0.13, 0.0, 0.74))],
+             cap='Today’s report: yesterday, progress, today’s plan, and a problem.',
+             lower=('E-learning · Online meeting', 'Morning report · 朝礼')),
         RS('r_asa1', EA, 8.5, 6.0, [(8.6, 14.36, 'おはよう ございます。木曜日の 朝礼を 始めます。まず、わたしから。',
-                                     'Good morning. Let’s start Thursday’s meeting. I’ll go first.')],
-           crop=MEET, lower=('E-learning · Online meeting', 'Morning report · 朝礼')),
+                                     'Good morning. Let’s start Thursday’s meeting. I’ll go first.')], crop=MEET),
         RS('r_asa2', EA, 23.0, 4.3, [(23.06, 27.2, '今、決済バックエンドの 進捗は 90%です。', 'The payment backend is now 90% done.')], crop=MEET),
         N('y2_life', [vid(EQ, 22.6, amb=-12), vid(EQ, 30.6, amb=-12), vid(EQ, 34.4, amb=-12)],
-          lower=('NEXMAX IT QUEST', 'Daily life in Japan'), extra=0.4),
+          lower=('NEXMAX IT QUEST', 'Riding the train in Japan'), extra=0.4),
         N('y2_6', [vid(SG, 4.5)], emph='Not just IT.\\N{c}Japanese IT.{w}', extra=0.8),
     ]),
     dict(id='s3', kicker='Internship', title='Real Work, Real Clients', items=[
@@ -504,13 +506,19 @@ def titles():
                 txt, acc = parse_accent(it['emph'])
                 d.statement(it['a0'] - 0.1, s1 - 0.05, txt, acc, size=it.get('size', 150), kicker=it.get('kicker'), dim=it.get('dim', 0x3A))
                 continue
+            if it['kind'] == 'h':
+                if it.get('cap'):
+                    d.caption(it['a0'], it['a1'] + 0.2, it['cap'], size=70)
+                if it.get('lower'):
+                    d.lower_third(max(it['a0'] + 0.2, busy_until), s1 - 0.2, *it['lower'])
+                continue
             if it.get('nocap') or it['kind'] != 'n':
                 continue
             show = NARRATION[it['key']]['show']
             big = measure(show, 76, 'SemiBold') > 2 * 1470
             d.caption(it['a0'] - 0.05, it['a1'] + 0.25, show, size=66 if big else 76)
             if it.get('tags'):
-                d.tags(it['a0'], it['a1'], s1 - 0.1, it['tags'])
+                d.tags(it['a0'], it['a1'], s1 - 0.1, it['tags'], size=it.get('tag_size', 60))
             if it.get('lower'):
                 la = max(it['a0'] + 0.3, busy_until)
                 d.lower_third(la, s1 - 0.2, *it['lower'])
