@@ -105,8 +105,8 @@ SCENES = [
         RS('r_hello', HJ, 0.0, 5.4, [(0.0, 2.2, '', 'So, let’s repeat together.'), (3.9, 5.4, 'こんにちは。', 'Hello.')],
            shots=[vid(HJ, 46.0)], audio=HJ_VOICE, duck=-9, extra=0.2),
         N('o1', [vid(KK, 2.0)]),
-        HOLD('title', 3.4, [img(P(8), 'out')], emph='Two Years.\\N{c}One Journey.{w}', kicker='Japanese IT Pathway Program', size=140),
-        N('o2', [img(P(2), 'in', fy=0.62)], panel=('Your two years', ['Year 1 · Japanese', 'Year 2 · IT in Japanese', 'Internship', 'Career in Japan']), extra=1.4),
+        HOLD('title', 3.4, [img(CADT_DONE, 'out', fy=0.5)], emph='Two Years.\\N{c}One Journey.{w}', kicker='Japanese IT Pathway Program', size=140),
+        N('o2', [img(CADT_DONE, 'left', fy=0.55)], panel=('Your two years', ['Year 1 · Japanese', 'Year 2 · IT in Japanese', 'Internship', 'Career in Japan']), extra=1.4),
     ]),
     dict(id='s1', kicker='Year 1 · Japanese', title='Japanese, From Zero', items=[
         N('y1_1', [vid(HJ, 28.4)]),
@@ -159,13 +159,13 @@ SCENES = [
     ]),
     dict(id='s4', kicker='Along the way', title='Meet Japan, Make Friends', items=[
         RS('r_undokai', U1, 0.0, 4.2, [(0.0, 2.3, '', 'One, two, three… Undokai!')]),
-        N('ev_1', [vid(U2, 0.5, amb=-17), img(P(15), 'in'), img(P(16), 'left')]),
-        N('ev_2', [img(P(42), 'in'), img(P(40), 'right'), img(P(34), 'in'), vid(KD, 12.0, amb=-15)]),
+        N('ev_1', [vid(U2, 0.5, amb=-17), img(P(15), 'in', zoom=1.15), img(P(16), 'left', zoom=1.15)]),
+        N('ev_2', [img(P(42), 'in'), img(P(40), 'right', zoom=1.15), img(P(34), 'in'), vid(KD, 12.0, amb=-15)]),
         N('ev_3', [img(P(38), 'out')], emph='The fastest way to learn a language?\\N{c}Make friends.{w}', extra=0.8),
     ]),
     dict(id='s5', kicker='Your future', title='Worth Every Step', items=[
         N('fu_1', [img(TOKYO, 'in')]),
-        N('fu_2', [img(CEO1, 'in'), img(CEO2, 'in'), img(P(44), 'in')]),
+        N('fu_2', [img(CEO2, 'in'), img(P(44), 'in')]),
         N('fu_3', [vid(KK, 24.0), vid(YM, 26.0)]),
         N('fu_4', [img(FUJI, 'in')], emph='But Japan is\\N{c}worth it.{w}', dim=0x88, extra=1.0),
         N('fu_5', [img(CADT_DONE, 'out', fy=0.45)], emph='Two years that\\N{c}change your life.{w}', extra=0.8),
@@ -236,6 +236,11 @@ def still(src, opts):
     if os.path.exists(out):
         return out
     im = load_picture(src)
+    z = opts.get('zoom')
+    if z:
+        w, h = im.size
+        cw, ch = round(w / z), round(h / z)
+        im = im.crop(((w - cw) // 2, (h - ch) // 2, (w - cw) // 2 + cw, (h - ch) // 2 + ch))
     BW, BH = 2880, 1620
     w, h = im.size
     if w / h >= 1.3:
