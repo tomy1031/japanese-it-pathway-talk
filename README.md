@@ -24,6 +24,18 @@ CADTの学生向けキャリアトークのスライド（HTML）と、紹介動
 - イラストは `img/<名前>.jpg`（なければ `.png`）を自動で読みます。まだないものは薄い仮画像が出ます。作成指示は `img/_codex/PROMPTS.md`。
 - `ask/` スマホ用の質問フォーム、`live/` ダッシュボード単体ページと共通部品（`config.js`, `live.js`, `live.css`）。
 
+### 36枚目の映像（`talk2-hyho55ic/video/jitp_highlights.mp4`、約4分）
+- 第1回の紹介動画を「もう一歩掘り下げる」映像。デザインは第1回と同じ（実写・暗めの色調・白い字幕・番号つき章タイトル・コーラル色の強調・NEXT MAKEロゴ・同じエンドカード）で、スライドとはあえてテイストを変えています。
+- 流れ: オープニング「Two Years. One Journey.」→ 01 1年目・日本語（英語での説明、読む・書く・聞く、アプリ、目標JLPT N3）→ 02 2年目・IT（AIの使い方、日本の商慣習と仕事の進め方、eラーニングの実際の画面：空気読み〜IT業界編〜・まんが「連絡」・報告メモ・AI松井社長と話そう・朝礼ミーティング・NEXMAX IT QUEST の定期券、「Not just IT. Japanese IT.」）→ 03 インターン → 04 運動会・交流イベント（「The fastest way to learn a language? Make friends.」）→ 05 就職・まとめ（「Two years that change your life.」「Let's begin the journey, together.」）。
+- 授業・音読・インターンのレビュー・eラーニング（松井社長、朝礼のヘンディさん）など、素材そのものの音声が流れる場面は日本語＋英語の字幕つき。
+- 作り直し: `talk2-hyho55ic/video/src/` で `python3 build.py`（ffmpeg（libass入り）と python3 の numpy・pillow・fonttools が必要。`--plan` で尺だけ確認、`--remix` で映像を作り直さず字幕と音だけやり直し）。
+  - 言葉（ナレーションと字幕）: `story.py`。場面・写真・実音声・強調文・パネル: `build.py` の `SCENES`。
+  - ナレーション: Kokoro TTS（オープンモデル、声 am_michael）。文を変えたら `python3 tts.py <キー>`（`pip install kokoro-onnx soundfile` とモデル2ファイルが必要。手順は `tts.py` の先頭）。WAVはコミット済みなので、文を変えなければ不要。第1回と同じ Gemini の声（Charon）にしたい場合は `narration/<キー>.wav` を差し替えて `build.py` を実行。
+  - 素材: `it-talk-2-movie-src/` の動画・写真と、同じフォルダのPowerPoint内の写真（ビルド時に直接読み込み）。N3合格証の氏名・生年月日はぼかしています。
+  - eラーニングの画面: `it-talk-2-movie-src/eラーニング/`（nexmax-academy と NEXMAX IT QUEST を実際に動かして、音声ごと録画したもの）。録り直し方は `video/src/elearning/README.md`。朝礼ミーティングの「あなた」のカメラは、いただいた画像（`video/src/elearning/camera.png`。Zoomの上下のバーを除いて16:9に整えたもの）です。
+  - エンドカード: `cards/final.html` を編集して `node render_card.js`。
+  - BGM: GT-K「Recollections」（OpenTracks〈旧DOVA-SYNDROME〉、https://opentracks.com/bgm/detail/3312 ）。音源ファイル単体の再配布はできない規約のため git には入れていません。作り直すときは上のページからダウンロードして `video/src/music/Recollections.mp3` に置いてください。エンドカードに「BGM: “Recollections” by GT-K (OpenTracks)」と表記。写真2枚は Wikimedia Commons（富士山: Supanut Arunoprayote, CC BY 4.0／東京の夜景: Syced, CC0。`photos/CREDITS.md`）。日本語字幕のフォントは Noto Sans JP（SIL OFL）を常用漢字程度に絞ったもの。
+
 ### 終了後アンケート（`survey/`）
 - 39枚目（アンケート用QR＋回答数がリアルタイムで増える）と40枚目（お礼。小さいQRつき）から、スマホで1分のアンケートに答えてもらいます。
 - 質問: 学年、役立ち度(1-5)、役立った内容(最大2つ)、日本で働くことへの関心(1-5)、関心の変化、体験授業に参加したいか、第3回で聞きたいこと、質問・感想、（任意）連絡先。
