@@ -71,6 +71,7 @@ EK, EQ = E('空気読み_IT業界編.mp4'), E('ITQuest_定期券.mp4')
 MEET = (0.232, 0.014, 0.75)   # the meeting part of the academy page (video tiles and report cards)
 P = lambda n: ('pptx', n)            # picture n of the PowerPoint (ppt/media/image<n>.*)
 FUJI, TOKYO = f'{SRC}/photos/fuji_chureito.jpg', f'{SRC}/photos/tokyo_night.jpg'   # Wikimedia Commons, see photos/CREDITS.md
+CADT_DONE = f'{SRC}/photos/cadt_completion_2026.jpg'   # CADT Japanese Language Completion Ceremony, Jan 2026 (from the Talk 1 film)
 FINAL = f'{SRC}/cards/final.png'
 HJ_VOICE = f'{SRC}/voice/hajimete_voice.flac'   # the trial-class clip without its added music (voice/README.md)
 # parts of a picture to soften (personal details on a certificate)
@@ -125,7 +126,7 @@ SCENES = [
     dict(id='s2', kicker='Year 2 · IT', title='IT, the Japanese Way', items=[
         N('y2_1', [vid(SG, 9.0)]),
         # the class plays with no captions: a translation would make it sound easier than it is
-        RS('r_ai', AI, 0.0, 9.0, [], lower=('Year 2 · AI class', 'Taught in Japanese')),
+        RS('r_ai', AI, 0.0, 9.0, [], lower=('Year 2 · IT class', 'Working with AI')),
         N('y2_3', [vid(AI, 6.0)], emph='The star of your learning\\Nis {c}you.{w}', extra=0.6),
         N('y2_4', [vid(SG, 2.0)], panel=('Japanese work style', ['Business customs & manners', 'Hō-Ren-Sō: report, inform, consult', 'How IT projects run']), extra=0.4),
         RS('r_nuance', SG, 0.0, 7.8, [(0.0, 4.9, '「アップロードは不要」というのは…', '“No upload needed” means…'),
@@ -167,7 +168,7 @@ SCENES = [
         N('fu_2', [img(CEO1, 'in'), img(CEO2, 'in'), img(P(44), 'in')]),
         N('fu_3', [vid(KK, 24.0), vid(YM, 26.0)]),
         N('fu_4', [img(FUJI, 'in')], emph='But Japan is\\N{c}worth it.{w}', dim=0x88, extra=1.0),
-        N('fu_5', [img(P(7), 'out')], emph='Two years that\\N{c}change your life.{w}', extra=0.8),
+        N('fu_5', [img(CADT_DONE, 'out', fy=0.45)], emph='Two years that\\N{c}change your life.{w}', extra=0.8),
         N('fu_6', [img(FINAL, 'slow')], nocap=True, hold=6.0, final=True),
     ]),
 ]
