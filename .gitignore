@@ -20,3 +20,12 @@ private/
 # the session 2 deck plays this highlight video (rebuilt by talk2-*/video/src/build.js)
 !talk2-7j03sod5/video/jitp_highlights.mp4
 !talk2-hyho55ic/video/jitp_highlights.mp4
+# screen recordings of the e-learning used in that video (source material)
+!talk2-hyho55ic/it-talk-2-movie-src/eラーニング/*.mp4
+# rebuildable frames, shots and audio of the talk2-hyho55ic film
+talk2-hyho55ic/video/src/build/
+# OpenTracks (DOVA-SYNDROME) music may not be redistributed on its own (download it again, see README)
+talk2-hyho55ic/video/src/music/
+
+# python caches
+__pycache__/
