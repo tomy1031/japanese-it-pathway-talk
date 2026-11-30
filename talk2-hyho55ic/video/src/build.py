@@ -72,6 +72,7 @@ MEET = (0.232, 0.014, 0.75)   # the meeting part of the academy page (video tile
 P = lambda n: ('pptx', n)            # picture n of the PowerPoint (ppt/media/image<n>.*)
 FUJI, TOKYO = f'{SRC}/photos/fuji_chureito.jpg', f'{SRC}/photos/tokyo_night.jpg'   # Wikimedia Commons, see photos/CREDITS.md
 FINAL = f'{SRC}/cards/final.png'
+HJ_VOICE = f'{SRC}/voice/hajimete_voice.flac'   # the trial-class clip without its added music (voice/README.md)
 # parts of a picture to soften (personal details on a certificate)
 SOFTEN = {('pptx', 24): [(392, 768, 610, 846)]}
 # clips to crop before use (x, y, width as parts of the frame): the trial-class clip has an app watermark bottom right
@@ -101,7 +102,7 @@ def HOLD(key, dur, shots, **o):
 SCENES = [
     dict(id='s0', chapter=False, items=[
         RS('r_hello', HJ, 0.0, 5.4, [(0.0, 2.2, '', 'So, let’s repeat together.'), (3.9, 5.4, 'こんにちは。', 'Hello.')],
-           shots=[vid(HJ, 46.0)], extra=0.2),
+           shots=[vid(HJ, 46.0)], audio=HJ_VOICE, duck=-9, extra=0.2),
         N('o1', [vid(KK, 2.0)]),
         HOLD('title', 3.4, [img(P(8), 'out')], emph='Two Years.\\N{c}One Journey.{w}', kicker='Japanese IT Pathway Program', size=140),
         N('o2', [img(P(2), 'in', fy=0.62)], panel=('Your two years', ['Year 1 · Japanese', 'Year 2 · IT in Japanese', 'Internship', 'Career in Japan']), extra=1.4),
@@ -110,7 +111,7 @@ SCENES = [
         N('y1_1', [vid(HJ, 28.4)]),
         N('y1_2', [vid(KI, 63.0)]),
         RS('r_explain', HJ, 36.1, 9.4, [(36.2, 40.1, '', '“Student of CADT.” “CADT’s student.”'),
-                                        (41.1, 45.4, 'CADTの学生です。', 'I’m a CADT student.')],
+                                        (41.1, 45.4, 'CADTの学生です。', 'I’m a CADT student.')], audio=HJ_VOICE,
            lower=('In class', 'Explained in English')),
         N('y1_3', [vid(YM, 1.5), vid(KK, 12.0), vid(KI, 26.0)], tags=['Read · 読む', 'Write · 書く', 'Listen · 聞く']),
         RS('r_listen', KI, 4.0, 7.0, [(4.0, 11.0, '会社で男の人と女の人が話しています。', 'At a company, a man and a woman are talking.')],
@@ -418,7 +419,7 @@ def build_sound():
             if it['kind'] == 'n':
                 x = read_audio(f"{SRC}/narration/{it['key']}.wav")
             elif it['kind'] == 'r':
-                x = read_audio(it['clip'], it['ss'], it['dur'], 'highpass=f=90,afftdn=nf=-28')
+                x = read_audio(it.get('audio') or it['clip'], it['ss'], it['dur'], 'highpass=f=90,afftdn=nf=-28')
                 fades(x, 0.12, 0.35)
             else:
                 continue
@@ -442,7 +443,7 @@ def build_sound():
     for sc in SCENES:
         for it in sc['items']:
             if it['kind'] in 'nr':
-                lo = 10 ** ((-13 if it['kind'] == 'n' else -17) / 20)
+                lo = 10 ** (it.get('duck', -13 if it['kind'] == 'n' else -17) / 20)
                 nxt = next((x for x in sc['items'] if x['a0'] > it['a0']), None)
                 end = it['a1'] + 0.35
                 if nxt is not None and nxt['kind'] in 'nr' and nxt['a0'] - it['a1'] < 1.3:
@@ -453,7 +454,7 @@ def build_sound():
     c = np.concatenate([[0.0], np.cumsum(np.pad(env.astype(np.float64), (k // 2, k - k // 2), mode='edge'))])
     env = ((c[k:k + n] - c[:n]) / k).astype(np.float32)
     t = np.arange(n) / SR
-    env *= np.clip(t / 1.2, 0, 1) * np.clip((TOTAL - t) / 3.2, 0, 1)
+    env *= np.clip(t / 0.4, 0, 1) * np.clip((TOTAL - t) / 3.2, 0, 1)   # the music is there from the first frame
     mus *= (0.42 * env)[:, None]
     out = mus + voice[:, None] + amb[:, None]
     write_wav(f'{BUILD}/audio/voice.wav', voice)

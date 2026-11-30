@@ -34,6 +34,7 @@ CADTの学生向けキャリアトークのスライド（HTML）と、紹介動
   - 素材: `it-talk-2-movie-src/` の動画・写真と、同じフォルダのPowerPoint内の写真（ビルド時に直接読み込み）。N3合格証の氏名・生年月日はぼかしています。
   - eラーニングの画面: `it-talk-2-movie-src/eラーニング/`（nexmax-academy と NEXMAX IT QUEST を実際に動かして、音声ごと録画したもの）。録り直し方は `video/src/elearning/README.md`。朝礼ミーティングの「あなた」のカメラは、いただいた画像（`video/src/elearning/camera.png`。Zoomの上下のバーを除いて16:9に整えたもの）です。
   - エンドカード: `cards/final.html` を編集して `node render_card.js`。
+  - `はじめての日本語.MOV` には編集アプリで入れた音楽が入っているため、その場面は声だけを取り出した音（`video/src/voice/hajimete_voice.flac`、Demucs で分離）を使っています。BGM は映像の最初から流れます。
   - BGM: GT-K「Recollections」（OpenTracks〈旧DOVA-SYNDROME〉、https://opentracks.com/bgm/detail/3312 ）。音源ファイル単体の再配布はできない規約のため git には入れていません。作り直すときは上のページからダウンロードして `video/src/music/Recollections.mp3` に置いてください。エンドカードに「BGM: “Recollections” by GT-K (OpenTracks)」と表記。写真2枚は Wikimedia Commons（富士山: Supanut Arunoprayote, CC BY 4.0／東京の夜景: Syced, CC0。`photos/CREDITS.md`）。日本語字幕のフォントは Noto Sans JP（SIL OFL）を常用漢字程度に絞ったもの。
 
 ### 終了後アンケート（`survey/`）
