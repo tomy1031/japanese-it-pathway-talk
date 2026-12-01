@@ -279,7 +279,12 @@
     $('.lq-btn.stats').addEventListener('click', () => el.classList.toggle('stats-open'));
     $('.lq-btn.retry').addEventListener('click', retry);
     $('.lq-btn.demo').addEventListener('click', toggleDemo);
-    el.querySelectorAll('.lq-card').forEach(card => card.addEventListener('click', () => { focusKey = card.dataset.k; el.classList.add('focus-on'); draw(); }));
+    el.querySelectorAll('.lq-card').forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target.closest('.lq-list')) return;
+        focusKey = card.dataset.k; el.classList.add('focus-on'); draw();
+      });
+    });
     const closeFocus = () => { focusKey = null; el.classList.remove('focus-on'); };
     $('.lq-focus').addEventListener('click', closeFocus);
     addEventListener('keydown', e => { if (e.key === 'Escape' && focusKey) { e.stopPropagation(); closeFocus(); } }, true);
@@ -329,7 +334,7 @@
         lastCount[c.key] = n;
         card.querySelector('.lq-bar i').style.width = (n / max * 100) + '%';
         card.classList.toggle('empty', n === 0);
-        items.slice(0, 5).forEach((r, i) => {
+        items.slice(0, 80).forEach((r, i) => {
           live.add(r.id);
           let d = nodes.get(r.id);
           if (!d) { d = qNode(r); if (started && activeMap().size && el._drawn) d.classList.add('new'); nodes.set(r.id, d); }
@@ -338,7 +343,7 @@
         });
         [...list.children].forEach(ch => { if (!live.has(ch.dataset.id)) ch.remove(); });
         const more = card.querySelector('.lq-more');
-        more.hidden = n <= 5; more.textContent = '+' + (n - 5) + ' more';
+        if (more) more.hidden = true;
       });
       for (const id of [...nodes.keys()]) if (!live.has(id)) nodes.delete(id);
 

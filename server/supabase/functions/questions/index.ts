@@ -46,10 +46,12 @@ export const CATEGORIES: Record<string, string> = {
 
 export const EXPECTED_QUESTIONS: Record<string, string> = {
   c1: "CRITICAL - Budget / cost: asks how much budget or money is available to build and run this system (or hardware/tablet budget).",
-  c2: "CRITICAL - Deadline / development time: asks when the mall opens, the launch deadline, or how many weeks/months we have to build it.",
+  c2: "CRITICAL - Deadline / development time: asks when the mall opens, the launch deadline, or how many weeks/months we have to build it (3 months).",
   c3: "CRITICAL - Internet / Wi-Fi / mobile signal: asks about network speed, mall Wi-Fi congestion on opening days (many smartphone-heavy university students nearby), indoor mobile signal strength, or offline/low-bandwidth conditions.",
   c4: "CRITICAL - Usage frequency / single-purpose vs multi-purpose: asks how often customers visit the mall, who the visitors are, or whether visitors will use this app for other things (points, coupons, parking) or ONLY for restaurant waiting lists.",
   c5: "CRITICAL - Multi-restaurant count & staff devices: asks how many restaurants will use it, what device restaurant staff use (tablets vs own smartphones), or how each restaurant manages only its own queue.",
+  c6: "CRITICAL - Existing messaging/social apps: asks which smartphone apps (like Telegram, Messenger, Facebook) Cambodian visitors and staff already use every day.",
+  c7: "CRITICAL - Per-shop differences & Store Master rules: asks whether all 15 restaurants share the same waiting-list rules or need different seat options/questions per shop.",
   o1: "Expected - Underlying business goal / KPI: asks why long restaurant lines hurt the mall (e.g. visitors getting tired and going home vs shopping while waiting) or how success is measured.",
   o2: "Expected - Languages: asks which languages are needed (Khmer, English, Japanese, Chinese, etc.).",
   o3: "Expected - Queue check-in inputs / seat options: asks what guest info is collected when joining the line (party size, adults/children, table vs counter, baby chair, stroller, special requests).",
@@ -60,7 +62,16 @@ export const EXPECTED_QUESTIONS: Record<string, string> = {
   o8: "Expected - Joining multiple queues / ghost bookings: asks whether one visitor can join many restaurant queues at once or how fake/duplicate bookings are prevented.",
   o9: "Expected - Personal info & customer privacy: asks whether customer phone numbers, names, or member accounts need to be collected, or how each restaurant's customer list is kept private.",
   o10: "Expected - Staff turnover & onboarding: asks how new part-time restaurant staff start using the system or how permissions are removed when staff leave.",
-  none: "None of the above: asks about something else not covered by c1-c5 or o1-o10, or is off-topic.",
+  o11: "Expected - Live queue position / estimated wait time: asks whether visitors can see how many groups are ahead of them or estimated waiting minutes.",
+  o12: "Expected - Self-cancel or edit party size: asks whether visitors can cancel their own ticket or change their party size after joining.",
+  o13: "Expected - Peak traffic / concurrent users: asks how many visitors or concurrent requests are expected on busy weekends.",
+  o14: "Expected - Analytics & reports: asks whether mall management wants statistics, peak-hour data, or wait-time reports.",
+  o15: "Expected - Operating hours & daily reset: asks about restaurant operating hours, pausing intake when sold out, or auto-clearing queues overnight.",
+  o16: "Expected - Same-day walk-in vs advance reservation: asks whether this is only for same-day walk-in queues or also future date/time table reservations.",
+  o17: "Expected - QR placement & visitor guidance: asks where QR codes are placed at the mall and how visitors learn how to scan/use it.",
+  o18: "Expected - Monthly hosting & maintenance cost: asks about ongoing monthly server/cloud costs or post-launch maintenance budget.",
+  o19: "Expected - Outage / battery / fallback handling: asks what happens if the internet drops briefly or a staff phone battery dies.",
+  none: "None of the above: asks about something else not covered by c1-c7 or o1-o19, or is off-topic.",
 };
 
 const QUESTIONS = {
@@ -88,7 +99,7 @@ const QUESTIONS = {
     criteria: [
       "Surface: asks about a small UI detail (a colour, a font, a button) without asking about needs or constraints.",
       "Clarifies: asks the client to clarify one requirement (which feature, which language, how many restaurants).",
-      "Context: asks about real-world constraints or user situation (budget, 2-month deadline, weak mall Wi-Fi, visit frequency, how staff operate).",
+      "Context: asks about real-world constraints or user situation (budget, 3-month deadline, weak mall Wi-Fi, visit frequency, existing apps like Telegram, how staff operate).",
       "Goal: asks about the client's underlying business goal, questions whether a standalone app is needed, or asks how success will be judged.",
     ],
   },

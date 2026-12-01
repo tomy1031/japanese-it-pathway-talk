@@ -341,11 +341,14 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .pcard p{font-size:21px;line-height:1.35;color:var(--muted);margin:0 8px;font-weight:600}
 .pbadge{position:absolute;top:-26px;left:50%;transform:translateX(-50%);padding:10px 22px;border-radius:99px;color:#fff;font-weight:800;font-size:22px;display:inline-flex;gap:8px;align-items:center;white-space:nowrap;box-shadow:0 10px 24px rgba(20,33,61,.2)}
 .pbadge.ai{background:var(--grad2)}.pbadge.you{background:var(--grad)}
-.pbadge .icon{font-size:24px;color:#fff}
+.pbadge.duo-l{left:29%;padding:9px 15px;font-size:19px}
+.pbadge.duo-r{left:72%;padding:9px 15px;font-size:19px}
+.pbadge .icon{font-size:22px;color:#fff}
 .pbadge.run{animation:badgein .7s var(--ease) var(--d,0s) both}
 @keyframes badgein{from{opacity:0;transform:translate(-50%,-36px) scale(.6)}to{opacity:1;transform:translate(-50%,0)}}
 .pcard:has(.ai.shown){background:#F2F6FF;border-color:#C9DAFF}
 .pcard:has(.you.shown){background:#FFF4F6;border-color:#FFC2CF;transform:translateY(-16px);box-shadow:0 28px 64px rgba(255,77,109,.22)}
+.pcard:has(.ai.shown):has(.you.shown){background:linear-gradient(135deg,#F2F6FF 0%,#FFF4F6 100%);border-color:#C7B8FF;transform:translateY(-16px);box-shadow:0 28px 64px rgba(124,92,255,.20)}
 
 /* Slide 11: Iceberg (Talk 1 Hidden #21) */
 .jword{display:inline-flex;align-items:baseline;gap:18px;margin-top:34px;padding:18px 30px;border-radius:24px;background:#fff;box-shadow:0 18px 44px rgba(20,33,61,.11);border:1px solid var(--line)}
@@ -354,10 +357,10 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .jword .en{font-size:23px;color:var(--muted);font-weight:600}
 .berg{position:absolute;left:1010px;top:110px;width:810px;height:900px;z-index:5}
 .berg-svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 30px 50px rgba(28,63,143,.24))}
-.said{position:absolute;left:125px;top:0;width:560px;text-align:center;font-weight:800;font-size:33px;color:var(--ink);background:#fff;border-radius:22px;padding:16px 22px;box-shadow:0 14px 34px rgba(20,33,61,.16)}
+.said{position:absolute;left:75px;top:0;width:660px;text-align:center;font-weight:800;font-size:30px;color:var(--ink);background:#fff;border-radius:22px;padding:16px 22px;box-shadow:0 14px 34px rgba(20,33,61,.16)}
 .said small{display:block;font-size:17px;letter-spacing:.2em;color:var(--sky);margin-bottom:4px}
 .want-h{position:absolute;left:0;right:0;top:372px;text-align:center;font-weight:800;font-size:22px;letter-spacing:.2em;color:#fff}
-.want{position:absolute;left:185px;width:440px;text-align:center;padding:16px 20px;border-radius:99px;background:rgba(255,255,255,.95);font-weight:800;font-size:29px;color:#1C3F8F;box-shadow:0 10px 26px rgba(10,30,80,.25)}
+.want{position:absolute;left:140px;width:530px;text-align:center;padding:16px 22px;border-radius:99px;background:rgba(255,255,255,.95);font-weight:800;font-size:27px;color:#1C3F8F;box-shadow:0 10px 26px rgba(10,30,80,.25)}
 .jq-pill{position:absolute;left:130px;top:810px;display:flex;align-items:center;gap:16px;white-space:nowrap;padding:20px 40px;border-radius:99px;background:var(--grad);color:#fff;font-weight:800;font-size:44px;box-shadow:0 24px 60px rgba(255,77,109,.38);z-index:6}
 .jq-pill small{font-size:25px;font-weight:600;opacity:.92}
 .jq-pill .star{color:#FFE27A}
@@ -433,9 +436,12 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .qr-brief{margin-top:26px;padding:24px 30px;font-size:27px;line-height:1.42;font-weight:700;color:var(--ink)}
 .qr-brief small{display:block;font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:8px}
 .qr-count{position:absolute;left:130px;top:560px;z-index:5}
-.timer{position:absolute;left:130px;top:760px;display:inline-flex;align-items:center;gap:22px;padding:18px 26px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:0 16px 40px rgba(20,33,61,.08);z-index:5}
-.timer button{appearance:none;border:0;border-radius:99px;padding:16px 28px;background:var(--grad);color:#fff;font:800 24px var(--font);cursor:pointer;box-shadow:0 12px 26px rgba(255,77,109,.3)}
-.timer .clock{font:800 54px var(--mono);letter-spacing:-.03em;min-width:170px;text-align:center}
+.timer{position:absolute;left:130px;top:760px;display:inline-flex;align-items:center;gap:14px;padding:14px 20px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:0 16px 40px rgba(20,33,61,.08);z-index:5}
+.timer button.t-main{appearance:none;border:0;border-radius:99px;padding:15px 24px;background:var(--grad);color:#fff;font:800 22px var(--font);cursor:pointer;box-shadow:0 12px 26px rgba(255,77,109,.3);white-space:nowrap}
+.timer .clock{font:800 50px var(--mono);letter-spacing:-.03em;min-width:146px;text-align:center}
+.timer .t-adj-wrap{display:flex;flex-direction:column;gap:6px}
+.timer button.t-adj{appearance:none;border:1.5px solid #D7DFEE;border-radius:10px;padding:5px 12px;background:#F4F7FC;color:var(--ink);font:800 16px var(--font);cursor:pointer;line-height:1.1;transition:background .15s,border-color .15s}
+.timer button.t-adj:hover{background:#E5EEFF;border-color:#8AB4FF;color:#1D5BD6}
 .timer.done .clock{color:var(--coral)}
 .qrbox{position:absolute;right:120px;top:110px;width:690px;padding:34px;text-align:center;z-index:5}
 .qrbox .qr{width:610px;height:610px;margin:0 auto;border:0;border-radius:20px;overflow:hidden;background:#fff;display:grid;place-items:center}
@@ -449,9 +455,11 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .dash-h .kicker{white-space:nowrap;flex:none}
 .dash-h .h{margin:0;font-size:44px;white-space:nowrap}
 .dash-h .h small{font-size:24px;font-weight:700;color:var(--muted);margin-left:10px;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
-.dash-timer{margin-left:auto;display:inline-flex;align-items:center;gap:14px;padding:8px 18px 8px 10px;border-radius:99px;background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 26px rgba(20,33,61,.09);flex:none}
-.dash-timer button{appearance:none;border:0;border-radius:99px;padding:10px 18px;background:var(--grad);color:#fff;font:800 18px var(--font);cursor:pointer;box-shadow:0 6px 16px rgba(255,77,109,.28)}
-.dash-timer .clock{font:800 32px var(--mono);letter-spacing:-.03em;min-width:106px;text-align:center;color:var(--ink)}
+.dash-timer{margin-left:auto;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:99px;background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 26px rgba(20,33,61,.09);flex:none}
+.dash-timer button.t-main{appearance:none;border:0;border-radius:99px;padding:10px 18px;background:var(--grad);color:#fff;font:800 18px var(--font);cursor:pointer;box-shadow:0 6px 16px rgba(255,77,109,.28);white-space:nowrap}
+.dash-timer .clock{font:800 31px var(--mono);letter-spacing:-.03em;min-width:98px;text-align:center;color:var(--ink)}
+.dash-timer button.t-adj{appearance:none;border:1.5px solid #D7DFEE;border-radius:99px;padding:7px 12px;background:#F4F7FC;color:var(--ink);font:800 15px var(--font);cursor:pointer;transition:background .15s,border-color .15s}
+.dash-timer button.t-adj:hover{background:#E5EEFF;border-color:#8AB4FF;color:#1D5BD6}
 .dash-timer.done .clock{color:var(--coral)}
 .board{left:56px;right:56px;top:116px;bottom:44px}
 
@@ -674,6 +682,90 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .strip4 .now{border:3px solid var(--coral);box-shadow:0 24px 56px rgba(255,77,109,.24)}
 .strip4 .trial .num-badge{background:var(--grad3)}
 
+/* ---------- DISTINCT PART 1-4 CHAPTER COVER SLIDES ---------- */
+.part-cover{
+  --pc:#FF4D6D;
+  background:
+    radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--pc) 34%, transparent) 0%, transparent 46%),
+    radial-gradient(circle at 86% 78%, color-mix(in srgb, var(--pc) 22%, transparent) 0%, transparent 50%),
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(140deg, #091124 0%, #101D3B 54%, #16254A 100%) !important;
+  color:#fff;
+}
+.part-cover .blobs{display:none !important}
+.part-cover .pc-stripe{position:absolute;left:0;top:0;bottom:0;width:16px;background:linear-gradient(180deg,var(--pc),color-mix(in srgb,var(--pc) 45%,#0F172A));z-index:2}
+.part-cover .pc-num{position:absolute;right:96px;top:70px;font-size:440px;font-weight:900;line-height:.88;letter-spacing:-.06em;color:color-mix(in srgb,var(--pc) 18%,transparent);-webkit-text-stroke:3px color-mix(in srgb,var(--pc) 42%,transparent);pointer-events:none;user-select:none;z-index:1}
+.part-cover .pc-main{position:absolute;left:140px;right:140px;top:210px;z-index:5}
+.part-cover .pc-pill{display:inline-flex;align-items:center;gap:14px;padding:13px 30px;border-radius:999px;background:var(--pc);color:#fff;font-size:26px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 16px 40px color-mix(in srgb,var(--pc) 48%,transparent)}
+.part-cover .pc-pill i{width:11px;height:11px;border-radius:50%;background:#fff;display:inline-block}
+.part-cover h1{margin:34px 0 0;font-size:112px;font-weight:800;line-height:1.03;letter-spacing:-.04em;color:#fff;max-width:1380px}
+.part-cover h1 em{font-style:normal;color:color-mix(in srgb,var(--pc) 75%,#FFFFFF)}
+.part-cover .pc-sub{margin:28px 0 0;font-size:38px;line-height:1.38;font-weight:600;color:#CBD5E1;max-width:1240px}
+.part-cover .pc-track{position:absolute;left:140px;right:140px;bottom:84px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;z-index:5}
+.part-cover .pc-step{padding:18px 22px;border-radius:20px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.46)}
+.part-cover .pc-step .pn{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.10);display:grid;place-items:center;font-size:18px;font-weight:800;flex:none}
+.part-cover .pc-step b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.part-cover .pc-step.done{color:rgba(255,255,255,.72);border-color:rgba(134,239,172,.35);background:rgba(16,185,129,.12)}
+.part-cover .pc-step.done .pn{background:#10B981;color:#fff}
+.part-cover .pc-step.cur{background:rgba(255,255,255,.14);border-color:var(--pc);color:#fff;box-shadow:0 16px 36px color-mix(in srgb,var(--pc) 30%,transparent)}
+.part-cover .pc-step.cur .pn{background:var(--pc);color:#fff}
+
+/* Slide 2 CASE STUDY ribbon on AEONA Mall 4 preview */
+.ag-mall-pic{position:relative;overflow:hidden}
+.ag-cs-ribbon{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:#14213D;color:#FFE600;font-size:14.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 20px rgba(10,18,38,.42);border:1.5px solid rgba(255,230,0,.65)}
+.ag-cs-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.ag-cs-row .ag-joke{margin-bottom:0}
+.ag-cs-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:#14213D;color:#fff;font-size:15.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+
+/* Consolidated Global Reality Slide */
+.gl-grid{position:absolute;left:110px;right:110px;top:292px;bottom:98px;display:grid;grid-template-columns:1.06fr 1fr;gap:34px;z-index:5}
+.gl-card{padding:30px 36px;display:flex;flex-direction:column;gap:20px;border-top:9px solid var(--c)}
+.gl-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gl-tag{padding:7px 16px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:16.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.gl-subtag{font-size:16px;font-weight:700;color:#7B869E}
+.gl-card h3{margin:0;font-size:37px;font-weight:800;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
+.gl-logos{display:flex;flex-wrap:wrap;gap:10px}
+.gl-logo{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:14px;background:#F6F8FC;border:1.5px solid #E2E8F4;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.gl-logo i{width:11px;height:11px;border-radius:50%;background:var(--lc,#2F7BFF);display:inline-block}
+.gl-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gl-stat{padding:20px 22px;border-radius:22px;background:#FFF4F6;border:1.5px solid #FFC9D5}
+.gl-stat.blue{background:#F1F6FF;border-color:#C7DCFF}
+.gl-stat b{display:block;font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--coral)}
+.gl-stat.blue b{color:var(--sky)}
+.gl-stat span{display:block;font-size:19.5px;font-weight:700;color:var(--ink);margin-top:8px;line-height:1.28}
+.gl-stat small{display:block;font-size:14.5px;font-weight:600;color:#64748B;margin-top:4px}
+.gl-foot{margin-top:auto;padding:16px 20px;border-radius:18px;background:#F6F8FC;border-left:5px solid var(--c);font-size:20px;font-weight:700;color:var(--ink);line-height:1.35}
+.gl-steps{display:flex;flex-direction:column;gap:12px}
+.gl-step{display:flex;align-items:center;gap:16px;padding:15px 20px;border-radius:18px;background:#F7F9FD;border:1.5px solid #E5ECF7}
+.gl-step .gs-n{width:44px;height:44px;border-radius:14px;background:var(--sc,var(--sky));color:#fff;display:grid;place-items:center;font-size:21px;font-weight:800;flex:none}
+.gl-step b{display:block;font-size:23px;font-weight:800;color:var(--ink);line-height:1.18}
+.gl-step span{display:block;font-size:18px;font-weight:600;color:var(--muted);margin-top:2px}
+.gl-alert{margin-top:auto;padding:18px 22px;border-radius:20px;background:linear-gradient(120deg,#14213D,#243B6B);color:#fff;font-size:21px;font-weight:700;line-height:1.35;display:flex;align-items:center;gap:14px}
+.gl-alert span.ic{font-size:30px;flex:none}
+
+/* Meanwhile in Japan Contrast Slide */
+.jp-con{position:absolute;left:110px;right:110px;top:292px;bottom:98px;display:grid;grid-template-columns:1.04fr 1fr;gap:36px;z-index:5}
+.jp-hero-card{padding:34px 38px;border-radius:32px;background:linear-gradient(145deg,#0B2928 0%,#0E4A44 55%,#0F6B5E 100%);color:#fff;box-shadow:0 28px 68px rgba(11,41,40,.28);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.jp-hero-top{display:flex;align-items:center;justify-content:space-between}
+.jp-hero-badge{padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:16.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A7F3D0}
+.jp-bigstat{display:flex;align-items:baseline;gap:20px;padding:18px 24px;border-radius:24px;background:rgba(255,255,255,.10);border:1.5px solid rgba(167,243,208,.28)}
+.jp-bigstat b{font-size:84px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#6EE7B7;flex:none}
+.jp-bigstat div strong{display:block;font-size:27px;font-weight:800;line-height:1.2;color:#fff}
+.jp-bigstat div span{display:block;font-size:18.5px;font-weight:600;color:#D1FAE5;margin-top:5px}
+.jp-mini2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.jp-mini{padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18)}
+.jp-mini b{display:block;font-size:48px;font-weight:800;letter-spacing:-.035em;color:#FDE047;line-height:1}
+.jp-mini span{display:block;font-size:18.5px;font-weight:700;color:#ECFDF5;margin-top:8px;line-height:1.3}
+.jp-why-card{padding:34px 38px;display:flex;flex-direction:column;gap:18px;border-top:9px solid var(--mint)}
+.jp-why-card h3{margin:0;font-size:35px;font-weight:800;letter-spacing:-.025em;line-height:1.16;color:var(--ink)}
+.jp-reasons{display:flex;flex-direction:column;gap:14px}
+.jp-reason{display:flex;align-items:flex-start;gap:16px;padding:16px 20px;border-radius:20px;background:#F4FBF8;border:1.5px solid #C6F0DF}
+.jp-reason .ric{width:46px;height:46px;border-radius:14px;background:var(--mint);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+.jp-reason b{display:block;font-size:23px;font-weight:800;color:#0B5D43;line-height:1.18}
+.jp-reason span{display:block;font-size:18.5px;font-weight:600;color:#335C4F;margin-top:3px;line-height:1.34}
+.jp-quote{margin-top:auto;padding:20px 24px;border-radius:22px;background:linear-gradient(120deg,#12B886,#0E9F9E);color:#fff;font-size:22px;font-weight:800;line-height:1.36;box-shadow:0 16px 36px rgba(18,184,134,.28)}
+
 /* ---------- chrome: progress, counter, notes, help, overview ---------- */
 #progress{position:absolute;left:0;bottom:0;height:8px;width:100%;z-index:60;background:transparent}
 #progress i{display:block;height:100%;width:0;background:var(--grad);transition:width .7s var(--ease)}
@@ -834,11 +926,16 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
             </div>
           </div>
           <div class="ag-mall ag-pop" style="--pd:.24s">
-            <div class="ag-mall-pic" style="background-image:url(img/aeona_mall_exterior.jpg)"></div>
+            <div class="ag-mall-pic" style="background-image:url(img/aeona_mall_exterior.jpg)">
+              <span class="ag-cs-ribbon">📋 CASE STUDY</span>
+            </div>
             <div>
-              <div class="ag-joke">🏬 AEONA Mall 4 <em>Not AEON Mall! 😄</em></div>
+              <div class="ag-cs-row">
+                <span class="ag-cs-pill">CASE STUDY</span>
+                <div class="ag-joke">🏬 AEONA Mall 4 <em>Not AEON! 😄</em></div>
+              </div>
               <h4>Let’s Practice AI-Era Skills!</h4>
-              <p>Don’t just listen—use your smartphone to experience a live requirements workshop right after Part 1!</p>
+              <p>Don’t just listen—use your smartphone to experience a live requirements case study right after Part 1!</p>
             </div>
           </div>
         </div>
@@ -865,8 +962,8 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
           <div class="ag-jpbox ag-pop" style="--pd:.36s">
             <div class="ic">あ</div>
             <div>
-              <b>Today: Try Speaking Easy Japanese!</b>
-              <span>Even if you worry about Japanese, let’s experience a fun, super simple 5-line self-introduction together!</span>
+              <b>Today: Try Basic Japanese!</b>
+              <span>Even if you worry about Japanese, let’s experience a fun, simple 5-line self-introduction together!</span>
             </div>
           </div>
         </div>
@@ -939,7 +1036,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
               <b>IT Jobs &amp; Skills in the AI Era</b>
               <span>2026 AI shift &amp; what Japanese firms need</span>
             </div>
-            <span class="ag-tag">Part 1–2</span>
+            <span class="ag-tag">Part 1</span>
           </div>
         </div>
         <div class="ag-slot" data-agslot="1" style="--c:#2F7BFF;--fly-y:58px;--si:1">
@@ -950,7 +1047,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
               <b>Live Workshop: AEONA Mall 4</b>
               <span>Practice AI-era skills + 4-layer summary</span>
             </div>
-            <span class="ag-tag">Part 3</span>
+            <span class="ag-tag">Part 2</span>
           </div>
         </div>
         <div class="ag-slot" data-agslot="2" style="--c:#12B886;--fly-y:-58px;--si:2">
@@ -958,10 +1055,10 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
           <div class="ag-item">
             <div class="ag-num">03</div>
             <div class="ag-icopy">
-              <b>Try Easy Japanese!</b>
+              <b>Try Basic Japanese!</b>
               <span>Speak a simple 5-line self-introduction</span>
             </div>
-            <span class="ag-tag">Experience</span>
+            <span class="ag-tag">Part 3</span>
           </div>
         </div>
         <div class="ag-slot" data-agslot="3" style="--c:#E9A400;--fly-y:-175px;--si:3">
@@ -972,7 +1069,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
               <b>Japanese IT Pathway Guide</b>
               <span>2-year blueprint, support &amp; how to join</span>
             </div>
-            <span class="ag-tag">Program</span>
+            <span class="ag-tag">Part 4</span>
           </div>
         </div>
       </div>
@@ -980,10 +1077,28 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   </div>
 
   <aside class="notes">(~2.5 min) Each survey result appears FIRST on the left—then press → to fly its takeaway across the glowing bridge onto Today's Agenda Board!
-• Step 0 → Click 1: Explain Survey ① (74% IT jobs, 68% CV dimmed for later, 45% AI + student bubbles) → Click → launches "01 IT Jobs &amp; Skills" onto the Board!
-• Click 2 → Click 3: Show Survey ② (Lecture 59% = Workshop 59% + AEONA Mall 4 "Not AEON Mall! 😄") → Click → launches "02 Live Workshop" onto the Board!
-• Click 4 → Click 5: Show Survey ③ (76% worry about Japanese) → Click → launches "03 Try Easy Japanese!" onto the Board!
-• Click 6 → Click 7: Show Survey ④ (48%→85% interested in Japan + 138 questions on how JITP works) → Click → launches "04 Japanese IT Pathway Guide" onto the Board (4/4 Complete)!</aside>
+• Step 0 → Click 1: Explain Survey ① (74% IT jobs, 68% CV dimmed for later, 45% AI + student bubbles) → Click → launches "01 IT Jobs &amp; Skills" (Part 1) onto the Board!
+• Click 2 → Click 3: Show Survey ② (Lecture 59% = Workshop 59% + CASE STUDY: AEONA Mall 4 "Not AEON! 😄") → Click → launches "02 Live Workshop" (Part 2) onto the Board!
+• Click 4 → Click 5: Show Survey ③ (76% worry about Japanese) → Click → launches "03 Try Basic Japanese!" (Part 3) onto the Board!
+• Click 6 → Click 7: Show Survey ④ (48%→85% interested in Japan + want more details about the program) → Click → launches "04 Japanese IT Pathway Guide" (Part 4) onto the Board (4/4 Complete)!</aside>
+</section>
+
+<!-- PART 1 CHAPTER COVER -->
+<section class="slide part-cover" data-title="Part 1: IT Jobs & Skills in the AI Era" style="--pc:#FF4D6D">
+  <div class="pc-stripe"></div>
+  <div class="pc-num">01</div>
+  <div class="pc-main">
+    <div class="pc-pill a pop" style="--d:.1s"><i></i>Part 1</div>
+    <h1 class="a up" style="--d:.25s">IT Jobs &amp; Skills<br>in the <em>AI Era</em></h1>
+    <p class="pc-sub a up" style="--d:.45s">2026 AI shift &amp; what Japanese firms need</p>
+  </div>
+  <div class="pc-track a up" style="--d:.6s">
+    <div class="pc-step cur"><span class="pn">01</span><b>IT Jobs &amp; Skills in the AI Era</b></div>
+    <div class="pc-step"><span class="pn">02</span><b>Live Workshop: AEONA Mall 4</b></div>
+    <div class="pc-step"><span class="pn">03</span><b>Try Basic Japanese!</b></div>
+    <div class="pc-step"><span class="pn">04</span><b>Japanese IT Pathway Guide</b></div>
+  </div>
+  <aside class="notes">(~20 sec) Let's kick off Part 1: IT Jobs &amp; Skills in the AI Era—how AI shifted in 2026, what's happening globally vs. in Japan, and what skills you need next.</aside>
 </section>
 
 <!-- 03 2025 vs 2026 -->
@@ -1087,93 +1202,171 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   <aside class="notes">(~2 min) This isn't just Silicon Valley. Engineers I work with in Japan now tell me openly: "We don't read the source code anymore." They design the spec, let AI agents build and run automated tests, and verify the behavior. The global data matches: in Sonar's 2026 survey (1,100+ developers), 52% no longer always check AI code before committing, and developers using AI agents at work nearly doubled from 31% to 59% in a single year.</aside>
 </section>
 
-<!-- 06 CODING STILL MATTERS -->
-<section class="slide" data-title="Coding still matters">
+<!-- 06 GLOBAL REALITY (CONSOLIDATED: BIG TECH LAYOFFS + WORKFLOW-TO-SKILL LAWSUITS) -->
+<section class="slide" data-title="Global Reality: Layoffs & Skill Extraction">
+  <div class="pad" style="top:68px">
+    <div class="kicker a">Part 1 · Global Reality</div>
+    <h1 class="h m split" style="--d:.15s">Worldwide, AI is <span class="g">reshaping hiring.</span></h1>
+  </div>
+  <div class="gl-grid">
+    <!-- LEFT: Big Tech AI Layoffs & Entry-Level Hiring -->
+    <div class="card gl-card a left" style="--d:.45s;--c:#FF4D6D">
+      <div class="gl-head">
+        <span class="gl-tag">Big Tech &amp; Junior Hiring</span>
+        <span class="gl-subtag">Anthropic Research · 2026</span>
+      </div>
+      <h3>AI layoffs &amp; fewer junior roles</h3>
+      <div class="gl-logos">
+        <span class="gl-logo"><i style="--lc:#FF9900"></i>Amazon</span>
+        <span class="gl-logo"><i style="--lc:#00A4EF"></i>Microsoft</span>
+        <span class="gl-logo"><i style="--lc:#0668E1"></i>Meta</span>
+        <span class="gl-logo"><i style="--lc:#4285F4"></i>Google</span>
+        <span class="gl-logo"><i style="--lc:#00A1E0"></i>Salesforce</span>
+        <span class="gl-logo"><i style="--lc:#1F70C1"></i>IBM</span>
+      </div>
+      <div class="gl-stats">
+        <div class="gl-stat">
+          <b>2 / 3</b>
+          <span>Enterprises reduced hiring due to AI</span>
+          <small>Anthropic “Working with AI” (58 firms)</small>
+        </div>
+        <div class="gl-stat blue">
+          <b>−20%</b>
+          <span>Entry-level dev jobs (ages 22–25)</span>
+          <small>Offshore &amp; modular coding roles cut first</small>
+        </div>
+      </div>
+      <div class="gl-foot">“We may not always call it layoffs—but companies stopped hiring junior coders.”</div>
+    </div>
+
+    <!-- RIGHT: China & Global Skill Extraction -->
+    <div class="card gl-card step a right" style="--c:#7C5CFF">
+      <div class="gl-head">
+        <span class="gl-tag">Skill Extraction · Lawsuits</span>
+        <span class="gl-subtag">China &amp; Global Cases</span>
+      </div>
+      <h3>Any skill you can write down, <span class="g">AI can copy.</span></h3>
+      <div class="gl-steps">
+        <div class="gl-step" style="--sc:#2F7BFF">
+          <span class="gs-n">1</span>
+          <div><b>Daily work is documented</b><span>Companies ask staff to turn workflows into manuals</span></div>
+        </div>
+        <div class="gl-step" style="--sc:#7C5CFF">
+          <span class="gs-n">2</span>
+          <div><b>Saved as an AI “Skill”</b><span>Captured once—run infinitely by AI agents</span></div>
+        </div>
+        <div class="gl-step" style="--sc:#FF4D6D">
+          <span class="gs-n">3</span>
+          <div><b>Worker replaced → Labor lawsuits</b><span>In China, dismissed staff took companies to court</span></div>
+        </div>
+      </div>
+      <div class="gl-alert">
+        <span class="ic">⚖️</span>
+        <span>Even experienced staff faced dismissal once their workflow became an AI Skill.</span>
+      </div>
+    </div>
+  </div>
+  <div class="src">Sources: Anthropic “Working with AI” (Nov 2026, 58 enterprise customers) · Stanford Digital Economy Lab · 2026 China &amp; global AI labor dispute reports.</div>
+  <aside class="notes">(~2.5 min) Look at what's happening globally in 2026. Left: Major tech firms (Amazon, Microsoft, Meta, Google, Salesforce, IBM) have cut roles or slowed junior hiring—Anthropic's "Working with AI" study of 58 enterprise customers found 2/3 reduced hiring, cutting modular and offshore coding roles first, while entry-level developer roles fell ~20%. Click: Right—an even newer pattern: in China and globally, workers were asked to document their daily workflows into AI "Skills", and once AI could execute those skills, the workers were fired as "no longer needed"—leading to real labor lawsuits! Any routine skill you can write down in a manual, AI can copy.</aside>
+</section>
+
+<!-- 07 MEANWHILE, IN JAPAN... (CONTRAST) -->
+<section class="slide" data-title="Meanwhile, in Japan: Hiring MORE">
+  <div class="pad" style="top:68px">
+    <div class="kicker mint a">Part 1 · Meanwhile, in Japan…</div>
+    <h1 class="h m split" style="--d:.15s">Japan is <span class="g3">hiring MORE</span> new-grad engineers.</h1>
+  </div>
+  <div class="jp-con">
+    <!-- LEFT: Levtech 2026 Survey Hard Data -->
+    <div class="jp-hero-card a left" style="--d:.45s">
+      <div class="jp-hero-top">
+        <span class="jp-hero-badge">🇯🇵 Japan IT Hiring Survey · 553 Firms</span>
+        <span style="font-size:17px;font-weight:700;color:#A7F3D0">Nov 2026</span>
+      </div>
+      <div class="jp-bigstat">
+        <b>90%+</b>
+        <div>
+          <strong>Maintain or EXPAND new-grad IT hiring</strong>
+          <span>44.1% are actively expanding hiring for 2028 graduates</span>
+        </div>
+      </div>
+      <div class="jp-mini2">
+        <div class="jp-mini">
+          <b>47.9%</b>
+          <span>Warn cutting juniors causes a <u>shortage of future core engineers &amp; leaders</u></span>
+        </div>
+        <div class="jp-mini">
+          <b>50%+</b>
+          <span>Of expanding companies <u>raised starting salaries</u> to attract young talent</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Why Japan Keeps Investing in New Grads -->
+    <div class="card jp-why-card step a right">
+      <h3>Why Japanese firms keep growing young talent</h3>
+      <div class="jp-reasons">
+        <div class="jp-reason">
+          <span class="ric">🌱</span>
+          <div>
+            <b>Growing Future Core Leaders</b>
+            <span>Hiring with a long-term plan to nurture tomorrow’s architects, PMs &amp; tech leads.</span>
+          </div>
+        </div>
+        <div class="jp-reason">
+          <span class="ric">🏢</span>
+          <div>
+            <b>Sustainable Organization Growth</b>
+            <span>AI raises individual productivity—but companies still need human talent to grow sustainably.</span>
+          </div>
+        </div>
+        <div class="jp-reason">
+          <span class="ric">🌏</span>
+          <div>
+            <b>Huge Opportunity for You</b>
+            <span>Japan’s IT talent shortage is structural—global engineers with the right skills are in high demand.</span>
+          </div>
+        </div>
+      </div>
+      <div class="jp-quote">“Even as AI raises each person’s productivity, sustainable growth requires hiring &amp; growing the next generation of core talent.”</div>
+    </div>
+  </div>
+  <div class="src">Source: Levtech (レバテック) Survey of 553 Japanese IT hiring companies (Nov 2026, PR TIMES).</div>
+  <aside class="notes">(~2 min) NOW contrast that with Japan! While Big Tech globally is cutting junior roles, a Nov 2026 survey of 553 Japanese IT hiring companies by Levtech shows the exact opposite: over 90% of Japanese IT companies are maintaining or EXPANDING new-grad IT hiring (44.1% expanding for 2028 grads), and over half of expanding firms raised starting salaries! Click: Why? Nearly half (47.9%) say that if they stop hiring juniors now, they will face a severe shortage of future core engineers and managers. Even when AI boosts individual productivity, Japanese companies know sustainable organizational growth requires hiring and developing the next generation of core talent. That is a massive opportunity for you!</aside>
+</section>
+
+<!-- 08 TRANSITION QUESTION -->
+<section class="slide" data-title="What skills will you need?">
+  <div class="pad" style="text-align:center;top:330px">
+    <div class="kicker a">Part 1 · The Human Advantage</div>
+    <h1 class="h l split" style="--d:.2s">So, what skills will<br><span class="g">you</span> need next?</h1>
+  </div>
+  <aside class="notes">(~0.5 min) So if Japan is hiring AND AI is writing code… what exact skills will YOU need to stand out?</aside>
+</section>
+
+<!-- 09 DON'T GET IT WRONG: YOUR IT SKILLS TAKE RESPONSIBILITY FOR AI CODE (MOVED HERE!) -->
+<section class="slide" data-title="First: Your IT skills still matter">
   <div class="bg"><div class="kbi" style="background-image:url(img/coding_pilot.jpg);--kbo:72% 45%"></div></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.95) 42%,rgba(255,255,255,.35) 58%,rgba(255,255,255,0) 74%);z-index:1"></div>
-  <div class="pad" style="width:820px;top:110px">
-    <div class="kicker sky a">Don’t get it wrong</div>
-    <h1 class="h m split" style="--d:.2s">Coding still matters.<br><span class="g2">You are the pilot.</span></h1>
-    <p class="sub a" style="--d:1.0s">AI writes fast—but <b>you</b> must judge if it’s right.</p>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.95) 44%,rgba(255,255,255,.35) 60%,rgba(255,255,255,0) 76%);z-index:1"></div>
+  <div class="pad" style="width:860px;top:102px">
+    <div class="kicker sky a">Don’t get it wrong · Skill #1</div>
+    <h1 class="h m split" style="--d:.2s">First: your IT skills.<br><span class="g2">To own AI’s code.</span></h1>
+    <p class="sub a" style="--d:1.0s">AI generates programs fast—but <b>you</b> take responsibility for them.</p>
   </div>
   <div class="pilot-diag">
     <div class="pbox bad a left" style="--d:1.3s">
       <span class="mk">✕</span>
-      <div><b>No coding skill</b><span>Blindly trusting AI → hidden bugs &amp; security holes</span></div>
+      <div><b>Without IT fundamentals</b><span>Can’t verify AI code → hidden bugs &amp; security holes</span></div>
     </div>
     <div class="pbox good step a left">
       <span class="mk">✓</span>
-      <div><b>Strong coding skill</b><span>Architect · Catch AI mistakes · Take responsibility</span></div>
+      <div><b>With what you study at CADT</b><span>Judge AI output · Catch mistakes · Take responsibility</span></div>
     </div>
   </div>
-  <aside class="notes">(~1.5 min) Very important: do NOT think "I don't need to study programming anymore!" Programming skill is STILL essential. Like an airplane on autopilot, someone in the cockpit still has to know how to fly, spot a bug or security vulnerability when AI makes a subtle mistake, and design the system architecture. Coding is your foundation—it's just no longer the ONLY skill you need.</aside>
+  <aside class="notes">(~1.5 min) First—don't get it wrong! Do NOT think "I don't need to study IT anymore." At minimum, the IT and programming skills you are studying right now at CADT are ESSENTIAL so that YOU can take responsibility for AI-generated programs. Like a pilot with autopilot, someone in the cockpit must understand the system, spot bugs or security holes, and own what ships to production.</aside>
 </section>
 
-<!-- 07 THE SHIFT: TOP GRADUATES (NO COUNTRY NAMES!) -->
-<section class="slide" data-title="Even top graduates">
-  <div class="bg"><div class="kbi" style="background-image:url(img/grads.jpg);--kbo:30% 45%"></div></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.82) 52%,rgba(255,255,255,.96) 66%);z-index:1"></div>
-  <div class="grad-panel">
-    <div style="padding-left:6px">
-      <div class="kicker a">Global Reality</div>
-      <h1 class="h s split" style="--d:.2s">Coding alone is<br><span class="g">no longer enough.</span></h1>
-    </div>
-    <div class="card grad-stat a right" style="--d:.7s">
-      <div class="cap-row">
-        <span class="cap-ic hl"><svg class="icon"><use href="#i-cap"/></svg></span>
-        <span class="cap-ic"><svg class="icon"><use href="#i-cap"/></svg></span>
-        <span class="cap-ic"><svg class="icon"><use href="#i-cap"/></svg></span>
-        <span class="cap-ic"><svg class="icon"><use href="#i-cap"/></svg></span>
-        <span class="cap-ic"><svg class="icon"><use href="#i-cap"/></svg></span>
-      </div>
-      <div class="big"><span class="g">1 in 5</span> top-university seniors</div>
-      <p>changed career plans because AI reshaped entry-level tech.</p>
-    </div>
-    <div class="card grad-stat barstat step a right">
-      <div class="big">−20%</div>
-      <div><b style="font-size:30px;display:block">Entry-level coding jobs</b><p>Decline for young developers aged 22–25 in major tech markets.</p></div>
-    </div>
-  </div>
-  <aside class="notes">(~2 min) IMPORTANT: Notice we do NOT name countries or universities on screen—keep the tone calm, respectful, and factual, while sharing the real shift verbally. Verbally you can add: in the US, even at elite schools like Harvard (Harvard Crimson 2026), 1 in 5 seniors changed career plans due to AI, and LinkedIn data shows over half of CS graduates starting outside traditional software engineering; Stanford research found entry-level developer employment (ages 22–25) fell roughly 20% since late 2022. The message is not fear—it is clarity: "coding only" is a shrinking lane worldwide.</aside>
-</section>
-
-<!-- 08 KNOW-HOW BECOMES AN AI SKILL (NO COUNTRY NAMES!) -->
-<section class="slide" data-title="Written know-how can be copied">
-  <div class="frame a left" style="--d:.15s;left:110px;top:110px;width:760px;height:860px"><div class="kbi" style="background-image:url(img/knowhow.jpg);--kbo:50% 45%"></div></div>
-  <div class="pad" style="left:940px;right:110px;top:96px">
-    <div class="kicker a">A New Pattern in 2026</div>
-    <h1 class="h s split" style="--d:.2s">Any skill you can write down,<br><span class="g">AI can copy.</span></h1>
-  </div>
-  <div class="flow3">
-    <div class="card fnode a right" style="--d:.7s;--c:var(--sky)">
-      <span class="fic"><svg class="icon"><use href="#i-doc"/></svg></span>
-      <div><b>1. Routine work</b><span>Rules, manuals, repeatable steps</span></div>
-    </div>
-    <div class="farr a fade" style="--d:.95s">↓</div>
-    <div class="card fnode a right" style="--d:1.05s;--c:var(--lav)">
-      <span class="fic"><svg class="icon"><use href="#i-bot"/></svg></span>
-      <div><b>2. Saved as an AI “Skill”</b><span>Captured once, run infinitely by agents</span></div>
-    </div>
-    <div class="farr a fade" style="--d:1.3s">↓</div>
-    <div class="card fnode a right" style="--d:1.4s;--c:var(--coral)">
-      <span class="fic"><svg class="icon"><use href="#i-zap"/></svg></span>
-      <div><b>3. Role gets replaced</b><span>Even experienced workers are affected</span></div>
-    </div>
-    <div class="flow-q step a pop">So what CANNOT be written in a manual?</div>
-  </div>
-  <aside class="notes">(~2 min) Again, no country names on screen—keep it dignified and structural. Verbally you can share the real 2026 cases (e.g., reports from China / global tech firms in spring 2026 covered by MIT Technology Review): companies asked staff to document their daily expertise into Claude Code "Skills"—and once AI could execute that skill, those workers lost their jobs ("skill extraction"). Click: so ask yourself—what skill CANNOT simply be written into a manual and copied by AI?</aside>
-</section>
-
-<!-- 09 TRANSITION QUESTION -->
-<section class="slide" data-title="What skills will you need?">
-  <div class="pad" style="text-align:center;top:330px">
-    <div class="kicker a">Part 2 · The Human Advantage</div>
-    <h1 class="h l split" style="--d:.2s">So, what skills will<br><span class="g">you</span> need next?</h1>
-  </div>
-  <aside class="notes">(~0.5 min) Pause and let the room feel that question. Now we enter the exact slides we saved from Session 1!</aside>
-</section>
-
-<!-- 10 AI WRITES, YOU DECIDE (TALK 1 HIDDEN #20) -->
+<!-- 10 AI WRITES, YOU DECIDE (UI/UX DESIGN = BOTH YOU & AI!) -->
 <section class="slide" data-title="AI writes. You decide.">
   <div class="pad">
     <div class="kicker a">The AI Era</div>
@@ -1181,17 +1374,17 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   </div>
   <div class="proc">
     <div class="card pcard a" style="--d:.6s"><span class="pbadge you step" data-group="you" data-order="2">YOU</span><div class="pimg" style="background-image:url(img/spot/p_understand.jpg)"></div><h3>Understand</h3><p>What does the client need?</p></div>
-    <div class="card pcard a" style="--d:.7s"><span class="pbadge you step" data-group="you" data-order="2">YOU</span><div class="pimg" style="background-image:url(img/spot/p_design.jpg)"></div><h3>UX Design</h3><p>How should it feel?</p></div>
+    <div class="card pcard a" style="--d:.7s"><span class="pbadge ai duo-l step" data-group="ai" data-order="1"><svg class="icon"><use href="#i-bot"/></svg>AI</span><span class="pbadge you duo-r step" data-group="you" data-order="2">YOU</span><div class="pimg" style="background-image:url(img/spot/p_design.jpg)"></div><h3>UI/UX Design</h3><p>Co-create how it feels.</p></div>
     <div class="card pcard a" style="--d:.8s"><span class="pbadge ai step" data-group="ai" data-order="1"><svg class="icon"><use href="#i-bot"/></svg>AI</span><div class="pimg" style="background-image:url(img/spot/p_build.jpg)"></div><h3>Build</h3><p>Write the code.</p></div>
     <div class="card pcard a" style="--d:.9s"><span class="pbadge ai step" data-group="ai" data-order="1"><svg class="icon"><use href="#i-bot"/></svg>AI</span><div class="pimg" style="background-image:url(img/spot/p_test.jpg)"></div><h3>Test</h3><p>Check the code.</p></div>
     <div class="card pcard a" style="--d:1.0s"><span class="pbadge you step" data-group="you" data-order="2">YOU</span><div class="pimg" style="background-image:url(img/spot/p_review.jpg)"></div><h3>Review</h3><p>Is it right for users?</p></div>
     <div class="card pcard a" style="--d:1.1s"><span class="pbadge you step" data-group="you" data-order="2">YOU</span><div class="pimg" style="background-image:url(img/spot/p_report.jpg)"></div><h3>Report</h3><p>Share progress early.</p></div>
   </div>
   <p class="sub step a" data-order="3" style="position:absolute;left:130px;right:130px;bottom:76px;text-align:center;font-size:44px;color:var(--ink);font-weight:800">What AI can’t do: <span class="g">talk with your clients.</span></p>
-  <aside class="notes">(~2 min) Look at a real software project's 6 steps. Click 1: AI takes Build and Test. Click 2: YOU own the other four—Understand, UX Design, Review, and Report. Click 3: the one thing AI cannot do is sit across from a human client, listen deeply, ask the right questions, and earn trust.</aside>
+  <aside class="notes">(~2 min) Look at a real software project's 6 steps. Click 1: AI accelerates Build, Test—and even drafts UI/UX Design prototypes fast! Click 2: YOU own Understand, co-design UI/UX Design with empathy for real users, Review, and Report. Click 3: the one thing AI cannot do is sit across from a human client, listen deeply, ask the right questions, and earn trust.</aside>
 </section>
 
-<!-- 11 LEARN TO NOTICE (TALK 1 HIDDEN #21) -->
+<!-- 11 LEARN TO NOTICE (CLINIC APPOINTMENT APP ICEBERG) -->
 <section class="slide" data-title="Learn to notice">
   <div class="pad" style="width:840px;top:120px">
     <div class="kicker a">What you learn in Japan</div>
@@ -1212,13 +1405,13 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
       <path d="M 420 150 L 400 230 L 440 330" fill="none" stroke="#C9DEFA" stroke-width="4" stroke-linejoin="round"/>
       <path d="M 20 330 Q 120 314 225 330 T 430 330 T 635 330 T 800 330" fill="none" stroke="#fff" stroke-width="6" opacity=".85"/>
     </svg>
-    <div class="said a pop" style="--d:.7s"><small>WHAT THEY SAY</small>“Please make a booking app.”</div>
-    <div class="want-h a fade" style="--d:1.5s">WHAT THEY REALLY WANT</div>
-    <div class="want a pop" style="--d:1.8s;top:450px">Easy for older customers</div>
-    <div class="want a pop" style="--d:2.15s;top:565px">No mistakes on busy days</div>
-    <div class="want a pop" style="--d:2.5s;top:680px">Quick help when stuck</div>
+    <div class="said a pop" style="--d:.7s"><small>WHAT THE CLIENT SAYS</small>“Please make a clinic appointment app.”</div>
+    <div class="want-h a fade" style="--d:1.5s">WHAT THEY REALLY NEED</div>
+    <div class="want a pop" style="--d:1.8s;top:450px">Easy for elderly patients</div>
+    <div class="want a pop" style="--d:2.15s;top:565px">Stop 9 AM reception phone floods</div>
+    <div class="want a pop" style="--d:2.5s;top:680px">Priority for urgent walk-ins</div>
   </div>
-  <aside class="notes">(~2 min) Clients rarely tell you everything. Japan is a high-context culture—there is a famous word: 察する (sassuru), sensing what is not said aloud. Above the surface: "Please make a booking app." Below the surface: what they really need. Click: noticing what isn't said and caring about every detail is the heart of Japan Quality.</aside>
+  <aside class="notes">(~2 min) Clients rarely tell you everything. Japan is a high-context culture—there is a famous word: 察する (sassuru), sensing what is not said aloud. Imagine a local clinic says: "Please make a clinic appointment app." If you just code a generic calendar form, it fails! Below the surface are the real latent needs: elderly patients who struggle with tiny phone menus, reception staff drowning in 9 AM phone calls, and urgent walk-in patients who still need priority slots. Click: noticing what isn't said and caring about every detail is the heart of Japan Quality.</aside>
 </section>
 
 <!-- 12 FEW PEOPLE HAVE ALL THREE (TALK 1 HIDDEN #22) -->
@@ -1240,11 +1433,29 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   <aside class="notes">(~1.5 min) Speed alone is no longer rare because everyone has AI. What IS rare: an engineer who combines IT fundamentals, AI tools, AND Japanese high-context client care. Click: AI makes you faster; understanding people makes you rare. Now let's practice this LIVE!</aside>
 </section>
 
+<!-- PART 2 CHAPTER COVER -->
+<section class="slide part-cover" data-title="Part 2: Live Workshop: AEONA Mall 4" style="--pc:#2F7BFF">
+  <div class="pc-stripe"></div>
+  <div class="pc-num">02</div>
+  <div class="pc-main">
+    <div class="pc-pill a pop" style="--d:.1s"><i></i>Part 2 · Case Study</div>
+    <h1 class="a up" style="--d:.25s">Live Workshop:<br><em>AEONA Mall 4</em></h1>
+    <p class="pc-sub a up" style="--d:.45s">Practice AI-era skills + 4-layer summary</p>
+  </div>
+  <div class="pc-track a up" style="--d:.6s">
+    <div class="pc-step done"><span class="pn">✓</span><b>IT Jobs &amp; Skills in the AI Era</b></div>
+    <div class="pc-step cur"><span class="pn">02</span><b>Live Workshop: AEONA Mall 4</b></div>
+    <div class="pc-step"><span class="pn">03</span><b>Try Basic Japanese!</b></div>
+    <div class="pc-step"><span class="pn">04</span><b>Japanese IT Pathway Guide</b></div>
+  </div>
+  <aside class="notes">(~20 sec) Now we move into Part 2: our Live Workshop &amp; Case Study—AEONA Mall 4! Time to practice the exact AI-era requirements skills we just talked about.</aside>
+</section>
+
 <!-- 13 GOOD QUESTIONS -->
 <section class="slide" data-title="Good questions">
   <div class="frame a right" style="--d:.15s;left:900px;top:100px;width:920px;height:880px"><div class="kbi" style="background-image:url(img/ask.jpg);--kbo:62% 50%"></div></div>
   <div class="pad" style="width:720px;top:200px">
-    <div class="kicker a">Part 3 · Live Workshop</div>
+    <div class="kicker a">Part 2 · Live Workshop</div>
     <h1 class="h m split" style="--d:.2s">Good requirements start with <span class="g">good questions.</span></h1>
     <div class="jword a up" style="--d:1.4s"><span class="jp">要件定義</span><span class="ro">yōken teigi</span><span class="en">defining what to build</span></div>
   </div>
@@ -1424,23 +1635,30 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
     <div class="card a up" style="--d:.7s;--c:var(--coral)"><span class="ic"><svg class="icon"><use href="#i-pen"/></svg></span><b>1+</b><h3>Question each</h3></div>
     <div class="card a up" style="--d:.85s;--c:var(--sky)"><span class="ic"><svg class="icon"><use href="#i-send"/></svg></span><b>1</b><h3>Per send</h3></div>
     <div class="card a up" style="--d:1.0s;--c:var(--mint)"><span class="ic"><svg class="icon"><use href="#i-lang"/></svg></span><b>English</b><h3>English Only</h3></div>
-    <div class="card a up" style="--d:1.15s;--c:var(--orange)"><span class="ic"><svg class="icon"><use href="#i-clock"/></svg></span><b>10 min</b><h3>Timer</h3></div>
+    <div class="card a up" style="--d:1.15s;--c:var(--orange)"><span class="ic"><svg class="icon"><use href="#i-clock"/></svg></span><b>7 min</b><h3>Timer</h3></div>
   </div>
-  <aside class="notes">(~1 min) Take out your phones! Before writing a single line of code, what questions MUST you ask Mr. Sato? Everyone send at least 1 question in English—we have 10 minutes!</aside>
+  <aside class="notes">(~1 min) Take out your phones! Before writing a single line of code, what questions MUST you ask Mr. Sato? Everyone send at least 1 question in English—we have 7 minutes!</aside>
 </section>
 
 <!-- 21 LIVE QR -->
 <section class="slide" data-title="Scan and ask" data-live>
   <div class="qr-left">
-    <div class="kicker a">Live Question Time · 10 min</div>
+    <div class="kicker a">Live Question Time · 7 min</div>
     <h1 class="h m split" style="--d:.2s">Scan &amp; ask <span class="g">Mr. Sato.</span></h1>
     <div class="card qr-brief a up" style="--d:.7s"><small>Mr. Sato · AEONA Mall 4 (behind CADT)</small>“Weekends at our new mall’s restaurant floor will have huge lines—so we want a smartphone app where visitors can join a waiting list and get called when their table is ready.”</div>
   </div>
   <div class="qr-count a up" id="qrCount" style="--d:1.0s"></div>
-  <div class="timer a up" id="timer" style="--d:1.2s"><button type="button">▶ Start 10:00</button><span class="clock">10:00</span></div>
+  <div class="timer a up" id="timer" style="--d:1.2s">
+    <button type="button" class="t-main">▶ Start 7:00</button>
+    <span class="clock">7:00</span>
+    <div class="t-adj-wrap">
+      <button type="button" class="t-adj" data-tadj="60" title="Add 1 minute">+1m</button>
+      <button type="button" class="t-adj" data-tadj="-60" title="Subtract 1 minute">−1m</button>
+    </div>
+  </div>
   <div class="frame a up" style="--d:1.35s;left:640px;top:548px;width:380px;height:380px;border-radius:28px"><div class="kbi" style="background-image:url(img/phones.jpg)"></div></div>
   <div class="card qrbox a zoom" style="--d:.4s"><div class="qr" id="qr"></div><div class="scan"><svg class="icon"><use href="#i-phone"/></svg>Scan with your phone camera (English only)</div><div class="url" id="qrUrl"></div></div>
-  <aside class="notes">(~10 min) Start the 10:00 timer and walk around! As students submit in English, gemini-decision-1 simultaneously classifies every question into 8 categories (7 areas + Other) AND matches it against our 15 expected questions. You can switch to the next slide anytime—the same 10:00 timer continues live on the Dashboard too!</aside>
+  <aside class="notes">(~7 min) Start the 7:00 timer (you can tap +1m / −1m even while running!) and walk around! As students submit in English, gemini-decision-1 simultaneously classifies every question into 8 categories (7 areas + Other) AND matches it against our 26 expected questions. You can switch to the next slide anytime—the same timer stays synced live on the Dashboard too!</aside>
 </section>
 
 <!-- 22 LIVE DASHBOARD (GEMINI DECISION API) -->
@@ -1448,10 +1666,15 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   <div class="dash-h">
     <div class="kicker a">Live · gemini-decision-1</div>
     <h1 class="h a" style="--d:.15s">Your questions, sorted live <small>カテゴリ分類 ＆ 想定質問判定</small></h1>
-    <div class="dash-timer" id="dashTimer"><button type="button">▶ Start 10:00</button><span class="clock">10:00</span></div>
+    <div class="dash-timer" id="dashTimer">
+      <button type="button" class="t-main">▶ Start 7:00</button>
+      <span class="clock">7:00</span>
+      <button type="button" class="t-adj" data-tadj="-60" title="Subtract 1 minute">−1m</button>
+      <button type="button" class="t-adj" data-tadj="60" title="Add 1 minute">+1m</button>
+    </div>
   </div>
   <div class="board" id="board"></div>
-  <aside class="notes">(~4 min) Look at the live board! The 10-minute timer stays synced right in the top-right header. gemini-decision-1 sorted every question into 7 categories + Other AND tagged ★ Critical and ✓ Expected hits, with Japanese translations below. Now let's check Mr. Sato's answers on the next slides!</aside>
+  <aside class="notes">(~4 min) Look at the live board! The 7-minute timer stays synced right in the top-right header (with live −1m / +1m controls). Each category list is scrollable for 220 students, and clicking a category header opens full-screen focus. Now let's check Mr. Sato's answers on the next slides!</aside>
 </section>
 
 <!-- 20 ANSWER CHECK 1: CRITICAL QUESTIONS ASKED BY STUDENTS -->
@@ -1481,7 +1704,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
     <h1 class="h split" style="--d:.15s">Critical questions <span class="g">nobody asked!</span></h1>
   </div>
   <div id="ansCritMissed"></div>
-  <aside class="notes">(~2.5 min) Now look closely—THESE are the critical questions nobody asked (shown BIG!). Missing even ONE of these—tiny ~$4k promo budget, only 2 months until opening, congested opening-day Wi-Fi &amp; weak indoor signal behind CADT, zero appetite to download an app when everyone has Telegram, or 15 separate restaurants—completely sinks a native app project! (Press → for next page.)</aside>
+  <aside class="notes">(~2.5 min) Now look closely—THESE are the critical questions nobody asked (shown BIG!). Missing even ONE of these—tiny ~$4k promo budget, only 3 months until opening, congested opening-day Wi-Fi &amp; weak indoor signal behind CADT, zero appetite to download an app when everyone has Telegram, or 15 separate restaurants—completely sinks a native app project! (Press → for next page.)</aside>
 </section>
 
 <!-- 23 ANSWER CHECK 4: REMAINING EXPECTED Q&A (COMPACT READABLE GRID) -->
@@ -1503,8 +1726,8 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   <div class="prop3">
     <div class="card pwhy a up" style="--d:.55s;--c:#FF4D6D">
       <span class="ic"><svg class="icon"><use href="#i-clock"/></svg></span>
-      <b>2 Months &amp; Crowded Net</b>
-      <p>No time for store review—and opening crowds + smartphone-heavy students nearby slow down downloads.</p>
+      <b>3 Months &amp; Crowded Net</b>
+      <p>Tight for iOS + Android + store review—and opening crowds + smartphone-heavy students nearby slow down downloads.</p>
     </div>
     <div class="card pwhy a up" style="--d:.75s;--c:#E9A400">
       <span class="ic"><svg class="icon"><use href="#i-brief"/></svg></span>
@@ -1525,9 +1748,9 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         <span>Scan QR → 2 taps → Done! Fast to build using existing Telegram features, works even on weak 4G.</span>
       </div>
     </div>
-    <div class="cost-pill">2 months OK · Budget OK!</div>
+    <div class="cost-pill">3 months OK · Budget OK!</div>
   </div>
-  <aside class="notes">(~2 min) Here is the "Aha!" moment of requirements definition! If you just tell AI "build a smartphone app", AI blindly writes a native app that fails. A great human engineer tells Mr. Sato: "I propose NOT building an app!" Why? 1) Only 2 months + weak signal at opening; 2) Small ~$4,000 promo budget; 3) Zero download friction needed. Click: With a Telegram Bot, visitors scan a QR, tap twice, and walk around shopping—built in weeks at a fraction of the cost!</aside>
+  <aside class="notes">(~2 min) Here is the "Aha!" moment of requirements definition! If you just tell AI "build a smartphone app", AI blindly writes a native app that fails. A great human engineer tells Mr. Sato: "I propose NOT building an app!" Why? 1) Only 3 months + weak signal at opening; 2) Small ~$4,000 promo budget; 3) Zero download friction needed. Click: With a Telegram Bot, visitors scan a QR, tap twice, and walk around shopping—built well within 3 months at a fraction of the cost!</aside>
 </section>
 
 <!-- 25 LIVE INTERACTIVE PROTOTYPE: 3-PHONE TELEGRAM BOT -->
@@ -1607,10 +1830,10 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   <aside class="notes">(~1.5 min) Three takeaways from AEONA Mall 4: 1) Who &amp; in what network/environment? 2) Why &amp; what are the real budget/time limits? 3) Is a native app really the best way—or is Telegram 10x better? Click: And 確認 (kakunin)—show a clickable prototype early just like we did!</aside>
 </section>
 
-<!-- 31 PART 3 WRAP-UP: AI-ERA HACKING & WHY YOUR SPECIALTY MATTERS -->
+<!-- 31 PART 2 WRAP-UP: AI-ERA HACKING & WHY YOUR SPECIALTY MATTERS -->
 <section class="slide" data-title="AI-Era Cyber Risks & Your Specialty">
   <div class="pad">
-    <div class="kicker a">Part 3 Wrap-Up · Why Tech Depth Matters</div>
+    <div class="kicker a">Part 2 Wrap-Up · Why Tech Depth Matters</div>
     <h1 class="h m split" style="--d:.2s">AI speeds up hacking too.<br><span class="g">Your specialty protects systems.</span></h1>
   </div>
   <div class="inc3">
@@ -1637,15 +1860,15 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
     <div><p>CS · Cybersecurity · Network — your CADT major is vital!</p><small>Recent AI-driven hacking &amp; ransomware troubles · 26% of you study Cybersecurity, 14% Network</small></div>
     <div class="n">+110,000</div>
   </div>
-  <aside class="notes">(~1.5 min) Before we wrap up Part 3: remember that AI doesn't just write apps—attackers also use AI to accelerate hacking! Look at real cyberattacks in Japan recently (2 months shipping halted, 4 months online orders stopped, 3 days hospital care stopped). Click: Japan alone needs +110,000 more cybersecurity &amp; infrastructure engineers. Your CS, Cybersecurity, and Network skills at CADT are more critical than ever!</aside>
+  <aside class="notes">(~1.5 min) Before we wrap up Part 2: remember that AI doesn't just write apps—attackers also use AI to accelerate hacking! Look at real cyberattacks in Japan recently (2 months shipping halted, 4 months online orders stopped, 3 days hospital care stopped). Click: Japan alone needs +110,000 more cybersecurity &amp; infrastructure engineers. Your CS, Cybersecurity, and Network skills at CADT are more critical than ever!</aside>
 </section>
 
-<!-- 32 PART 3 SUMMARY: 4-LAYER STACK TO BECOME A WORLD-CLASS ENGINEER -->
-<section class="slide" data-title="Part 3 Summary: 4-Layer Career Stack" data-fx="petals">
+<!-- 32 PART 2 SUMMARY: 4-LAYER STACK TO BECOME A WORLD-CLASS ENGINEER -->
+<section class="slide" data-title="Part 2 Summary: 4-Layer Career Stack" data-fx="petals">
   <div class="bg"><div class="kbi" style="background-image:url(img/world_bridge.jpg);--kbo:76% 45%"></div></div>
   <div style="position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.97) 54%,rgba(255,255,255,.58) 70%,rgba(255,255,255,0) 86%);z-index:1"></div>
   <div class="pad" style="left:86px;top:48px;width:1300px">
-    <div class="kicker a">Part 3 Summary · Becoming a Global Engineer</div>
+    <div class="kicker a">Part 2 Summary · Becoming a Global Engineer</div>
     <h1 class="h s split" style="--d:.15s;white-space:nowrap">Stack <span class="g">4 layers</span> to succeed anywhere.</h1>
   </div>
 
@@ -1745,8 +1968,26 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 • Click 4 (Crown): By stacking all 4 layers together, you become an engineer who succeeds ANYWHERE in the world!</aside>
 </section>
 
-<!-- 33 03: TRY EASY JAPANESE! (TOKYO & MT. FUJI + IMAGE-SWAP LIP-SYNC + STUDENT VOICE) -->
-<section class="slide" id="jpIntroSlide" data-title="Try Easy Japanese!" data-fx="petals">
+<!-- PART 3 CHAPTER COVER -->
+<section class="slide part-cover" data-title="Part 3: Try Basic Japanese!" style="--pc:#12B886">
+  <div class="pc-stripe"></div>
+  <div class="pc-num">03</div>
+  <div class="pc-main">
+    <div class="pc-pill a pop" style="--d:.1s"><i></i>Part 3</div>
+    <h1 class="a up" style="--d:.25s">Try <em>Basic</em><br>Japanese!</h1>
+    <p class="pc-sub a up" style="--d:.45s">Speak a simple 5-line self-introduction</p>
+  </div>
+  <div class="pc-track a up" style="--d:.6s">
+    <div class="pc-step done"><span class="pn">✓</span><b>IT Jobs &amp; Skills in the AI Era</b></div>
+    <div class="pc-step done"><span class="pn">✓</span><b>Live Workshop: AEONA Mall 4</b></div>
+    <div class="pc-step cur"><span class="pn">03</span><b>Try Basic Japanese!</b></div>
+    <div class="pc-step"><span class="pn">04</span><b>Japanese IT Pathway Guide</b></div>
+  </div>
+  <aside class="notes">(~20 sec) Now let's switch gears for Part 3: Try Basic Japanese! Remember 76% of you worried about Japanese—let's try speaking a friendly 5-line self-introduction together! (Tip: Press J anytime to jump straight to the Japanese learning slide.)</aside>
+</section>
+
+<!-- 33 PART 3: TRY BASIC JAPANESE! (TOKYO & MT. FUJI + IMAGE-SWAP LIP-SYNC + STUDENT VOICE) -->
+<section class="slide" id="jpIntroSlide" data-title="Try Basic Japanese!" data-fx="petals">
   <div class="bg">
     <div class="jp-bg-stage" id="jpStage" data-mouth="0">
       <img class="jp-bg-base" src="img/jp_intro_tokyo.jpg" alt="">
@@ -1895,16 +2136,22 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
 
 <!-- ================= SEPARATE SECTION: JAPANESE IT PATHWAY (5–10 min, NO Question QR) ================= -->
 
-<!-- 34 JITP DIVIDER -->
-<section class="slide" data-title="Japanese IT Pathway" data-fx="petals">
-  <div class="bg"><div class="kbi" style="background-image:url(img/hero.jpg);--kbo:70% 50%"></div></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 40%,rgba(255,255,255,0) 68%);z-index:1"></div>
-  <div class="pad" style="width:940px;top:270px">
-    <div class="kicker a">04 · Answering Your Requests (85% Interested!)</div>
-    <h1 class="h l split" style="--d:.2s">Japanese <span class="g">IT Pathway</span></h1>
-    <p class="sub a" style="--d:1.0s">You asked how the program works—let’s take a closer look than Session 1.</p>
+<!-- PART 4 CHAPTER COVER -->
+<section class="slide part-cover" data-title="Part 4: Japanese IT Pathway Guide" style="--pc:#F59E0B">
+  <div class="pc-stripe"></div>
+  <div class="pc-num">04</div>
+  <div class="pc-main">
+    <div class="pc-pill a pop" style="--d:.1s"><i></i>Part 4</div>
+    <h1 class="a up" style="--d:.25s">Japanese IT<br><em>Pathway Guide</em></h1>
+    <p class="pc-sub a up" style="--d:.45s">2-year blueprint, support &amp; how to join</p>
   </div>
-  <aside class="notes">(~0.5 min) Finally, Agenda 04! Since 85% of you are interested in working in Japan and so many of you asked how the Japanese IT Pathway actually works, let's take a closer, more concrete look than we did in Session 1! (No Question QR in this part.)</aside>
+  <div class="pc-track a up" style="--d:.6s">
+    <div class="pc-step done"><span class="pn">✓</span><b>IT Jobs &amp; Skills in the AI Era</b></div>
+    <div class="pc-step done"><span class="pn">✓</span><b>Live Workshop: AEONA Mall 4</b></div>
+    <div class="pc-step done"><span class="pn">✓</span><b>Try Basic Japanese!</b></div>
+    <div class="pc-step cur"><span class="pn">04</span><b>Japanese IT Pathway Guide</b></div>
+  </div>
+  <aside class="notes">(~0.5 min) Finally, Part 4: Japanese IT Pathway Guide! Since 85% of you are interested in working in Japan and asked how the program works, let's share the 2-year blueprint, support, and how to join. (No Question QR in this part.)</aside>
 </section>
 
 <!-- 27 JITP VIDEO -->
@@ -2100,7 +2347,7 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
 </div></div>
 
 <div id="notes-panel"></div>
-<div id="help"><b>→ / Space</b> next · <b>←</b> back · <b>F</b> full screen · <b>P</b> presenter window · <b>N</b> notes · <b>G</b> overview · <b>B</b> black screen</div>
+<div id="help"><b>→ / Space</b> next · <b>←</b> back · <b>J</b> Japanese · <b>F</b> full screen · <b>P</b> presenter window · <b>N</b> notes · <b>G</b> overview · <b>B</b> black screen</div>
 <div id="black"></div>
 
 <script src="live/config.js"></script>
@@ -2596,12 +2843,13 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
     else if (k === 'p' || k === 'P') openPresenter();
     else if (k === 'g' || k === 'G' || k === 'o' || k === 'O') toggleOverview();
     else if (k === 'Escape' && ov) toggleOverview(false);
+    else if (k === 'j' || k === 'J') { if (jpSlide) { const idx = slides.indexOf(jpSlide); if (idx >= 0) go(idx); } }
     else if (k === 'b' || k === 'B' || k === '.') document.getElementById('black').classList.toggle('on');
     else if (k === 'r' || k === 'R') t0 = Date.now();
     else if (k === '?') document.getElementById('help').classList.toggle('hide');
   }
   addEventListener('keydown', onKey);
-  deck.addEventListener('click', e => { if (!ov && !e.target.closest('a,button,video,.lq,.qav,.tg-stage,.timer,.qrbox')) next(); });
+  deck.addEventListener('click', e => { if (!ov && !e.target.closest('a,button,video,.lq,.qav,.tg-stage,.timer,.dash-timer,.qrbox')) next(); });
   document.querySelectorAll('section[data-video]').forEach(sec => {
     const v = sec.querySelector('video');
     const toggle = e => { e.stopPropagation(); if (v.paused) { v.play(); sec.classList.remove('paused'); } else { v.pause(); sec.classList.add('paused'); } };
@@ -2674,33 +2922,63 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
   }
   const timers = [document.getElementById('timer'), document.getElementById('dashTimer')].filter(Boolean);
   if (timers.length) {
-    const TOTAL = 10 * 60;
-    let end = 0, tick = null;
+    let baseSec = 7 * 60;
+    let end = 0, tick = null, isDone = false;
     const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
     const syncUI = (text, btnTxt, mode) => {
+      isDone = (mode === 'done');
       timers.forEach(el => {
         el.querySelector('.clock').textContent = text;
-        if (btnTxt) el.querySelector('button').textContent = btnTxt;
+        const mainBtn = el.querySelector('.t-main');
+        if (btnTxt && mainBtn) mainBtn.textContent = btnTxt;
         el.classList.toggle('run', mode === 'run');
         el.classList.toggle('done', mode === 'done');
       });
     };
     const stop = () => { clearInterval(tick); tick = null; };
-    timers.forEach(el => el.querySelector('button').addEventListener('click', e => {
-      e.stopPropagation();
-      if (tick || el.classList.contains('done')) {
-        stop();
-        syncUI(fmt(TOTAL), '▶ Start 10:00', 'idle');
-        return;
-      }
-      end = Date.now() + TOTAL * 1000;
-      syncUI(fmt(TOTAL), '↺ Reset', 'run');
+    const startInterval = () => {
+      stop();
       tick = setInterval(() => {
         const left = Math.max(0, Math.round((end - Date.now()) / 1000));
         if (!left) { stop(); syncUI("Time's up!", '↺ Reset', 'done'); }
         else syncUI(fmt(left), null, 'run');
       }, 250);
-    }));
+    };
+    timers.forEach(el => {
+      const mainBtn = el.querySelector('.t-main');
+      if (mainBtn) {
+        mainBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          if (tick || isDone) {
+            stop();
+            syncUI(fmt(baseSec), '▶ Start ' + fmt(baseSec), 'idle');
+            return;
+          }
+          end = Date.now() + baseSec * 1000;
+          syncUI(fmt(baseSec), '↺ Reset', 'run');
+          startInterval();
+        });
+      }
+      el.querySelectorAll('.t-adj').forEach(adjBtn => {
+        adjBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          const delta = parseInt(adjBtn.dataset.tadj, 10) || 0;
+          if (tick) {
+            end = Math.min(Date.now() + 60 * 60 * 1000, end + delta * 1000);
+            const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+            if (!left) { stop(); syncUI("Time's up!", '↺ Reset', 'done'); }
+            else syncUI(fmt(left), null, 'run');
+          } else if (isDone && delta > 0) {
+            end = Date.now() + delta * 1000;
+            syncUI(fmt(delta), '↺ Reset', 'run');
+            startInterval();
+          } else {
+            baseSec = Math.max(60, Math.min(30 * 60, baseSec + delta));
+            syncUI(fmt(baseSec), '▶ Start ' + fmt(baseSec), 'idle');
+          }
+        });
+      });
+    });
   }
 
   fit();

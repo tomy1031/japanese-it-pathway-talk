@@ -277,6 +277,11 @@
           <!-- PHONE 1: CUSTOMER -->
           <div class="tg-col">
             <div class="tg-role cust">🛍️ 1. Customer’s Telegram</div>
+            <div class="tg-extbar">
+              <span class="tg-extlbl">QR</span>
+              <button type="button" class="tg-tab ${S.cust.shop==='shop_a'?'on':''}" data-cshop="shop_a">🍜 Shop A</button>
+              <button type="button" class="tg-tab ${S.cust.shop==='shop_b'?'on':''}" data-cshop="shop_b">🍣 Shop B</button>
+            </div>
             <div class="tg-phone">
               <div class="tg-screen">
                 <div class="tg-appbar">
@@ -285,10 +290,6 @@
                     <b>AEONA Mall 4 Dining <span class="tg-vbadge">✓</span></b>
                     <span>official bot · zero download</span>
                   </div>
-                </div>
-                <div class="tg-subbar">
-                  <button type="button" class="tg-tab ${S.cust.shop==='shop_a'?'on':''}" data-cshop="shop_a">🍜 Scan QR: Shop A</button>
-                  <button type="button" class="tg-tab ${S.cust.shop==='shop_b'?'on':''}" data-cshop="shop_b">🍣 Scan QR: Shop B</button>
                 </div>
                 <div class="tg-body p1-body">
                   <div class="tg-card">
@@ -314,7 +315,7 @@
                         ` : ''}
                         ${stCust.askBabyChair ? `<button type="button" class="tg-chip ${S.cust.babyChair?'on':''}" data-tog="baby">👶 Baby chair</button>` : ''}
                         ${stCust.askStroller ? `<button type="button" class="tg-chip ${S.cust.stroller?'on':''}" data-tog="stroller">🛒 Stroller</button>` : ''}
-                      </div>` : `<div style="font-size:12.5px;color:#68758E;font-weight:600">Simple mode: party size only (configured in Store Master)</div>`}
+                      </div>` : `<div style="font-size:12.5px;color:#68758E;font-weight:600">Simple mode: party size only (configured in Store Settings)</div>`}
                       <button type="button" class="tg-cta" data-act="join">🎟️ Join Waiting List</button>
                     </div>
                   </div>
@@ -324,9 +325,15 @@
             </div>
           </div>
 
-          <!-- PHONE 2: SHOP A ADMIN -->
+          <!-- PHONE 2: SHOP A MANAGER & STAFF -->
           <div class="tg-col">
-            <div class="tg-role shopa">👨‍🍳 2. Shop A Manager’s Telegram</div>
+            <div class="tg-role shopa">👨‍🍳 2. Shop A Manager &amp; Staff Telegram</div>
+            <div class="tg-extbar">
+              <span class="tg-extlbl">Phone</span>
+              <button type="button" class="tg-tab ${S.shopA.actorId==='123456789'?'on':''}" data-actor="123456789">👤 Manager A</button>
+              <button type="button" class="tg-tab ${S.shopA.actorId==='555019283'?'on':''}" data-actor="555019283">👤 Staff B</button>
+              <button type="button" class="tg-tab warn" data-act="invqr">🔑 Invite QR</button>
+            </div>
             <div class="tg-phone">
               <div class="tg-screen">
                 <div class="tg-appbar">
@@ -335,11 +342,6 @@
                     <b>AEONA Queue Admin <span class="tg-vbadge">✓</span></b>
                     <span>Bound to: Shop A ONLY · ID ${esc(S.shopA.actorId)}</span>
                   </div>
-                </div>
-                <div class="tg-subbar">
-                  <button type="button" class="tg-tab ${S.shopA.actorId==='123456789'?'on':''}" data-actor="123456789">👤 Manager A</button>
-                  <button type="button" class="tg-tab ${S.shopA.actorId==='555019283'?'on':''}" data-actor="555019283">👤 Staff B</button>
-                  <button type="button" class="tg-tab warn" data-act="invqr">🔑 Invite QR</button>
                 </div>
                 <div class="tg-body p2-body">
                   ${S.shopA.msgs.map(m => `<div class="tg-msg ${m.kind}">${m.html}<span class="tg-time">${tm}</span></div>`).join('')}
@@ -369,33 +371,40 @@
             </div>
           </div>
 
-          <!-- PHONE 3: MULTI-STORE ISOLATION & STORE MASTER -->
+          <!-- PHONE 3: STORE MANAGER (SHOP B) & MALL ADMIN -->
           <div class="tg-col">
-            <div class="tg-role guard">🛡️ 3. Isolation &amp; Store Master</div>
+            <div class="tg-role guard">🛡️ 3. Store Manager &amp; Admin Telegram</div>
+            <div class="tg-extbar">
+              <span class="tg-extlbl">Role</span>
+              <button type="button" class="tg-tab ${S.rightTab==='shopb'?'on':''}" data-rtab="shopb">🍣 Shop B Manager</button>
+              <button type="button" class="tg-tab ${S.rightTab==='master'?'on':''}" data-rtab="master">🛠️ Mall Admin</button>
+            </div>
             <div class="tg-phone">
               <div class="tg-screen">
                 <div class="tg-appbar ${S.rightTab==='shopb'?'shopb':'master'}">
                   <div class="tg-av">${S.rightTab==='shopb'?'🍣':'⚙️'}</div>
                   <div class="tg-hinfo">
-                    <b>${S.rightTab==='shopb' ? 'Shop B Staff (ID: 987654321)' : 'Mall & Store Master Settings'}</b>
-                    <span>${S.rightTab==='shopb' ? 'Bound to: Shop B (Sushi Masa) ONLY' : 'Invite QR · Staff IDs · Per-shop rules'}</span>
+                    <b>${S.rightTab==='shopb' ? 'Shop B Manager (ID: 987654321)' : 'AEONA Mall Admin Console'}</b>
+                    <span>${S.rightTab==='shopb' ? 'Shop B (Sushi Masa) ONLY · Own queue & settings' : 'Select any store · Invite QR · Staff · Rules'}</span>
                   </div>
-                </div>
-                <div class="tg-subbar">
-                  <button type="button" class="tg-tab ${S.rightTab==='shopb'?'on':''}" data-rtab="shopb">🍣 Shop B Staff</button>
-                  <button type="button" class="tg-tab ${S.rightTab==='master'?'on':''}" data-rtab="master">⚙️ Store Master</button>
                 </div>
 
                 ${S.rightTab === 'shopb' ? `
                 <div class="tg-body p3-body">
                   <div class="tg-qbox">
-                    <div class="tg-qhead"><span>📋 Shop B Queue (Shop B Only)</span><span>${shopBTickets.length} waiting</span></div>
+                    <div class="tg-qhead"><span>📋 Shop B Queue (Own Store Only)</span><span>${shopBTickets.length} waiting</span></div>
                     ${shopBTickets.map(t => `
                       <div class="tg-qitem">
                         <div class="tg-qrow"><span class="tg-tno">${esc(t.no)}</span><span class="tg-qstat">⏳ Waiting #${t.pos}</span></div>
                         <div class="tg-qmeta">${esc(t.guests)} · ${esc(t.prefs)}</div>
                       </div>
                     `).join('')}
+                  </div>
+                  <div class="tg-mcard">
+                    <h4><span>⚙️ My Store Settings (Shop B Only)</span><span style="color:#4B5E82;font-size:12px">store_id: shop_b</span></h4>
+                    <div class="tg-trow"><span>Table / Counter preference</span><button type="button" class="tg-sw ${S.stores.shop_b.askSeat?'on':''}" data-brule="askSeat"></button></div>
+                    <div class="tg-trow"><span>Baby chair option</span><button type="button" class="tg-sw ${S.stores.shop_b.askBabyChair?'on':''}" data-brule="askBabyChair"></button></div>
+                    <div class="tg-trow"><span>Stroller space option</span><button type="button" class="tg-sw ${S.stores.shop_b.askStroller?'on':''}" data-brule="askStroller"></button></div>
                   </div>
                   ${S.shopBMsgs.map(m => `<div class="tg-msg ${m.kind}">${m.html}<span class="tg-time">${tm}</span></div>`).join('')}
                 </div>
@@ -405,12 +414,18 @@
                 ` : `
                 <div class="tg-body p3-body">
                   <div class="tg-mcard">
-                    <h4><span>① Shop A Admin Invite QR</span><span style="color:#12B886;font-size:12px">store_id: shop_a</span></h4>
+                    <h4>
+                      <span>🏬 Select Store (Admin)</span>
+                      <span style="display:inline-flex;gap:5px">
+                        <button type="button" class="tg-chip ${S.masterShop==='shop_a'?'on':''}" style="padding:4px 10px;font-size:12.5px" data-mshop="shop_a">🍜 Shop A</button>
+                        <button type="button" class="tg-chip ${S.masterShop==='shop_b'?'on':''}" style="padding:4px 10px;font-size:12.5px" data-mshop="shop_b">🍣 Shop B</button>
+                      </span>
+                    </h4>
                     <div class="tg-inv">
                       <div class="tg-inv-qr"></div>
-                      <div><code>${S.stores.shop_a.invite}</code><small>Scan once to link staff Telegram ID to Shop A</small></div>
+                      <div><code>${stMaster.invite}</code><small>Invite QR for ${esc(stMaster.label)} (<code>${stMaster.id}</code>)</small></div>
                     </div>
-                    ${S.stores.shop_a.admins.map(a => `
+                    ${stMaster.admins.map(a => `
                       <div class="tg-srow">
                         <span>👤 ${esc(a.name)} <code style="color:#68758E">${a.id}</code></span>
                         <button type="button" class="${a.active?'rm':'add'}" data-staff="${a.id}">${a.active ? 'Remove ✕' : 'Re-add ＋'}</button>
@@ -419,17 +434,11 @@
                   </div>
 
                   <div class="tg-mcard">
-                    <h4>
-                      <span>③ Per-Shop Question Toggles</span>
-                      <span style="display:inline-flex;gap:4px">
-                        <button type="button" class="tg-chip ${S.masterShop==='shop_a'?'on':''}" style="padding:3px 9px;font-size:12px" data-mshop="shop_a">Shop A</button>
-                        <button type="button" class="tg-chip ${S.masterShop==='shop_b'?'on':''}" style="padding:3px 9px;font-size:12px" data-mshop="shop_b">Shop B</button>
-                      </span>
-                    </h4>
+                    <h4><span>⚙️ Question Rules — ${esc(stMaster.name)}</span></h4>
                     <div class="tg-trow"><span>Table / Counter preference</span><button type="button" class="tg-sw ${stMaster.askSeat?'on':''}" data-rule="askSeat"></button></div>
                     <div class="tg-trow"><span>Baby chair option</span><button type="button" class="tg-sw ${stMaster.askBabyChair?'on':''}" data-rule="askBabyChair"></button></div>
                     <div class="tg-trow"><span>Stroller space option</span><button type="button" class="tg-sw ${stMaster.askStroller?'on':''}" data-rule="askStroller"></button></div>
-                    <div style="font-size:12px;color:#56627A;font-weight:600">↑ Toggle ON/OFF to update the Customer Phone on the left live!</div>
+                    <div style="font-size:12px;color:#56627A;font-weight:600">↑ Toggle ON/OFF to update the Customer Phone live!</div>
                   </div>
                 </div>
                 `}
@@ -469,7 +478,7 @@
       if (btn.dataset.rtab) { S.rightTab = btn.dataset.rtab; render(); return; }
       if (btn.dataset.act === 'hack') { testCrossShopHack(); return; }
       if (btn.dataset.staff) {
-        const adm = S.stores.shop_a.admins.find(a => a.id === btn.dataset.staff);
+        const adm = S.stores[S.masterShop].admins.find(a => a.id === btn.dataset.staff);
         if (adm) adm.active = !adm.active;
         render(); return;
       }
@@ -478,6 +487,12 @@
         const k = btn.dataset.rule;
         S.stores[S.masterShop][k] = !S.stores[S.masterShop][k];
         S.cust.shop = S.masterShop;
+        render(); return;
+      }
+      if (btn.dataset.brule) {
+        const k = btn.dataset.brule;
+        S.stores.shop_b[k] = !S.stores.shop_b[k];
+        S.cust.shop = 'shop_b';
         render(); return;
       }
     });
