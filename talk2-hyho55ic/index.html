@@ -555,34 +555,61 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .crown-front b{display:block;font-size:25px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.16)}
 .crown-front span{font-size:17.5px;font-weight:800;background:rgba(15,23,42,.24);padding:7px 14px;border-radius:99px;white-space:nowrap;flex:none;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
 
-/* Slide 33: Easy Japanese Self-Introduction (matching image.png layout + Tokyo/Mt.Fuji background) */
+/* Slide 33: Easy Japanese Self-Introduction (Tokyo/Mt.Fuji + Image-Swap Lip-Sync + Student Voice) */
+.jp-bg-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:1376/768;height:100%;min-width:100%;user-select:none;pointer-events:none}
+.jp-bg-base{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+.jp-mouth{position:absolute;left:78.5610%;top:40.7552%;width:5.5233%;height:6.7708%;display:block;opacity:0;pointer-events:none}
+.jp-bg-stage[data-mouth="0"] .m-closed{opacity:1}
+.jp-bg-stage[data-mouth="2"] .m-open{opacity:1}
+.jp-char-hit{position:absolute;right:40px;top:240px;width:540px;height:780px;z-index:5;cursor:pointer;background:transparent;border:0}
+.jp-speech-pop{position:absolute;right:470px;top:238px;z-index:8;display:inline-flex;align-items:center;gap:12px;padding:13px 22px;border-radius:24px;background:rgba(255,255,255,.97);border:2.5px solid #FF4D6D;color:#14213D;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif;font-size:26px;font-weight:900;box-shadow:0 18px 42px rgba(20,33,61,.18);opacity:0;transform:translateY(10px) scale(.92);pointer-events:none;transition:opacity .22s var(--ease),transform .28s cubic-bezier(.18,.88,.24,1);white-space:nowrap}
+.jp-speech-pop::after{content:"";position:absolute;right:-14px;top:52%;margin-top:-10px;border:10px solid transparent;border-right:0;border-left-color:#FF4D6D}
+.jp-speech-pop.on{opacity:1;transform:none}
+.jp-eqbars{display:inline-flex;align-items:flex-end;gap:3px;height:20px}
+.jp-eqbars i{display:block;width:4px;height:6px;border-radius:99px;background:var(--grad);animation:jpEq .42s ease-in-out infinite alternate}
+.jp-eqbars i:nth-child(2){animation-delay:.12s}
+.jp-eqbars i:nth-child(3){animation-delay:.24s}
+@keyframes jpEq{from{height:5px}to{height:20px}}
 .jp-head{position:absolute;left:58px;top:30px;z-index:6}
 .jp-title{margin:8px 0 0;font-size:70px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:#14213D;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
 .jp-sub{margin:4px 0 0;font-size:30px;font-weight:800;letter-spacing:-.01em;color:#5B6B8A}
-.jp-khwrap{position:absolute;right:272px;top:68px;z-index:6;display:flex;align-items:flex-start}
+.jp-khwrap{position:absolute;right:248px;top:44px;z-index:7;display:flex;flex-direction:column;align-items:center;gap:12px}
+.jp-khrow{display:flex;align-items:flex-start}
 .jp-khrays{width:38px;height:38px;margin-right:-6px;margin-top:-14px;flex:none}
-.kh-flag{width:196px;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px rgba(20,33,61,.22);border:4px solid #fff}
+.kh-flag{width:186px;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px rgba(20,33,61,.22);border:4px solid #fff}
 .kh-flag svg{display:block;width:100%;height:auto}
-.jp-hello-wrap{position:absolute;left:290px;top:222px;z-index:6;display:inline-flex;align-items:center}
-.jp-hello{display:inline-flex;align-items:center;gap:22px;padding:15px 52px;border-radius:999px;background:linear-gradient(90deg,#FF4D6D 0%,#FF9436 100%);color:#fff;box-shadow:0 18px 40px rgba(255,77,109,.32);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
+.jp-playall{appearance:none;border:2px solid #fff;border-radius:999px;padding:10px 20px;background:linear-gradient(90deg,#14213D,#243B6B);color:#fff;font:800 18px var(--font);display:inline-flex;align-items:center;gap:9px;cursor:pointer;box-shadow:0 14px 32px rgba(20,33,61,.26);transition:transform .2s var(--ease),box-shadow .2s,background .25s;white-space:nowrap}
+.jp-playall:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(20,33,61,.32)}
+.jp-playall.playing{background:var(--grad);box-shadow:0 14px 34px rgba(255,77,109,.42)}
+.jp-hello-wrap{position:absolute;left:244px;top:222px;z-index:6;display:inline-flex;align-items:center}
+.jp-hello{display:inline-flex;align-items:center;gap:20px;padding:14px 20px 14px 40px;border-radius:999px;background:linear-gradient(90deg,#FF4D6D 0%,#FF9436 100%);color:#fff;box-shadow:0 18px 40px rgba(255,77,109,.32);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
 .jp-hello.hi{transform:scale(1.03);box-shadow:0 0 0 4px rgba(255,77,109,.28),0 22px 46px rgba(255,77,109,.4)}
 .jp-hello b{font-size:50px;font-weight:900;letter-spacing:.02em;line-height:1.1;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
 .jp-hello small{font-size:21px;font-weight:700;opacity:.92}
 .jp-hrays{width:36px;height:36px;margin-left:6px;margin-top:-42px}
 .jp-list{position:absolute;left:54px;top:356px;width:1138px;display:flex;flex-direction:column;gap:24px;z-index:6}
-.jp-rowcard{display:grid;grid-template-columns:88px 56px 1fr;align-items:center;gap:20px;padding:21px 28px 21px 24px;border-radius:26px;background:rgba(255,255,255,.97);border:1.5px solid #E6ECF5;border-left:12px solid var(--c);box-shadow:0 16px 38px rgba(20,33,61,.10);cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.jp-rowcard{display:grid;grid-template-columns:88px 56px 1fr auto;align-items:center;gap:20px;padding:20px 24px 20px 24px;border-radius:26px;background:rgba(255,255,255,.97);border:1.5px solid #E6ECF5;border-left:12px solid var(--c);box-shadow:0 16px 38px rgba(20,33,61,.10);cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
 .jp-rowcard.hi{transform:translateX(10px) scale(1.012);border-color:color-mix(in srgb,var(--c) 55%,#fff);border-left-width:12px;border-left-color:var(--c);box-shadow:0 22px 48px color-mix(in srgb,var(--c) 24%,rgba(20,33,61,.14))}
 .jp-icbox{width:88px;height:88px;border-radius:20px;background:var(--ibg);display:grid;place-items:center}
 .jp-icbox svg{width:60px;height:60px;display:block}
 .jp-cnum{width:54px;height:54px;border-radius:50%;border:3.5px solid var(--c);color:var(--c);display:grid;place-items:center;font-size:31px;font-weight:900;line-height:1}
-.jp-rcopy b{display:block;font-size:44px;font-weight:900;color:#14213D;letter-spacing:.01em;line-height:1.15;white-space:nowrap;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
-.jp-rcopy span{display:block;font-size:24px;font-weight:700;color:#5B6B8A;margin-top:5px;letter-spacing:.01em}
-.jp-outro{position:absolute;left:54px;bottom:42px;width:1368px;height:108px;border-radius:999px;background:linear-gradient(90deg,#FF4D6D 0%,#FF7847 54%,#FFA737 100%);color:#fff;display:flex;align-items:center;padding:0 42px;gap:28px;box-shadow:0 22px 50px rgba(255,77,109,.35);z-index:6;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s}
+.jp-rcopy{min-width:0}
+.jp-rcopy b{display:block;font-size:42px;font-weight:900;color:#14213D;letter-spacing:.01em;line-height:1.15;white-space:nowrap;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
+.jp-rcopy span{display:block;font-size:23px;font-weight:700;color:#5B6B8A;margin-top:5px;letter-spacing:.01em}
+/* Speak button on every phrase */
+.jp-spk{appearance:none;border:2px solid color-mix(in srgb,var(--c,#FF4D6D) 35%,#fff);background:color-mix(in srgb,var(--c,#FF4D6D) 10%,#fff);color:var(--c,#FF4D6D);border-radius:999px;padding:12px 20px;font:800 19px var(--font);display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),background .2s,color .2s,box-shadow .2s}
+.jp-spk:hover{transform:scale(1.05);background:var(--c,#FF4D6D);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--c,#FF4D6D) 38%,transparent)}
+.jp-spk.speaking{background:var(--c,#FF4D6D);color:#fff;border-color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--c,#FF4D6D) 26%,transparent),0 12px 28px color-mix(in srgb,var(--c,#FF4D6D) 45%,transparent);animation:jpSpkPulse .8s ease-in-out infinite alternate}
+@keyframes jpSpkPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.jp-spk.on-grad{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6);color:#fff;padding:10px 18px}
+.jp-spk.on-grad:hover,.jp-spk.on-grad.speaking{background:#fff;color:#FF4D6D;border-color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.jp-outro{position:absolute;left:54px;bottom:42px;width:1368px;height:108px;border-radius:999px;background:linear-gradient(90deg,#FF4D6D 0%,#FF7847 54%,#FFA737 100%);color:#fff;display:flex;align-items:center;padding:0 24px 0 40px;gap:24px;box-shadow:0 22px 50px rgba(255,77,109,.35);z-index:6;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s}
 .jp-outro.hi{transform:scale(1.015);box-shadow:0 0 0 4px rgba(255,150,60,.35),0 26px 58px rgba(255,77,109,.44)}
-.jp-outro svg{width:76px;height:64px;flex:none}
+.jp-outro svg{width:74px;height:62px;flex:none}
 .jp-outro .sep{width:2px;height:50px;background:rgba(255,255,255,.45);flex:none}
-.jp-outro b{font-size:45px;font-weight:900;letter-spacing:.01em;white-space:nowrap;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
-.jp-outro span{font-size:25px;font-weight:700;white-space:nowrap;opacity:.97}
+.jp-outro b{font-size:44px;font-weight:900;letter-spacing:.01em;white-space:nowrap;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
+.jp-outro span{font-size:24px;font-weight:700;white-space:nowrap;opacity:.97}
+.jp-outro .jp-spk{margin-left:auto}
 
 /* Slide 27: Video */
 .deckvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:4;cursor:pointer}
@@ -1710,10 +1737,23 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 • Click 4 (Crown): By stacking all 4 layers together, you become an engineer who succeeds ANYWHERE in the world!</aside>
 </section>
 
-<!-- 33 03: TRY EASY JAPANESE! (MATCHING IMAGE.PNG LAYOUT WITH NEW TOKYO & MT. FUJI BACKGROUND) -->
+<!-- 33 03: TRY EASY JAPANESE! (TOKYO & MT. FUJI + IMAGE-SWAP LIP-SYNC + STUDENT VOICE) -->
 <section class="slide" id="jpIntroSlide" data-title="Try Easy Japanese!" data-fx="petals">
-  <div class="bg"><div class="kbi" style="background-image:url(img/jp_intro_tokyo.jpg);--kbo:78% 45%"></div></div>
+  <div class="bg">
+    <div class="jp-bg-stage" id="jpStage" data-mouth="0">
+      <img class="jp-bg-base" src="img/jp_intro_tokyo.jpg" alt="">
+      <img class="jp-mouth m-closed" src="img/jp_mouth_closed.png" alt="">
+      <img class="jp-mouth m-open" src="img/jp_mouth_open.png" alt="">
+    </div>
+  </div>
   <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.94) 47%,rgba(255,255,255,.52) 61%,rgba(255,255,255,0) 75%);z-index:1"></div>
+
+  <!-- Clickable Character Area & Floating Live Speech Bubble -->
+  <button type="button" class="jp-char-hit" id="jpCharHit" aria-label="Click character to speak"></button>
+  <div class="jp-speech-pop" id="jpBubble">
+    <span class="jp-eqbars"><i></i><i></i><i></i></span>
+    <span id="jpBubbleTxt">こんにちは！</span>
+  </div>
 
   <!-- Header -->
   <div class="jp-head">
@@ -1722,26 +1762,29 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
     <p class="jp-sub a up" style="--d:.22s">Introduce Yourself in Japanese</p>
   </div>
 
-  <!-- Cambodia Flag Badge + Sparkle Rays -->
+  <!-- Cambodia Flag Badge + Sparkle Rays + Play All Button -->
   <div class="jp-khwrap a pop" style="--d:.35s">
-    <svg class="jp-khrays" viewBox="0 0 40 40" fill="none">
-      <path d="M8 28L22 33M15 14L27 24M27 5L34 18" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
-    </svg>
-    <div class="kh-flag" aria-label="Flag of Cambodia">
-      <svg viewBox="0 0 300 192">
-        <rect width="300" height="192" fill="#032EA1"/>
-        <rect y="48" width="300" height="96" fill="#E00025"/>
-        <g fill="#FFFFFF" stroke="#032EA1" stroke-width="1.2" stroke-linejoin="round">
-          <rect x="86" y="124" width="128" height="8" rx="1"/>
-          <rect x="94" y="115" width="112" height="9" rx="1"/>
-          <rect x="104" y="102" width="92" height="13" rx="1"/>
-          <path d="M 112 102 L 116 80 L 122 72 L 128 80 L 132 102 Z"/>
-          <path d="M 168 102 L 172 80 L 178 72 L 184 80 L 188 102 Z"/>
-          <path d="M 136 102 L 142 70 L 150 58 L 158 70 L 164 102 Z"/>
-          <rect x="142" y="108" width="16" height="24" fill="#FFFFFF"/>
-        </g>
+    <div class="jp-khrow">
+      <svg class="jp-khrays" viewBox="0 0 40 40" fill="none">
+        <path d="M8 28L22 33M15 14L27 24M27 5L34 18" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
       </svg>
+      <div class="kh-flag" aria-label="Flag of Cambodia">
+        <svg viewBox="0 0 300 192">
+          <rect width="300" height="192" fill="#032EA1"/>
+          <rect y="48" width="300" height="96" fill="#E00025"/>
+          <g fill="#FFFFFF" stroke="#032EA1" stroke-width="1.2" stroke-linejoin="round">
+            <rect x="86" y="124" width="128" height="8" rx="1"/>
+            <rect x="94" y="115" width="112" height="9" rx="1"/>
+            <rect x="104" y="102" width="92" height="13" rx="1"/>
+            <path d="M 112 102 L 116 80 L 122 72 L 128 80 L 132 102 Z"/>
+            <path d="M 168 102 L 172 80 L 178 72 L 184 80 L 188 102 Z"/>
+            <path d="M 136 102 L 142 70 L 150 58 L 158 70 L 164 102 Z"/>
+            <rect x="142" y="108" width="16" height="24" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      </div>
     </div>
+    <button type="button" class="jp-playall" id="jpPlayAll">🔊 Play All</button>
   </div>
 
   <!-- Line 0: Greeting Pill (こんにちは。) -->
@@ -1755,6 +1798,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
       </svg>
       <b>こんにちは。</b>
       <small>Konnichiwa.</small>
+      <button type="button" class="jp-spk on-grad" data-jpspk="0" aria-label="Speak Konnichiwa">🔊 Listen</button>
     </div>
     <svg class="jp-hrays" viewBox="0 0 40 40" fill="none">
       <path d="M6 18L12 4M16 24L28 11M21 32L36 27" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
@@ -1778,6 +1822,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         <b>わたしは ( name ) です。</b>
         <span>Watashi wa ( name ) desu.</span>
       </div>
+      <button type="button" class="jp-spk" data-jpspk="1" aria-label="Speak line 1">🔊 Speak</button>
     </div>
 
     <!-- Card ② -->
@@ -1794,6 +1839,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         <b>わたしは カンボジア人 です。</b>
         <span>Watashi wa Kanbojiajin desu.</span>
       </div>
+      <button type="button" class="jp-spk" data-jpspk="2" aria-label="Speak line 2">🔊 Speak</button>
     </div>
 
     <!-- Card ③ -->
@@ -1811,6 +1857,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         <b>わたしは CADT の がくせい です。</b>
         <span>Watashi wa CADT no gakusei desu.</span>
       </div>
+      <button type="button" class="jp-spk" data-jpspk="3" aria-label="Speak line 3">🔊 Speak</button>
     </div>
   </div>
 
@@ -1825,14 +1872,16 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
     <b>よろしくおねがいします。</b>
     <i class="sep"></i>
     <span>Yoroshiku onegai shimasu.</span>
+    <button type="button" class="jp-spk on-grad" data-jpspk="4" aria-label="Speak closing">🔊 Speak</button>
   </div>
 
   <aside class="notes">(~3 min) 76% of you wrote that Japanese feels scary or difficult—so let's experience how fun and approachable it actually is right now!
-Start with "Konnichiwa!"
-Click 1: ① Watashi wa (your name) desu.
-Click 2: ② Watashi wa Kanbojiajin desu.
-Click 3: ③ Watashi wa CADT no gakusei desu.
-Click 4: Yoroshiku onegai shimasu!
+• Each line speaks automatically in a friendly Japanese student voice with live lip-sync—or click any 🔊 Speak button (or the student!) to replay, or click 🔊 Play All for the full introduction!
+• Start: "こんにちは！"
+• Click 1: ① わたしは、ソカです！(example Cambodian name: Sokha)
+• Click 2: ② わたしは、カンボジア人です。
+• Click 3: ③ わたしは、CADTのがくせいです！
+• Click 4: よろしくおねがいします！
 Give everyone 60 seconds to turn to the person next to them and introduce themselves in Japanese!</aside>
 </section>
 
@@ -2219,22 +2268,161 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
   }
 
   const jpSlide = document.getElementById('jpIntroSlide');
+  const jpStage = document.getElementById('jpStage');
+  const jpBubble = document.getElementById('jpBubble');
+  const jpBubbleTxt = document.getElementById('jpBubbleTxt');
+  const jpPlayAllBtn = document.getElementById('jpPlayAll');
+  const JP_LINES = [
+    { src: 'audio/jp_0.mp3', txt: 'こんにちは！', env: [0,0,0,0,2,1,2,2,1,2,1,2,2,1,2,0,0,0] },
+    { src: 'audio/jp_1.mp3', txt: 'わたしは、ソカです！', env: [0,0,0,0,2,1,2,1,2,2,1,2,2,1,2,0,0,0,0,0,0,0,0,1,2,1,2,2,1,2,1,1,0,0] },
+    { src: 'audio/jp_2.mp3', txt: 'わたしは、カンボジア人です。', env: [0,0,0,0,2,1,2,1,1,2,2,1,2,2,1,1,0,0,0,0,0,0,0,0,1,2,1,2,2,1,2,2,1,2,1,2,2,1,2,1,1,1,0,0] },
+    { src: 'audio/jp_3.mp3', txt: 'わたしは、CADTの がくせいです！', env: [0,0,0,0,2,1,2,2,1,2,2,1,2,2,1,1,0,0,0,0,0,0,0,0,2,1,2,2,1,2,2,1,2,1,0,0,0,0,0,0,0,0,2,1,2,1,2,1,2,2,1,2,1,1,0,0] },
+    { src: 'audio/jp_4.mp3', txt: 'よろしくおねがいします！', env: [0,0,0,0,2,1,2,2,1,2,1,0,2,1,2,2,1,2,2,1,2,1,1,2,1,2,1,1,0,0] }
+  ];
+  let jpAudio = null, jpLipRaf = null, jpTtsTimer = null, jpAutoTimer = null, jpPlayingAll = false, jpCurLine = 0;
+
+  function setJpMouth(state) {
+    if (jpStage) jpStage.dataset.mouth = String(state);
+  }
+  function stopJpSpeech(keepAll = false) {
+    clearTimeout(jpAutoTimer);
+    if (!keepAll) {
+      jpPlayingAll = false;
+      if (jpPlayAllBtn) {
+        jpPlayAllBtn.classList.remove('playing');
+        jpPlayAllBtn.textContent = '🔊 Play All';
+      }
+    }
+    if (jpLipRaf) { cancelAnimationFrame(jpLipRaf); jpLipRaf = null; }
+    if (jpTtsTimer) { clearInterval(jpTtsTimer); jpTtsTimer = null; }
+    if (jpAudio) {
+      try { jpAudio.pause(); jpAudio.currentTime = 0; } catch (_) {}
+      jpAudio.onended = null;
+      jpAudio.onerror = null;
+      jpAudio = null;
+    }
+    if (window.speechSynthesis) {
+      try { speechSynthesis.cancel(); } catch (_) {}
+    }
+    setJpMouth(0);
+    if (jpBubble) jpBubble.classList.remove('on');
+    if (jpSlide) jpSlide.querySelectorAll('.jp-spk.speaking').forEach(b => b.classList.remove('speaking'));
+  }
+  function highlightJpLine(idx) {
+    jpCurLine = idx;
+    if (!jpSlide) return;
+    jpSlide.querySelectorAll('.jp-item').forEach(l => l.classList.toggle('hi', +l.dataset.jpline === idx));
+  }
   function syncJpHighlight() {
     if (!jpSlide) return;
     const shown = [...jpSlide.querySelectorAll('.jp-item.step.shown')];
     const activeIdx = shown.length ? +shown[shown.length - 1].dataset.jpline : 0;
-    jpSlide.querySelectorAll('.jp-item').forEach(l => l.classList.toggle('hi', +l.dataset.jpline === activeIdx));
+    highlightJpLine(activeIdx);
+  }
+  function speakJpLine(idx, opts = {}) {
+    if (!jpSlide || SHOT || idx < 0 || idx >= JP_LINES.length) return;
+    const info = JP_LINES[idx];
+    stopJpSpeech(!!opts.fromAll);
+    highlightJpLine(idx);
+
+    const btn = jpSlide.querySelector(`.jp-spk[data-jpspk="${idx}"]`);
+    if (btn) btn.classList.add('speaking');
+    if (jpBubbleTxt) jpBubbleTxt.textContent = info.txt;
+    if (jpBubble) jpBubble.classList.add('on');
+
+    const finish = () => {
+      if (jpLipRaf) { cancelAnimationFrame(jpLipRaf); jpLipRaf = null; }
+      if (jpTtsTimer) { clearInterval(jpTtsTimer); jpTtsTimer = null; }
+      setJpMouth(0);
+      if (btn) btn.classList.remove('speaking');
+      if (jpBubble) jpBubble.classList.remove('on');
+      if (opts.onDone) opts.onDone();
+    };
+
+    const fallbackTts = () => {
+      if (!window.speechSynthesis) { finish(); return; }
+      try {
+        const u = new SpeechSynthesisUtterance(info.txt);
+        u.lang = 'ja-JP';
+        u.rate = 0.96;
+        u.pitch = 1.08;
+        const pattern = [2, 1, 2, 0, 1, 2, 1];
+        let step = 0;
+        jpTtsTimer = setInterval(() => setJpMouth(pattern[step++ % pattern.length]), 115);
+        u.onend = finish;
+        u.onerror = finish;
+        speechSynthesis.speak(u);
+      } catch (_) {
+        finish();
+      }
+    };
+
+    try {
+      const a = new Audio(info.src);
+      jpAudio = a;
+      const tick = () => {
+        if (jpAudio !== a || a.paused || a.ended) return;
+        const fi = Math.floor(a.currentTime * 20);
+        const state = fi < info.env.length ? info.env[fi] : 0;
+        setJpMouth(state);
+        jpLipRaf = requestAnimationFrame(tick);
+      };
+      a.onended = finish;
+      a.onerror = () => { if (jpAudio === a) { jpAudio = null; fallbackTts(); } };
+      const p = a.play();
+      if (p && p.then) {
+        p.then(() => { if (jpAudio === a) jpLipRaf = requestAnimationFrame(tick); })
+         .catch(() => {
+           // Autoplay blocked before user gesture: quietly reset UI without throwing
+           if (opts.auto) { if (jpAudio === a) jpAudio = null; finish(); }
+           else if (jpAudio === a) { jpAudio = null; fallbackTts(); }
+         });
+      } else {
+        jpLipRaf = requestAnimationFrame(tick);
+      }
+    } catch (_) {
+      fallbackTts();
+    }
+  }
+  function playAllJp() {
+    if (!jpSlide || SHOT) return;
+    if (jpPlayingAll) { stopJpSpeech(false); return; }
+    // Ensure all lines are revealed so students see every phrase as he speaks
+    let st; while ((st = nextHidden(jpSlide))) showStep(st, true);
+    jpPlayingAll = true;
+    if (jpPlayAllBtn) {
+      jpPlayAllBtn.classList.add('playing');
+      jpPlayAllBtn.textContent = '⏹ Stop';
+    }
+    const runIdx = i => {
+      if (!jpPlayingAll || slides[cur] !== jpSlide) return;
+      if (i >= JP_LINES.length) { stopJpSpeech(false); return; }
+      speakJpLine(i, {
+        fromAll: true,
+        onDone: () => {
+          if (!jpPlayingAll) return;
+          jpAutoTimer = setTimeout(() => runIdx(i + 1), 320);
+        }
+      });
+    };
+    runIdx(0);
   }
   if (jpSlide) {
     jpSlide.addEventListener('click', e => {
+      const pa = e.target.closest('#jpPlayAll');
+      if (pa) { e.stopPropagation(); playAllJp(); return; }
+      const spk = e.target.closest('[data-jpspk]');
+      if (spk) { e.stopPropagation(); speakJpLine(+spk.dataset.jpspk); return; }
+      const ch = e.target.closest('#jpCharHit');
+      if (ch) { e.stopPropagation(); speakJpLine(jpCurLine); return; }
       const ln = e.target.closest('.jp-item');
       if (!ln || (ln.classList.contains('step') && !ln.classList.contains('shown'))) return;
       e.stopPropagation();
-      jpSlide.querySelectorAll('.jp-item').forEach(l => l.classList.toggle('hi', l === ln));
+      speakJpLine(+ln.dataset.jpline);
     });
   }
 
-  function showStep(st) {
+  function showStep(st, silent = false) {
     groupOf(st).forEach((g, i) => {
       g.style.setProperty('--d', (i * 0.14) + 's');
       g.classList.add('shown');
@@ -2242,8 +2430,12 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
       g.querySelectorAll(RUNSEL).forEach(arm);
     });
     syncJpHighlight();
+    if (!silent && !SHOT && slides[cur] === jpSlide && st.dataset.jpline !== undefined) {
+      speakJpLine(+st.dataset.jpline);
+    }
   }
   function hideStep(st) {
+    if (slides[cur] === jpSlide) stopJpSpeech(false);
     groupOf(st).forEach(g => {
       g.classList.remove('shown', 'run');
       g.querySelectorAll('.run').forEach(e => e.classList.remove('run'));
@@ -2257,6 +2449,7 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
     n = Math.max(0, Math.min(slides.length - 1, n));
     if (n === cur && !opts.force) return;
     const prev = slides[cur];
+    if (prev === jpSlide) stopJpSpeech(false);
     deck.classList.toggle('back', n < cur);
     if (prev) {
       prev.classList.remove('active');
@@ -2273,13 +2466,18 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
     void s.offsetWidth;
     runSlide(s);
     if (opts.allSteps || SHOT) {
-      let st; while ((st = nextHidden(s))) showStep(st);
+      let st; while ((st = nextHidden(s))) showStep(st, true);
     }
     if (s === agSlide) {
       const qAg = new URLSearchParams(location.search).get('ag');
       setAgStage(qAg !== null ? parseInt(qAg, 10) : ((opts.allSteps || SHOT) ? AG_MAX : 0), false);
     }
-    if (s === jpSlide) syncJpHighlight();
+    if (s === jpSlide) {
+      syncJpHighlight();
+      if (!SHOT && !ov && !opts.allSteps) {
+        jpAutoTimer = setTimeout(() => { if (slides[cur] === jpSlide) speakJpLine(0, { auto: true }); }, 550);
+      }
+    }
     if (window.LiveQ && LiveQ.resetSlidePager) LiveQ.resetSlidePager(s, !!opts.allSteps && !SHOT);
     fxMode(s);
     slides.forEach(x => { const v = x.querySelector('video'); if (v && x !== s) v.pause(); });
