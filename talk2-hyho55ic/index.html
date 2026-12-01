@@ -760,53 +760,73 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .ag-cs-row .ag-joke{margin-bottom:0}
 .ag-cs-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:#14213D;color:#fff;font-size:15.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 
-/* Consolidated Global Reality Slide */
-.gl-grid{position:absolute;left:110px;right:110px;top:292px;bottom:98px;display:grid;grid-template-columns:1.06fr 1fr;gap:34px;z-index:5}
-.gl-card{padding:30px 36px;display:flex;flex-direction:column;gap:20px;border-top:9px solid var(--c)}
-.gl-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.gl-tag{padding:7px 16px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:16.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.gl-subtag{font-size:16px;font-weight:700;color:#7B869E}
-.gl-card h3{margin:0;font-size:37px;font-weight:800;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
-.gl-logos{display:flex;flex-wrap:wrap;gap:10px}
-.gl-logo{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:14px;background:#F6F8FC;border:1.5px solid #E2E8F4;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.gl-logo i{width:11px;height:11px;border-radius:50%;background:var(--lc,#2F7BFF);display:inline-block}
-.gl-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.gl-stat{padding:20px 22px;border-radius:22px;background:#FFF4F6;border:1.5px solid #FFC9D5}
+/* Consolidated Global Reality Slide (Illustrated + colleague.skill) */
+.gl-grid{position:absolute;left:96px;right:96px;top:256px;bottom:84px;display:grid;grid-template-columns:1fr 1.06fr;gap:30px;z-index:5}
+.gl-card{padding:24px 28px 24px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--c)}
+.gl-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gl-tag{padding:6px 15px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:15.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.gl-subtag{font-size:15px;font-weight:700;color:#7B869E}
+.gl-card h3{margin:0;font-size:35px;font-weight:800;letter-spacing:-.025em;line-height:1.12;color:var(--ink);display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.gl-code{display:inline-flex;align-items:center;padding:3px 13px;border-radius:12px;background:#14213D;color:#C4B5FD;font-family:var(--mono);font-size:24px;font-weight:800;letter-spacing:-.01em}
+.gl-logos{display:flex;flex-wrap:wrap;gap:8px}
+.gl-logo{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:11px;background:#F6F8FC;border:1.5px solid #E2E8F4;font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.015em}
+.gl-logo i{width:9px;height:9px;border-radius:50%;background:var(--lc,#2F7BFF);display:inline-block}
+.gl-art{position:relative;height:252px;border-radius:20px;overflow:hidden;border:1.5px solid #E8EDF7;background:#FAFBFD;flex:none}
+.gl-art.tall{height:310px}
+.gl-art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.gl-art-tag{position:absolute;top:12px;right:12px;padding:6px 14px;border-radius:99px;background:rgba(20,33,61,.86);color:#fff;font-size:14px;font-weight:800;letter-spacing:.04em}
+.gl-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:auto}
+.gl-stat{padding:16px 20px;border-radius:20px;background:#FFF4F6;border:1.5px solid #FFC9D5}
 .gl-stat.blue{background:#F1F6FF;border-color:#C7DCFF}
-.gl-stat b{display:block;font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--coral)}
+.gl-stat b{display:block;font-size:54px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--coral)}
 .gl-stat.blue b{color:var(--sky)}
-.gl-stat span{display:block;font-size:19.5px;font-weight:700;color:var(--ink);margin-top:8px;line-height:1.28}
-.gl-stat small{display:block;font-size:14.5px;font-weight:600;color:#64748B;margin-top:4px}
-.gl-foot{margin-top:auto;padding:16px 20px;border-radius:18px;background:#F6F8FC;border-left:5px solid var(--c);font-size:20px;font-weight:700;color:var(--ink);line-height:1.35}
-.gl-steps{display:flex;flex-direction:column;gap:12px}
-.gl-step{display:flex;align-items:center;gap:16px;padding:15px 20px;border-radius:18px;background:#F7F9FD;border:1.5px solid #E5ECF7}
-.gl-step .gs-n{width:44px;height:44px;border-radius:14px;background:var(--sc,var(--sky));color:#fff;display:grid;place-items:center;font-size:21px;font-weight:800;flex:none}
-.gl-step b{display:block;font-size:23px;font-weight:800;color:var(--ink);line-height:1.18}
-.gl-step span{display:block;font-size:18px;font-weight:600;color:var(--muted);margin-top:2px}
-.gl-alert{margin-top:auto;padding:18px 22px;border-radius:20px;background:linear-gradient(120deg,#14213D,#243B6B);color:#fff;font-size:21px;font-weight:700;line-height:1.35;display:flex;align-items:center;gap:14px}
-.gl-alert span.ic{font-size:30px;flex:none}
+.gl-stat span{display:block;font-size:18px;font-weight:800;color:var(--ink);margin-top:7px;line-height:1.25}
+.gl-stat small{display:block;font-size:13.5px;font-weight:600;color:#64748B;margin-top:4px}
+.gl-flow3{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:center;gap:6px}
+.gl-fbox{padding:11px 12px;border-radius:16px;background:#F6F8FC;border:1.5px solid #E3EAF6;text-align:center}
+.gl-fbox.hl{background:#F4F0FF;border-color:#C9B8FF}
+.gl-fbox .fn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--sc,var(--sky));color:#fff;font-size:14.5px;font-weight:800;margin-bottom:5px}
+.gl-fbox b{display:block;font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.18}
+.gl-fbox span{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.25}
+.gl-farr{text-align:center;font-size:22px;font-weight:800;color:#94A3B8}
+.gl-alert{margin-top:auto;padding:16px 22px;border-radius:20px;background:linear-gradient(120deg,#14213D,#243B6B);color:#fff;display:flex;align-items:center;gap:16px}
+.gl-alert .ic{font-size:34px;flex:none}
+.gl-alert b{display:block;font-size:21px;font-weight:800;line-height:1.2}
+.gl-alert span{display:block;font-size:16.5px;font-weight:600;color:#CBD5E1;margin-top:3px}
 
-/* Meanwhile in Japan Contrast Slide */
-.jp-con{position:absolute;left:110px;right:110px;top:292px;bottom:98px;display:grid;grid-template-columns:1.04fr 1fr;gap:36px;z-index:5}
-.jp-hero-card{padding:34px 38px;border-radius:32px;background:linear-gradient(145deg,#0B2928 0%,#0E4A44 55%,#0F6B5E 100%);color:#fff;box-shadow:0 28px 68px rgba(11,41,40,.28);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.jp-hero-top{display:flex;align-items:center;justify-content:space-between}
-.jp-hero-badge{padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:16.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A7F3D0}
-.jp-bigstat{display:flex;align-items:baseline;gap:20px;padding:18px 24px;border-radius:24px;background:rgba(255,255,255,.10);border:1.5px solid rgba(167,243,208,.28)}
-.jp-bigstat b{font-size:84px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#6EE7B7;flex:none}
-.jp-bigstat div strong{display:block;font-size:27px;font-weight:800;line-height:1.2;color:#fff}
-.jp-bigstat div span{display:block;font-size:18.5px;font-weight:600;color:#D1FAE5;margin-top:5px}
-.jp-mini2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.jp-mini{padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18)}
-.jp-mini b{display:block;font-size:48px;font-weight:800;letter-spacing:-.035em;color:#FDE047;line-height:1}
-.jp-mini span{display:block;font-size:18.5px;font-weight:700;color:#ECFDF5;margin-top:8px;line-height:1.3}
-.jp-why-card{padding:34px 38px;display:flex;flex-direction:column;gap:18px;border-top:9px solid var(--mint)}
-.jp-why-card h3{margin:0;font-size:35px;font-weight:800;letter-spacing:-.025em;line-height:1.16;color:var(--ink)}
-.jp-reasons{display:flex;flex-direction:column;gap:14px}
-.jp-reason{display:flex;align-items:flex-start;gap:16px;padding:16px 20px;border-radius:20px;background:#F4FBF8;border:1.5px solid #C6F0DF}
-.jp-reason .ric{width:46px;height:46px;border-radius:14px;background:var(--mint);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
-.jp-reason b{display:block;font-size:23px;font-weight:800;color:#0B5D43;line-height:1.18}
-.jp-reason span{display:block;font-size:18.5px;font-weight:600;color:#335C4F;margin-top:3px;line-height:1.34}
-.jp-quote{margin-top:auto;padding:20px 24px;border-radius:22px;background:linear-gradient(120deg,#12B886,#0E9F9E);color:#fff;font-size:22px;font-weight:800;line-height:1.36;box-shadow:0 16px 36px rgba(18,184,134,.28)}
+/* Meanwhile in Japan Contrast Slide (Illustrated + Job Posting Growth Chart) */
+.jp-con{position:absolute;left:96px;right:96px;top:256px;bottom:84px;display:grid;grid-template-columns:1.04fr 1fr;gap:30px;z-index:5}
+.jp-leftcol{display:flex;flex-direction:column;gap:20px}
+.jp-hero-art{position:relative;flex:1.15;border-radius:30px;overflow:hidden;background:#0A453F;box-shadow:0 24px 60px rgba(10,69,63,.26);border:2px solid rgba(110,231,183,.3)}
+.jp-hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.jp-hero-art .jp-seam{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,69,63,0) 42%,rgba(10,69,63,.94) 56%,rgba(8,56,51,.98) 100%)}
+.jp-hero-top{position:absolute;left:22px;right:22px;top:18px;display:flex;align-items:center;justify-content:space-between;z-index:3}
+.jp-hero-badge{padding:7px 16px;border-radius:99px;background:rgba(10,38,35,.78);backdrop-filter:blur(8px);border:1px solid rgba(167,243,208,.38);font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A7F3D0}
+.jp-hero-copy{position:absolute;left:51%;right:26px;top:76px;bottom:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;z-index:3;color:#fff}
+.jp-hero-copy b{font-size:94px;font-weight:900;letter-spacing:-.045em;line-height:.95;color:#6EE7B7}
+.jp-hero-copy strong{font-size:28px;font-weight:800;line-height:1.18;color:#fff}
+.jp-hero-copy span{font-size:18px;font-weight:600;color:#D1FAE5;line-height:1.35}
+.jp-sub2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.jp-scard{padding:22px 24px;border-radius:26px;background:linear-gradient(145deg,#ECFDF5,#F6FFFB);border:2px solid #96E6C5;box-shadow:0 14px 34px rgba(18,184,134,.10);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.jp-scard .top{display:flex;align-items:center;gap:12px}
+.jp-scard .sic{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#12B886,#0D9488);color:#fff;display:grid;place-items:center;font-size:26px;flex:none}
+.jp-scard .top b{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#0B5D43}
+.jp-scard span{font-size:19px;font-weight:600;color:#1E4D3E;line-height:1.38}
+.jp-scard span b{font-weight:800;color:#0B5D43}
+.jp-chart-card{padding:24px 30px 22px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--mint)}
+.jp-chart-card h3{margin:0;font-size:30px;font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.15}
+.jp-chart-sub{margin:-6px 0 2px;font-size:16.5px;font-weight:600;color:var(--muted)}
+.jp-bars{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center}
+.jp-brow{display:grid;grid-template-columns:30px 118px 1fr 68px;align-items:center;gap:10px;padding:3px 8px;border-radius:11px}
+.jp-brow.top3{background:#F0FDF7}
+.jp-brow .rk{width:26px;height:26px;border-radius:50%;background:#E8EEF7;color:#56627A;display:grid;place-items:center;font-size:13.5px;font-weight:800}
+.jp-brow.top3 .rk{background:transparent;font-size:20px}
+.jp-brow .lg{font-size:18.5px;font-weight:800;color:var(--ink)}
+.jp-brow .tr{height:18px;border-radius:99px;background:#ECF2F8;overflow:hidden}
+.jp-brow .tr .hfill{background:linear-gradient(90deg,#10B981,#2DD4BF)}
+.jp-brow.top3 .tr .hfill{background:linear-gradient(90deg,#059669,#10B981,#34D399)}
+.jp-brow .pv{font-size:19px;font-weight:800;color:#0B5D43;text-align:right;font-variant-numeric:tabular-nums}
+.jp-quote{margin-top:auto;padding:14px 20px;border-radius:18px;background:linear-gradient(120deg,#0F766E,#12B886);color:#fff;font-size:18px;font-weight:800;line-height:1.34;text-align:center}
 
 /* ---------- chrome: progress, counter, notes, help, overview ---------- */
 #progress{position:absolute;left:0;bottom:0;height:8px;width:100%;z-index:60;background:transparent}
@@ -1244,15 +1264,15 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   <aside class="notes">(~2 min) This isn't just Silicon Valley. Engineers I work with in Japan now tell me openly: "We don't read the source code anymore." They design the spec, let AI agents build and run automated tests, and verify the behavior. The global data matches: in Sonar's 2026 survey (1,100+ developers), 52% no longer always check AI code before committing, and developers using AI agents at work nearly doubled from 31% to 59% in a single year.</aside>
 </section>
 
-<!-- 06 GLOBAL REALITY (CONSOLIDATED: BIG TECH LAYOFFS + WORKFLOW-TO-SKILL LAWSUITS) -->
+<!-- 06 GLOBAL REALITY (VISUAL: BIG TECH LAYOFFS + colleague.skill ABSORPTION) -->
 <section class="slide" data-title="Global Reality: Layoffs & Skill Extraction">
-  <div class="pad" style="top:68px">
+  <div class="pad" style="top:54px">
     <div class="kicker a">Part 1 · Global Reality</div>
-    <h1 class="h m split" style="--d:.15s">Worldwide, AI is <span class="g">reshaping hiring.</span></h1>
+    <h1 class="h s split" style="--d:.15s;font-size:62px">AI is changing <span class="g">who gets hired</span> — and <span class="g2">how work is done.</span></h1>
   </div>
   <div class="gl-grid">
-    <!-- LEFT: Big Tech AI Layoffs & Entry-Level Hiring -->
-    <div class="card gl-card a left" style="--d:.45s;--c:#FF4D6D">
+    <!-- LEFT: Big Tech AI Layoffs & Narrowing Junior Door -->
+    <div class="card gl-card a left" style="--d:.4s;--c:#FF4D6D">
       <div class="gl-head">
         <span class="gl-tag">Big Tech &amp; Junior Hiring</span>
         <span class="gl-subtag">Anthropic Research · 2026</span>
@@ -1266,115 +1286,124 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         <span class="gl-logo"><i style="--lc:#00A1E0"></i>Salesforce</span>
         <span class="gl-logo"><i style="--lc:#1F70C1"></i>IBM</span>
       </div>
+      <div class="gl-art tall">
+        <img src="img/gl_hiring_narrow.jpg" alt="Narrowing hiring door for junior coders">
+        <span class="gl-art-tag">HIRING DOOR NARROWING ↘</span>
+      </div>
       <div class="gl-stats">
         <div class="gl-stat">
-          <b>2 / 3</b>
+          <b>~67%</b>
           <span>Enterprises reduced hiring due to AI</span>
-          <small>Anthropic “Working with AI” (58 firms)</small>
+          <small>Anthropic “Working with AI” (2 in 3 firms)</small>
         </div>
         <div class="gl-stat blue">
           <b>−20%</b>
           <span>Entry-level dev jobs (ages 22–25)</span>
-          <small>Offshore &amp; modular coding roles cut first</small>
+          <small>Offshore &amp; modular coding cut first</small>
         </div>
       </div>
-      <div class="gl-foot">“We may not always call it layoffs—but companies stopped hiring junior coders.”</div>
     </div>
 
-    <!-- RIGHT: China & Global Skill Extraction -->
+    <!-- RIGHT: AI Absorbing Your Skills (colleague.skill) -->
     <div class="card gl-card step a right" style="--c:#7C5CFF">
       <div class="gl-head">
-        <span class="gl-tag">Skill Extraction · Lawsuits</span>
-        <span class="gl-subtag">China &amp; Global Cases</span>
+        <span class="gl-tag">Skill Absorption · 2026 Viral Case</span>
+        <span class="gl-subtag">GitHub 18k+ ★</span>
       </div>
-      <h3>Any skill you can write down, <span class="g">AI can copy.</span></h3>
-      <div class="gl-steps">
-        <div class="gl-step" style="--sc:#2F7BFF">
-          <span class="gs-n">1</span>
-          <div><b>Daily work is documented</b><span>Companies ask staff to turn workflows into manuals</span></div>
+      <h3>AI is absorbing your skills <span class="gl-code">colleague.skill</span></h3>
+      <div class="gl-art">
+        <img src="img/gl_skill_absorb.jpg" alt="Human skills being absorbed into AI">
+        <span class="gl-art-tag">HUMAN WORK → AI SKILL</span>
+      </div>
+      <div class="gl-flow3">
+        <div class="gl-fbox" style="--sc:#2F7BFF">
+          <span class="fn">1</span>
+          <b>Chats &amp; Docs</b>
+          <span>Collect daily work logs</span>
         </div>
-        <div class="gl-step" style="--sc:#7C5CFF">
-          <span class="gs-n">2</span>
-          <div><b>Saved as an AI “Skill”</b><span>Captured once—run infinitely by AI agents</span></div>
+        <div class="gl-farr">→</div>
+        <div class="gl-fbox hl" style="--sc:#7C5CFF">
+          <span class="fn">2</span>
+          <b>colleague.skill</b>
+          <span>AI absorbs your habits</span>
         </div>
-        <div class="gl-step" style="--sc:#FF4D6D">
-          <span class="gs-n">3</span>
-          <div><b>Worker replaced → Labor lawsuits</b><span>In China, dismissed staff took companies to court</span></div>
+        <div class="gl-farr">→</div>
+        <div class="gl-fbox" style="--sc:#FF4D6D">
+          <span class="fn">3</span>
+          <b>AI Replaces You</b>
+          <span>Runs 24/7 without you</span>
         </div>
       </div>
       <div class="gl-alert">
         <span class="ic">⚖️</span>
-        <span>Even experienced staff faced dismissal once their workflow became an AI Skill.</span>
+        <div>
+          <b>Job displacement &amp; labor lawsuits</b>
+          <span>In China, workers fired after AI absorbed their workflows took companies to court.</span>
+        </div>
       </div>
     </div>
   </div>
-  <div class="src">Sources: Anthropic “Working with AI” (Nov 2026, 58 enterprise customers) · Stanford Digital Economy Lab · 2026 China &amp; global AI labor dispute reports.</div>
-  <aside class="notes">(~2.5 min) Look at what's happening globally in 2026. Left: Major tech firms (Amazon, Microsoft, Meta, Google, Salesforce, IBM) have cut roles or slowed junior hiring—Anthropic's "Working with AI" study of 58 enterprise customers found 2/3 reduced hiring, cutting modular and offshore coding roles first, while entry-level developer roles fell ~20%. Click: Right—an even newer pattern: in China and globally, workers were asked to document their daily workflows into AI "Skills", and once AI could execute those skills, the workers were fired as "no longer needed"—leading to real labor lawsuits! Any routine skill you can write down in a manual, AI can copy.</aside>
+  <div class="src">Sources: Anthropic “Working with AI” (Nov 2026, 58 enterprise customers) · Stanford Digital Economy Lab · GitHub colleague.skill (2026) &amp; labor dispute reports.</div>
+  <aside class="notes">(~2.5 min) Look at what's happening globally in 2026. Left: At Big Tech firms (Amazon, Microsoft, Meta, Google, Salesforce, IBM), the hiring door for junior coders is narrowing—Anthropic's "Working with AI" study found ~67% (2 in 3) of enterprises reduced hiring due to AI, and entry-level dev roles fell ~20%. Click: Right—even more shocking: AI is literally absorbing human skills! In spring 2026, an open-source tool called "colleague.skill" went viral on GitHub (18,000+ stars)—it feeds a coworker's chats, docs, and workflows into AI to clone how they work ("distillation"). In China, staff who were fired after their workflows were absorbed into AI Skills even took companies to court!</aside>
 </section>
 
-<!-- 07 MEANWHILE, IN JAPAN... (CONTRAST) -->
+<!-- 07 MEANWHILE, IN JAPAN... (VISUAL CONTRAST: HIRING UP + JOB POSTING GROWTH) -->
 <section class="slide" data-title="Meanwhile, in Japan: Hiring MORE">
-  <div class="pad" style="top:68px">
+  <div class="pad" style="top:54px">
     <div class="kicker mint a">Part 1 · Meanwhile, in Japan…</div>
     <h1 class="h m split" style="--d:.15s">Japan is <span class="g3">hiring MORE</span> new-grad engineers.</h1>
   </div>
   <div class="jp-con">
-    <!-- LEFT: Levtech 2026 Survey Hard Data -->
-    <div class="jp-hero-card a left" style="--d:.45s">
-      <div class="jp-hero-top">
-        <span class="jp-hero-badge">🇯🇵 Japan IT Hiring Survey · 553 Firms</span>
-        <span style="font-size:17px;font-weight:700;color:#A7F3D0">Nov 2026</span>
-      </div>
-      <div class="jp-bigstat">
-        <b>90%+</b>
-        <div>
+    <!-- LEFT: Illustrated 90%+ Hero + 50%+ & 47.9% Cards -->
+    <div class="jp-leftcol a left" style="--d:.4s">
+      <div class="jp-hero-art">
+        <img src="img/jp_hiring_up.jpg" alt="Growing IT hiring in Japan">
+        <div class="jp-seam"></div>
+        <div class="jp-hero-top">
+          <span class="jp-hero-badge">🇯🇵 Japan IT Hiring Survey · 553 Firms</span>
+          <span style="font-size:16px;font-weight:800;color:#A7F3D0">Nov 2026</span>
+        </div>
+        <div class="jp-hero-copy">
+          <b>90%+</b>
           <strong>Maintain or EXPAND new-grad IT hiring</strong>
           <span>44.1% are actively expanding hiring for 2028 graduates</span>
         </div>
       </div>
-      <div class="jp-mini2">
-        <div class="jp-mini">
-          <b>47.9%</b>
-          <span>Warn cutting juniors causes a <u>shortage of future core engineers &amp; leaders</u></span>
+      <div class="jp-sub2">
+        <div class="jp-scard">
+          <div class="top"><span class="sic">💰</span><b>50%+</b></div>
+          <span>Of expanding companies <b>raised starting salaries</b> to attract young talent</span>
         </div>
-        <div class="jp-mini">
-          <b>50%+</b>
-          <span>Of expanding companies <u>raised starting salaries</u> to attract young talent</span>
+        <div class="jp-scard">
+          <div class="top"><span class="sic">🌱</span><b>47.9%</b></div>
+          <span>Warn cutting juniors causes a <b>shortage of future core engineers</b></span>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT: Why Japan Keeps Investing in New Grads -->
-    <div class="card jp-why-card step a right">
-      <h3>Why Japanese firms keep growing young talent</h3>
-      <div class="jp-reasons">
-        <div class="jp-reason">
-          <span class="ric">🌱</span>
-          <div>
-            <b>Growing Future Core Leaders</b>
-            <span>Hiring with a long-term plan to nurture tomorrow’s architects, PMs &amp; tech leads.</span>
-          </div>
-        </div>
-        <div class="jp-reason">
-          <span class="ric">🏢</span>
-          <div>
-            <b>Sustainable Organization Growth</b>
-            <span>AI raises individual productivity—but companies still need human talent to grow sustainably.</span>
-          </div>
-        </div>
-        <div class="jp-reason">
-          <span class="ric">🌏</span>
-          <div>
-            <b>Huge Opportunity for You</b>
-            <span>Japan’s IT talent shortage is structural—global engineers with the right skills are in high demand.</span>
-          </div>
-        </div>
+    <!-- RIGHT: Job Posting Growth Rate in Japan (2024 -> 2026) -->
+    <div class="card jp-chart-card step a right">
+      <h3>Job posting growth rate in Japan (2024 → 2026)</h3>
+      <p class="jp-chart-sub">Demand is surging across nearly every major programming language</p>
+      <div class="jp-bars">
+        <div class="jp-brow top3"><span class="rk">🥇</span><span class="lg">C#</span><div class="tr"><div class="hfill grow" style="--v:100%;--d:.15s"></div></div><span class="pv">341%</span></div>
+        <div class="jp-brow top3"><span class="rk">🥈</span><span class="lg">Dart</span><div class="tr"><div class="hfill grow" style="--v:79%;--d:.22s"></div></div><span class="pv">269%</span></div>
+        <div class="jp-brow top3"><span class="rk">🥉</span><span class="lg">Python</span><div class="tr"><div class="hfill grow" style="--v:73%;--d:.29s"></div></div><span class="pv">248%</span></div>
+        <div class="jp-brow"><span class="rk">4</span><span class="lg">Java</span><div class="tr"><div class="hfill grow" style="--v:66%;--d:.36s"></div></div><span class="pv">224%</span></div>
+        <div class="jp-brow"><span class="rk">5</span><span class="lg">TypeScript</span><div class="tr"><div class="hfill grow" style="--v:55%;--d:.42s"></div></div><span class="pv">187%</span></div>
+        <div class="jp-brow"><span class="rk">6</span><span class="lg">Swift</span><div class="tr"><div class="hfill grow" style="--v:53%;--d:.48s"></div></div><span class="pv">182%</span></div>
+        <div class="jp-brow"><span class="rk">7</span><span class="lg">JavaScript</span><div class="tr"><div class="hfill grow" style="--v:51%;--d:.54s"></div></div><span class="pv">175%</span></div>
+        <div class="jp-brow"><span class="rk">8</span><span class="lg">Go</span><div class="tr"><div class="hfill grow" style="--v:49%;--d:.60s"></div></div><span class="pv">166%</span></div>
+        <div class="jp-brow"><span class="rk">9</span><span class="lg">Ruby</span><div class="tr"><div class="hfill grow" style="--v:48%;--d:.66s"></div></div><span class="pv">164%</span></div>
+        <div class="jp-brow"><span class="rk">10</span><span class="lg">PHP</span><div class="tr"><div class="hfill grow" style="--v:47%;--d:.72s"></div></div><span class="pv">160%</span></div>
+        <div class="jp-brow"><span class="rk">11</span><span class="lg">Kotlin</span><div class="tr"><div class="hfill grow" style="--v:46%;--d:.78s"></div></div><span class="pv">157%</span></div>
+        <div class="jp-brow"><span class="rk">12</span><span class="lg">Rust</span><div class="tr"><div class="hfill grow" style="--v:38%;--d:.84s"></div></div><span class="pv">129%</span></div>
       </div>
-      <div class="jp-quote">“Even as AI raises each person’s productivity, sustainable growth requires hiring &amp; growing the next generation of core talent.”</div>
+      <div class="jp-quote">“Even as AI boosts productivity, sustainable growth requires hiring &amp; growing future core talent.”</div>
     </div>
   </div>
-  <div class="src">Source: Levtech (レバテック) Survey of 553 Japanese IT hiring companies (Nov 2026, PR TIMES).</div>
-  <aside class="notes">(~2 min) NOW contrast that with Japan! While Big Tech globally is cutting junior roles, a Nov 2026 survey of 553 Japanese IT hiring companies by Levtech shows the exact opposite: over 90% of Japanese IT companies are maintaining or EXPANDING new-grad IT hiring (44.1% expanding for 2028 grads), and over half of expanding firms raised starting salaries! Click: Why? Nearly half (47.9%) say that if they stop hiring juniors now, they will face a severe shortage of future core engineers and managers. Even when AI boosts individual productivity, Japanese companies know sustainable organizational growth requires hiring and developing the next generation of core talent. That is a massive opportunity for you!</aside>
+  <div class="src">Source: Levtech (レバテック) Survey of 553 Japanese IT hiring companies (Nov 2026, PR TIMES) &amp; Japan IT job-posting growth data (2024 → 2026).</div>
+  <aside class="notes">(~2 min) NOW contrast that with Japan! While Big Tech globally is narrowing the junior door, in Japan the arrow is shooting UP: over 90% of Japanese IT companies are maintaining or EXPANDING new-grad hiring (44.1% expanding for 2028 grads), over 50% raised starting salaries, and 47.9% warn that cutting juniors causes a shortage of future core engineers! Click: Look at the right—job postings in Japan grew sharply across EVERY major language from 2024 to 2026 (C# 341%, Dart 269%, Python 248%, Java 224%, TypeScript 187%…). Even as AI boosts individual productivity, Japanese companies need to hire and grow the next generation of core talent!</aside>
 </section>
 
 <!-- 08 TRANSITION QUESTION -->
