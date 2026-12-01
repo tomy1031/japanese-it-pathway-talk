@@ -46,9 +46,9 @@ window.LIVEQ = {
       id: 'c1', critical: true, cat: 'plan',
       qEn: 'What is the budget for this project?',
       qJa: '開発・運用に使える予算はどのくらいですか？',
-      aEn: 'Very tight (~$4,000 left). Almost all budget went into mall construction—only a small restaurant promo fund remains.',
-      aJa: 'ほぼない（残り約$4,000）。建設費とテナント誘致に大半を使っており、販促費の残りしか出せない。',
-      impactEn: 'Native iOS + Android apps + shop tablets would blow the budget 10× over!',
+      aEn: 'Tight (~$10,000 total). Almost all budget went into mall construction—only a small restaurant promo fund remains.',
+      aJa: '予算は限られている（約$10,000）。建設費とテナント誘致に大半を使っており、販促費の残りしか出せない。',
+      impactEn: 'Native iOS + Android apps + shop tablets would easily cost 3–5× more!',
       re: /\b(budget|cost|how much.*(money|spend|cost|pay)|funding|financial|expensive|price to build)\b|予算|費用|コスト|いくら/i
     },
     {
@@ -88,12 +88,11 @@ window.LIVEQ = {
       re: /\b(how many (restaurant|shop|store|tenant)|all restaurant|staff.*(device|phone|tablet|manage|use)|each (restaurant|shop|store)|admin)\b|何店舗|スタッフ|店員|端末|タブレット|管理画面/i
     },
     {
-      id: 'c6', critical: true, cat: 'users',
+      id: 'c6', critical: false, cat: 'users',
       qEn: 'Which messaging or social apps do Cambodian visitors already use every day?',
       qJa: 'カンボジアのお客様や店員が普段毎日使っているアプリは何ですか？',
       aEn: 'Nearly 100% of Cambodian families, students, and restaurant staff already use Telegram every single day!',
       aJa: 'カンボジアの家族連れ・学生・店員のほぼ100%が、毎日すでに Telegram を使っています！',
-      impactEn: 'Building a Telegram Bot gives instant 100% reach with ZERO app downloads!',
       re: /\b(telegram|messenger|facebook|whatsapp|line|social app|chat app|already (have|use|install)|popular app|web.?app|mini.?app)\b|テレグラム|メッセンジャー|普段使っているアプリ|既存アプリ/i
     },
     {
@@ -179,18 +178,19 @@ window.LIVEQ = {
     },
     {
       id: 'o10', critical: false, cat: 'operation',
-      qEn: 'Restaurant staff change often—how easily must new staff start or be removed?',
-      qJa: 'アルバイトの入れ替わりが多いですが、引き継ぎや権限管理はどうしますか？',
-      aEn: 'Turnover is high! New staff must be able to start in 1 minute without training, and managers must remove ex-staff right away.',
-      aJa: '入れ替わりが激しい！新人でも研修なしで1分で使い始められ、退職者はすぐ権限を外せるようにしたい。',
+      qEn: 'Since part-time staff may change, how easily must new staff start or be removed?',
+      qJa: 'アルバイトの入れ替わりがあると思いますが、引き継ぎや権限管理はどうしますか？',
+      aEn: 'Staff turnover happens! New staff must be able to start in 1 minute without training, and managers must remove ex-staff right away.',
+      aJa: '入れ替わりがあります！新人でも研修なしで1分で使い始められ、退職者はすぐ権限を外せるようにしたい。',
       re: /\b(turnover|part.?time|new staff|training|maintain|maintenance|after launch|staff (leave|quit|change)|add.*staff|remove.*staff)\b|アルバイト|入れ替わり|引き継ぎ|新人|研修|保守|運用|退職|権限/i
     },
     {
-      id: 'o11', critical: false, cat: 'features',
-      qEn: 'Should visitors see their live queue position or estimated waiting time?',
-      qJa: '現在の待ち組数や予想待ち時間はお客様に表示しますか？',
-      aEn: 'Yes! Show current queue position (#3 in line) so families know if they have time to browse other floors.',
-      aJa: 'はい！「あと何組目」を表示して、他フロアで買い物できるか判断しやすくしたい。',
+      id: 'o11', critical: true, cat: 'features',
+      qEn: 'Should visitors be able to check how many groups are ahead of them anytime?',
+      qJa: 'お客様がいつでも「あと何組待ちか」を確認できるようにしますか？',
+      aEn: 'Yes! Letting guests check how many groups are ahead anytime lets families shop confidently on other floors without worrying.',
+      aJa: 'はい！「あと何組待ちか」をいつでも確認できることで、安心して他フロアで買い物できるようになる！',
+      impactEn: 'Without a live "Check Queue" button, anxious guests stay stuck outside the shop—defeating the mall’s goal!',
       re: /\b(estimated.*time|wait.*time|how long.*wait|queue position|how many ahead|live status|progress|track.*line)\b|待ち時間|何組待ち|順番.*確認|ステータス/i
     },
     {
@@ -245,9 +245,9 @@ window.LIVEQ = {
       id: 'o18', critical: false, cat: 'plan',
       qEn: 'What is the ongoing monthly budget for server hosting and maintenance after launch?',
       qJa: 'リリース後の毎月のサーバー代・保守費用の予算は？',
-      aEn: 'Must stay super low (~$20–$50/month) using serverless / cloud free-or-starter tiers.',
-      aJa: '月額$20〜$50以下の超低コストに抑えたい（サーバーレス構成など）。',
-      re: /\b(monthly|running cost|hosting|server cost|operating cost|cloud cost|subscription|fee.*month)\b|月額|維持費|サーバー代|ランニングコスト/i
+      aEn: 'Must stay low (~$200/month for server & maintenance) using lightweight serverless hosting.',
+      aJa: 'サーバー・保守込みで月$200前後の低予算に抑えたい（軽量なサーバーレス構成など）。',
+      re: /\b(monthly|running cost|hosting|server cost|operating cost|cloud cost|subscription|fee.*month)\b|月額|維持費|サーバー代|ランニングコスト|保守/i
     },
     {
       id: 'o19', critical: false, cat: 'quality',
