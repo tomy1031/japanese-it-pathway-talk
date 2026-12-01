@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FF4D6D">
+<title>Session 2 Feedback Survey — Japanese IT Pathway</title>
+<style>
+:root{
+  --ink:#14213D; --muted:#56627A; --line:#E5EAF3; --bg:#F5F7FC; --card:#FFFFFF;
+  --coral:#FF4D6D; --orange:#FF8E3C; --sky:#2F7BFF; --mint:#12B886; --lav:#7C5CFF;
+  --grad:linear-gradient(95deg,#FF4D6D 0%,#FF8E3C 100%);
+  --grad2:linear-gradient(120deg,#2F7BFF 0%,#7C5CFF 100%);
+  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI','Khmer UI','Noto Sans Khmer','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(245,247,252,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 16px}
+.topbar-in{max-width:580px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.pbar{flex:1;height:7px;border-radius:99px;background:#E2E8F4;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--grad);border-radius:inherit;transition:width .35s ease}
+.pmeta{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+main{max-width:580px;margin:0 auto;padding:22px 16px calc(56px + env(safe-area-inset-bottom))}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral)}
+.kicker::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--grad)}
+h1{font-size:30px;line-height:1.12;letter-spacing:-.03em;margin:10px 0 8px;font-weight:800}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:15px;margin:0 0 22px;line-height:1.55}
+.sec-lbl{display:inline-flex;align-items:center;gap:8px;margin:22px 0 10px;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#EEF3FF;color:#1D5BD6}
+.sec-lbl.c2{background:#FFEBF0;color:#D61F45}
+.sec-lbl.c3{background:#E6FBF1;color:#0B7A56}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px 16px;margin-bottom:13px;box-shadow:0 8px 24px rgba(20,33,61,.05);transition:border-color .2s,box-shadow .2s}
+.q.miss{border-color:#FF4D6D;box-shadow:0 0 0 4px rgba(255,77,109,.14)}
+.q h2{font-size:16.5px;line-height:1.38;margin:0 0 12px;letter-spacing:-.01em;font-weight:800}
+.q h2 .req{color:var(--coral);margin-left:3px}
+.q h2 small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:3px}
+.sub-lbl{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.stack{flex-direction:column}
+.opts button{appearance:none;border:1.5px solid var(--line);background:#FAFBFD;border-radius:14px;padding:11px 14px;font:700 14.5px/1.32 var(--font);color:var(--ink);cursor:pointer;text-align:left;transition:all .15s}
+.opts:not(.stack) button{border-radius:999px;padding:10px 15px;text-align:center}
+.opts button[aria-pressed="true"]{border-color:transparent;background:var(--grad);color:#fff;box-shadow:0 8px 18px rgba(255,77,109,.24)}
+.opts.sky button[aria-pressed="true"]{background:var(--grad2);box-shadow:0 8px 18px rgba(47,123,255,.24)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale button{appearance:none;border:1.5px solid var(--line);background:#FAFBFD;border-radius:15px;padding:10px 0 8px;font:800 18px var(--font);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s}
+.scale button span{font-size:21px;line-height:1}
+.scale button[aria-pressed="true"]{border-color:transparent;background:var(--grad);color:#fff;box-shadow:0 8px 18px rgba(255,77,109,.24)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:500 15.5px/1.45 var(--font);color:var(--ink);background:#FAFBFD;outline:none;transition:border-color .15s,background .15s}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus{border-color:#FF8AA0;background:#fff}
+.two{display:grid;gap:9px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+button.send{appearance:none;border:0;width:100%;margin-top:12px;padding:17px 20px;border-radius:999px;background:var(--grad);color:#fff;font:800 17px var(--font);box-shadow:0 14px 30px rgba(255,77,109,.32);cursor:pointer}
+button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
+#msg{min-height:22px;margin-top:12px;font-size:14px;font-weight:700;text-align:center;color:#D61F45}
+.done{display:none;text-align:center;padding:64px 16px}
+.done .big{font-size:66px;line-height:1}
+.done h2{font-size:28px;margin:14px 0 8px;letter-spacing:-.02em}
+.done p{color:var(--muted);font-size:15.5px;line-height:1.55;margin:0}
+.test{display:none;width:fit-content;margin-bottom:14px;font-size:12px;font-weight:800;color:#7A5300;background:#FFF3CF;border-radius:10px;padding:6px 11px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="pbar"><i id="pfill"></i></div>
+    <span class="pmeta" id="pmeta">0 / 9 required</span>
+  </div>
+</div>
+
+<main>
+  <div class="test" id="test"></div>
+  <div id="formWrap">
+    <div class="kicker">Session 2 · ~5 Minutes</div>
+    <h1>Share your <span class="g">Session 2</span> feedback.</h1>
+    <p class="lead">Anonymous unless you leave your contact. Your honest answers measure today’s new activities and directly shape <b>Session 3</b>!</p>
+
+    <form id="f" novalidate>
+      <!-- SECTION 1: PROFILE & CHANGE SINCE SESSION 1 -->
+      <div class="sec-lbl">Part A · About You &amp; Interest Shift</div>
+
+      <div class="q" data-name="year">
+        <h2>1. Your year &amp; major at CADT<span class="req">*</span></h2>
+        <div class="opts single" data-field="year">
+          <button type="button" value="1">Year 1</button>
+          <button type="button" value="2">Year 2</button>
+          <button type="button" value="3">Year 3</button>
+          <button type="button" value="4">Year 4</button>
+          <button type="button" value="other">Other</button>
+        </div>
+        <div class="sub-lbl">Your major (optional)</div>
+        <div class="opts single sky" data-field="major">
+          <button type="button" value="CS">Computer Science</button>
+          <button type="button" value="Net">Network</button>
+          <button type="button" value="Sec">CyberSecurity</button>
+          <button type="button" value="Other">Other</button>
+        </div>
+      </div>
+
+      <div class="q" data-name="useful">
+        <h2>2. Overall, how valuable was Session 2 today?<span class="req">*</span></h2>
+        <div class="scale" data-field="useful">
+          <button type="button" value="1"><span>😕</span>1</button>
+          <button type="button" value="2"><span>🙂</span>2</button>
+          <button type="button" value="3"><span>😊</span>3</button>
+          <button type="button" value="4"><span>😃</span>4</button>
+          <button type="button" value="5"><span>🤩</span>5</button>
+        </div>
+        <div class="ends"><span>Not useful</span><span>Very valuable</span></div>
+      </div>
+
+      <div class="q" data-name="interest">
+        <h2>3. How interested are you in working in Japan / Japanese IT Pathway NOW?<span class="req">*</span><small>Helps us track how your interest changed from Session 1 → Session 2</small></h2>
+        <div class="scale" data-field="interest">
+          <button type="button" value="1">1</button>
+          <button type="button" value="2">2</button>
+          <button type="button" value="3">3</button>
+          <button type="button" value="4">4</button>
+          <button type="button" value="5">5</button>
+        </div>
+        <div class="ends"><span>Not interested</span><span>Very interested</span></div>
+        <div class="sub-lbl">Compared with after Session 1, your interest is…</div>
+        <div class="opts single sky" data-field="change">
+          <button type="button" value="higher">Higher ↗</button>
+          <button type="button" value="same">About the same →</button>
+          <button type="button" value="lower">Lower ↘</button>
+        </div>
+      </div>
+
+      <!-- SECTION 2: EFFECT OF TODAY'S NEW EXPERIMENTS -->
+      <div class="sec-lbl c2">Part B · Today’s New Activities</div>
+
+      <div class="q" data-name="liked">
+        <h2>4. Which of today’s NEW experiences had the biggest impact on you?<span class="req">*</span><small>Choose up to 2</small></h2>
+        <div class="opts multi stack" data-field="liked" data-max="2">
+          <button type="button" value="exercise">🏬 AEONA Mall 4 Live Workshop &amp; Telegram Prototype</button>
+          <button type="button" value="japan">🗣️ Try Basic Japanese! (5-line self-introduction)</button>
+          <button type="button" value="program">🎤 Hearing directly from TITH SATHYA (JITP student)</button>
+          <button type="button" value="ai">🌍 2026 AI Shift &amp; Global vs. Japan IT Hiring</button>
+          <button type="button" value="security">🧱 4-Layer Career Stack (Major + AI + Client Skills)</button>
+        </div>
+      </div>
+
+      <div class="q" data-name="ws_effect">
+        <h2>5. How did the AEONA Mall 4 Live Workshop &amp; Prototype change your view of IT work?<span class="req">*</span></h2>
+        <div class="opts single stack sky" data-field="ws_effect">
+          <button type="button" value="reqs_clear">Clearly saw why asking client questions matters more than coding alone</button>
+          <button type="button" value="proto_real">Seeing the live Telegram prototype made system design feel real</button>
+          <button type="button" value="more_ws">It was fun — I want even more hands-on workshops!</button>
+          <button type="button" value="too_fast">A bit fast or hard to follow</button>
+        </div>
+      </div>
+
+      <div class="q" data-name="jp_feel">
+        <h2>6. After trying “Basic Japanese” today, how do you feel about learning Japanese?<span class="req">*</span><small>In Session 1, 76% worried Japanese looked hard</small></h2>
+        <div class="opts single stack" data-field="jp_feel">
+          <button type="button" value="easier">Much easier &amp; more fun than I expected!</button>
+          <button type="button" value="try">Still challenging, but I feel ready to try</button>
+          <button type="button" value="hard">Still feels difficult for me</button>
+          <button type="button" value="confident">I was already confident</button>
+        </div>
+      </div>
+
+      <div class="q" data-name="sathya">
+        <h2>7. How helpful was hearing directly from TITH SATHYA (a real JITP student)?<span class="req">*</span></h2>
+        <div class="scale" data-field="sathya">
+          <button type="button" value="1">1</button>
+          <button type="button" value="2">2</button>
+          <button type="button" value="3">3</button>
+          <button type="button" value="4">4</button>
+          <button type="button" value="5">5</button>
+        </div>
+        <div class="ends"><span>Not helpful</span><span>Super inspiring!</span></div>
+      </div>
+
+      <!-- SECTION 3: SHAPING SESSION 3 & FREE TEXT -->
+      <div class="sec-lbl c3">Part C · Shaping Session 3 &amp; Your Voice</div>
+
+      <div class="q" data-name="trial">
+        <h2>8. Would you like to join Session 3 / a free Japanese Trial Class?<span class="req">*</span></h2>
+        <div class="opts single" data-field="trial">
+          <button type="button" value="yes">Yes, definitely!</button>
+          <button type="button" value="maybe">Maybe / tell me more</button>
+          <button type="button" value="no">Not now</button>
+        </div>
+      </div>
+
+      <div class="q" data-name="s3_want">
+        <h2>9. What do you MOST want to experience in Session 3?<span class="req">*</span><small>Choose up to 2 — this directly decides Session 3’s agenda</small></h2>
+        <div class="opts multi stack sky" data-field="s3_want" data-max="2">
+          <button type="button" value="ai_workshop">🤖 Hands-on AI + System Design mini-workshop</button>
+          <button type="button" value="jp_trial">🇯🇵 Live Japanese Trial Lesson (more speaking practice)</button>
+          <button type="button" value="senior_qa">💬 Live Q&amp;A / Panel with CADT seniors &amp; JITP students</button>
+          <button type="button" value="apply_info">📋 How to apply, eligibility, fees &amp; schedule details</button>
+          <button type="button" value="jp_career">🏢 Japanese IT company culture, CV &amp; interview tips</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <h2>10. What surprised you most or stayed in your mind from today’s session?<small>Optional · English or Khmer (1–2 sentences)</small></h2>
+        <textarea id="takeaway" maxlength="650" placeholder="e.g., I was surprised that Japan is hiring more new grads, or that Telegram was better than building a native app..."></textarea>
+      </div>
+
+      <div class="q">
+        <h2>11. What specific question, topic, or activity would you like in Session 3?<small>Optional · English or Khmer — anything you want to ask NEXT MAKE or JITP students</small></h2>
+        <textarea id="next_q" maxlength="380" placeholder="e.g., Can 3rd-year students apply? How do you balance CADT classes with Japanese study?"></textarea>
+      </div>
+
+      <div class="q">
+        <h2>12. Want updates on Session 3 &amp; the free Japanese Trial Class?<small>Optional — only if you want us to contact you</small></h2>
+        <div class="two">
+          <input type="text" id="contact_name" maxlength="100" placeholder="Your name" autocomplete="name">
+          <input type="text" id="contact" maxlength="200" placeholder="Telegram (@username / phone) or email" autocomplete="email">
+        </div>
+        <p class="note">Used only to send Japanese IT Pathway updates. Never shared with third parties.</p>
+      </div>
+
+      <button class="send" id="send" type="submit">Submit Feedback</button>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <div class="done" id="done">
+    <div class="big">🙏</div>
+    <h2>Thank you!</h2>
+    <p>Your Session 2 feedback was received.<br>We will use your answers to build an awesome <b>Session 3</b>!</p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const SUPA_URL = 'https://odpexredcsyjynbexstj.supabase.co';
+  const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kcGV4cmVkY3N5anluYmV4c3RqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MDU3NDIsImV4cCI6MjExMDM4MTc0Mn0.mkyk8E9ih7VL8CksmlBZMsSeEkfXYNggHeZ2U56V0cA';
+  const qs = new URLSearchParams(location.search).get('s') || '';
+  const S = /^[A-Za-z0-9_-]{1,40}$/.test(qs) ? qs : 'session2-v2';
+  const $ = id => document.getElementById(id);
+
+  if (S !== 'session2-v2') {
+    $('test').style.display = 'block';
+    $('test').textContent = 'Practice session: ' + S;
+  }
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  let pid = store.get('liveq-pid');
+  if (!pid) {
+    pid = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now();
+    store.set('liveq-pid', pid);
+  }
+  const doneKey = 'survey-done-' + S;
+  const showDone = () => {
+    $('formWrap').style.display = 'none';
+    $('done').style.display = 'block';
+    $('pfill').style.width = '100%';
+    $('pmeta').textContent = 'Completed ✓';
+    scrollTo(0, 0);
+  };
+  if (store.get(doneKey)) showDone();
+
+  const REQUIRED = ['year', 'useful', 'interest', 'liked', 'ws_effect', 'jp_feel', 'sathya', 'trial', 's3_want'];
+  const val = { liked: [], s3_want: [] };
+
+  const updateProgress = () => {
+    const doneCount = REQUIRED.filter(k => Array.isArray(val[k]) ? val[k].length > 0 : !!val[k]).length;
+    $('pfill').style.width = Math.round((doneCount / REQUIRED.length) * 100) + '%';
+    $('pmeta').textContent = `${doneCount} / ${REQUIRED.length} required`;
+  };
+
+  document.querySelectorAll('[data-field]').forEach(group => {
+    const field = group.dataset.field;
+    const multi = group.classList.contains('multi');
+    const max = +group.dataset.max || 99;
+    if (multi && !val[field]) val[field] = [];
+    group.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      if (multi) {
+        const on = b.getAttribute('aria-pressed') === 'true';
+        if (!on && val[field].length >= max) return;
+        b.setAttribute('aria-pressed', String(!on));
+        val[field] = [...group.querySelectorAll('button[aria-pressed="true"]')].map(x => x.value);
+      } else {
+        group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        val[field] = b.value;
+      }
+      group.closest('.q').classList.remove('miss');
+      if (!document.querySelector('.q.miss')) $('msg').textContent = '';
+      updateProgress();
+    }));
+  });
+  updateProgress();
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const need = REQUIRED.filter(k => Array.isArray(val[k]) ? val[k].length === 0 : !val[k]);
+    document.querySelectorAll('.q[data-name]').forEach(q => q.classList.toggle('miss', need.includes(q.dataset.name)));
+    if (need.length) {
+      $('msg').textContent = 'Please answer the highlighted questions.';
+      document.querySelector('.q.miss').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const clean = id => $(id).value.replace(/\s+/g, ' ').trim();
+    const s3Tag = `[S3:${val.s3_want.join(',')}]`;
+    const nextRaw = clean('next_q');
+    const next_topic = (nextRaw ? `${s3Tag} ${nextRaw}` : s3Tag).slice(0, 500);
+
+    const metaTag = `[Major:${val.major || '-'} | WS:${val.ws_effect} | JP:${val.jp_feel} | Sathya:${val.sathya}/5]`;
+    const takeRaw = clean('takeaway');
+    const comment = (takeRaw ? `${metaTag} ${takeRaw}` : metaTag).slice(0, 1000);
+
+    const body = {
+      session: S,
+      participant: pid,
+      year: val.year,
+      useful: +val.useful,
+      liked: val.liked,
+      interest: +val.interest,
+      change: val.change || null,
+      trial: val.trial,
+      next_topic,
+      comment,
+      contact_name: clean('contact_name') || null,
+      contact: clean('contact') || null
+    };
+
+    $('send').disabled = true;
+    $('msg').textContent = '';
+    try {
+      const r = await fetch(SUPA_URL + '/rest/v1/survey_responses', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPA_ANON,
+          'Authorization': 'Bearer ' + SUPA_ANON,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(body)
+      });
+      if (r.status === 409) { store.set(doneKey, '1'); showDone(); return; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      store.set(doneKey, '1');
+      showDone();
+    } catch (err) {
+      $('msg').textContent = 'Could not send. Please check your connection and try again.';
+    } finally {
+      $('send').disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

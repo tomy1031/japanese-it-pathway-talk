@@ -587,6 +587,17 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .board-wrap{position:absolute;z-index:4;left:1511px;top:731px;width:0;height:0;transform:rotate(-3.3deg)}
 .board-text{position:absolute;left:-300px;top:-96px;width:600px;text-align:center;font-weight:800;font-size:86px;line-height:1.05;letter-spacing:-.02em;color:var(--coral)}
 
+/* Slide 45: Thank you + 5-min Survey QR card */
+.ty-qr{position:absolute;right:105px;top:118px;width:580px;padding:30px 34px 28px;border-radius:36px;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border:2px solid rgba(255,77,109,.25);box-shadow:0 32px 84px rgba(20,33,61,.22);text-align:center;z-index:6}
+.ty-qr-pill{display:inline-flex;align-items:center;gap:10px;padding:9px 22px;border-radius:999px;background:var(--grad);color:#fff;font-size:19px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 24px rgba(255,77,109,.32)}
+.ty-qr h3{margin:14px 0 4px;font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.ty-qr .ty-qr-sub{margin:0 0 18px;font-size:19px;font-weight:600;color:var(--muted)}
+.ty-qr-code{width:430px;height:430px;margin:0 auto;padding:14px;border-radius:22px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center}
+.ty-qr-code svg{width:100%;height:100%;display:block}
+.ty-qr-url{margin-top:14px;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ty-qr-cnt{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 22px;border-radius:999px;background:#F1F6FF;border:1.5px solid #C9DAFF;color:#1D5BD6;font-size:20px;font-weight:800}
+.ty-qr-cnt b{font-size:26px;color:var(--coral);font-variant-numeric:tabular-nums}
+
 .stack-crown{position:relative;width:93%;z-index:9;margin-bottom:14px;filter:drop-shadow(0 22px 44px rgba(255,77,109,.38))}
 .stack-crown::after{content:"";position:absolute;left:50%;bottom:-13px;width:44px;height:14px;margin-left:-22px;clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);background:#C83249}
 .crown-top{height:18px;margin:0 10px;clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 100%,0 100%);background:linear-gradient(90deg,#FF9BB0 0%,#FFD27D 52%,#FFB076 100%);border-bottom:2px solid rgba(255,255,255,.9)}
@@ -2354,18 +2365,26 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
   <aside class="notes">(~5 min) 百聞は一見にしかず — "Seeing is believing." Instead of only hearing from us, let's invite TITH SATHYA, a real Japanese IT Pathway student, to share their honest story and experience in the program!</aside>
 </section>
 
-<!-- 34 THANK YOU (NO QUESTION QR) -->
-<section class="slide" data-title="Thank you" data-fx="petals">
+<!-- 35 THANK YOU + 5-MIN SESSION 2 SURVEY QR -->
+<section class="slide" id="thankYouSlide" data-title="Thank you + Survey" data-fx="petals">
   <div class="bg"><div class="kbi" style="background-image:url(img/hero.jpg)"></div></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.88) 42%,rgba(255,255,255,0) 70%);z-index:1"></div>
-  <div class="pad" style="width:900px;top:210px">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.90) 46%,rgba(255,255,255,.22) 72%,rgba(255,255,255,.08) 100%);z-index:1"></div>
+  <div class="pad" style="width:940px;top:196px">
     <div class="kicker a">Japanese IT Pathway Program</div>
     <h1 class="h xl split" style="--d:.3s">Thank <span class="g">you.</span></h1>
     <p class="sub a" style="--d:1.1s;font-size:44px;color:var(--ink);font-weight:800">Keep asking great questions.</p>
-    <p class="sub a" style="--d:1.35s;font-size:30px;margin-top:14px">See you at Session 3 &amp; the Japanese Trial Class!</p>
-    <img class="a up" src="img/nextmake-logo.png" alt="NEXT MAKE" style="--d:1.6s;display:block;margin-top:76px;height:56px">
+    <p class="sub a" style="--d:1.35s;font-size:30px;margin-top:14px">Please take 5 minutes to share your feedback —<br>your voice builds <b>Session 3</b>!</p>
+    <img class="a up" src="img/nextmake-logo.png" alt="NEXT MAKE" style="--d:1.6s;display:block;margin-top:68px;height:56px">
   </div>
-  <aside class="notes">Thank everyone! Leave this clean slide up for open floor Q&amp;A. (No Question QR on screen, as requested.)</aside>
+  <div class="ty-qr a zoom" style="--d:.55s">
+    <span class="ty-qr-pill">📝 5-Min Survey</span>
+    <h3>Session 2 Feedback</h3>
+    <p class="ty-qr-sub">Scan with your phone camera (English / Khmer)</p>
+    <div class="ty-qr-code" id="surveyQr"></div>
+    <div class="ty-qr-url" id="surveyUrl"></div>
+    <div class="ty-qr-cnt">📊 <b id="surveyCount">0</b> responses received</div>
+  </div>
+  <aside class="notes">Thank everyone! Please ask students to scan the 5-minute Session 2 Feedback Survey QR on the right before leaving—their answers measure today's new activities (AEONA Mall 4 workshop, Basic Japanese, TITH SATHYA's talk) and directly shape Session 3! Live response count updates automatically.</aside>
 </section>
 
 <div id="progress"><i></i></div>
@@ -2942,6 +2961,39 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
     const startIfLive = s => { if (s && s.hasAttribute('data-live')) LiveQ.start(); };
     document.addEventListener('slidechange', e => startIfLive(e.detail.slide));
     startIfLive(document.querySelector('section.slide.active'));
+  }
+  // End-of-talk 5-minute Survey QR & live response counter on Thank you slide
+  if (window.LIVEQ && window.LIVEQ.surveyUrl) {
+    const sqr = document.getElementById('surveyQr');
+    const surlEl = document.getElementById('surveyUrl');
+    const scntEl = document.getElementById('surveyCount');
+    const ss = window.LIVEQ.surveySession();
+    const slink = window.LIVEQ.surveyUrl + (ss === window.LIVEQ.surveyDefault ? '' : '?s=' + encodeURIComponent(ss));
+    if (surlEl) surlEl.textContent = slink.replace(/^https?:\/\//, '');
+    if (sqr && window.LiveQ && LiveQ.qr) {
+      LiveQ.qr(sqr, 400, slink);
+    }
+    let sPoll = null;
+    const pollSurvey = async () => {
+      if (!scntEl || SHOT) return;
+      try {
+        const r = await fetch(window.LIVEQ.url + '/rest/v1/rpc/survey_count', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': window.LIVEQ.anon, 'Authorization': 'Bearer ' + window.LIVEQ.anon },
+          body: JSON.stringify({ p_session: ss })
+        });
+        if (r.ok) { const n = await r.json(); if (typeof n === 'number') scntEl.textContent = String(n); }
+      } catch (_) {}
+    };
+    const checkSurveySlide = s => {
+      if (s && s.id === 'thankYouSlide') {
+        pollSurvey();
+        if (!sPoll) sPoll = setInterval(pollSurvey, 4000);
+      } else if (sPoll) {
+        clearInterval(sPoll); sPoll = null;
+      }
+    };
+    document.addEventListener('slidechange', e => checkSurveySlide(e.detail.slide));
   }
   if (window.mountTelegramProto) {
     window.mountTelegramProto(document.getElementById('tgProto'));
