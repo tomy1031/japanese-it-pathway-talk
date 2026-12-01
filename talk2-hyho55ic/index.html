@@ -555,6 +555,23 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .slab-copy h3{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.15;white-space:nowrap}
 .slab-copy p{margin:4px 0 0;font-size:17px;font-weight:600;color:var(--muted);white-space:nowrap}
 .slab-plus{padding:7px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 11%,#fff);color:var(--cd);font-size:13px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.slab-majors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.slab-m{padding:7px 10px;border-radius:11px;background:#fff;border:1.5px solid color-mix(in srgb,var(--mc,#2F7BFF) 32%,#DCE5F2);border-top:3px solid var(--mc,#2F7BFF)}
+.slab-m b{display:block;font-size:14.5px;font-weight:800;color:var(--mc,#1B54C9);line-height:1.15;letter-spacing:-.01em}
+.slab-m span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.28;margin-top:3px}
+
+/* TITH SATHYA Real Student Voice Slide */
+.sathya-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 150px;z-index:5;gap:26px}
+.sathya-proverb{display:inline-flex;align-items:center;gap:18px;padding:16px 36px;border-radius:999px;background:rgba(255,255,255,.94);border:2px solid #FFD0DA;box-shadow:0 18px 46px rgba(255,77,109,.16)}
+.sathya-proverb .jp{font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif;font-size:44px;font-weight:900;color:var(--coral);letter-spacing:.04em}
+.sathya-proverb .sep{width:2px;height:36px;background:#E2E8F4}
+.sathya-proverb .en{font-size:28px;font-weight:800;color:var(--ink)}
+.sathya-name{margin:8px 0 0;font-size:104px;font-weight:900;line-height:1.04;letter-spacing:-.04em;color:var(--ink)}
+.sathya-sub{margin:0;font-size:36px;line-height:1.42;font-weight:700;color:var(--muted);max-width:1280px}
+.sathya-sub b{color:var(--ink)}
+.sathya-jp{margin:0;padding:16px 34px;border-radius:20px;background:#F4F8FF;border:1.5px solid #D3E3FF;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif;font-size:28px;font-weight:800;color:#1E3A5F}
+.sathya-chips{display:flex;gap:16px;margin-top:10px}
+.sathya-chip{padding:14px 28px;border-radius:999px;background:#fff;border:1.5px solid var(--line);box-shadow:0 12px 28px rgba(20,33,61,.09);font-size:23px;font-weight:800;color:var(--ink)}
 
 .stack-crown{position:relative;width:93%;z-index:9;margin-bottom:14px;filter:drop-shadow(0 22px 44px rgba(255,77,109,.38))}
 .stack-crown::after{content:"";position:absolute;left:50%;bottom:-13px;width:44px;height:14px;margin-left:-22px;clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);background:#C83249}
@@ -1830,49 +1847,16 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   <aside class="notes">(~1.5 min) Three takeaways from AEONA Mall 4: 1) Who &amp; in what network/environment? 2) Why &amp; what are the real budget/time limits? 3) Is a native app really the best way—or is Telegram 10x better? Click: And 確認 (kakunin)—show a clickable prototype early just like we did!</aside>
 </section>
 
-<!-- 31 PART 2 WRAP-UP: AI-ERA HACKING & WHY YOUR SPECIALTY MATTERS -->
-<section class="slide" data-title="AI-Era Cyber Risks & Your Specialty">
-  <div class="pad">
-    <div class="kicker a">Part 2 Wrap-Up · Why Tech Depth Matters</div>
-    <h1 class="h m split" style="--d:.2s">AI speeds up hacking too.<br><span class="g">Your specialty protects systems.</span></h1>
-  </div>
-  <div class="inc3">
-    <div class="card a up" style="--d:.65s;--c:#FF4D6D">
-      <span class="ic"><svg class="icon"><use href="#i-brief"/></svg></span>
-      <div class="stat">2 mo</div>
-      <b>Shipping stopped</b>
-      <small>Major beverage maker · 2025</small>
-    </div>
-    <div class="card a up" style="--d:.85s;--c:#FF8E3C">
-      <span class="ic"><svg class="icon"><use href="#i-cart"/></svg></span>
-      <div class="stat">4 mo</div>
-      <b>Online orders halted</b>
-      <small>Major e-commerce supplier · 2025</small>
-    </div>
-    <div class="card a up" style="--d:1.05s;--c:#7C5CFF">
-      <span class="ic"><svg class="icon"><use href="#i-plus"/></svg></span>
-      <div class="stat">3 days</div>
-      <b>Hospital care stopped</b>
-      <small>Japanese city hospital · 2026</small>
-    </div>
-  </div>
-  <div class="sec-need step a up">
-    <div><p>CS · Cybersecurity · Network — your CADT major is vital!</p><small>Recent AI-driven hacking &amp; ransomware troubles · 26% of you study Cybersecurity, 14% Network</small></div>
-    <div class="n">+110,000</div>
-  </div>
-  <aside class="notes">(~1.5 min) Before we wrap up Part 2: remember that AI doesn't just write apps—attackers also use AI to accelerate hacking! Look at real cyberattacks in Japan recently (2 months shipping halted, 4 months online orders stopped, 3 days hospital care stopped). Click: Japan alone needs +110,000 more cybersecurity &amp; infrastructure engineers. Your CS, Cybersecurity, and Network skills at CADT are more critical than ever!</aside>
-</section>
-
 <!-- 32 PART 2 SUMMARY: 4-LAYER STACK TO BECOME A WORLD-CLASS ENGINEER -->
 <section class="slide" data-title="Part 2 Summary: 4-Layer Career Stack" data-fx="petals">
   <div class="bg"><div class="kbi" style="background-image:url(img/world_bridge.jpg);--kbo:76% 45%"></div></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.97) 54%,rgba(255,255,255,.58) 70%,rgba(255,255,255,0) 86%);z-index:1"></div>
-  <div class="pad" style="left:86px;top:48px;width:1300px">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.97) 58%,rgba(255,255,255,.62) 74%,rgba(255,255,255,0) 88%);z-index:1"></div>
+  <div class="pad" style="left:86px;top:40px;width:1300px">
     <div class="kicker a">Part 2 Summary · Becoming a Global Engineer</div>
     <h1 class="h s split" style="--d:.15s;white-space:nowrap">Stack <span class="g">4 layers</span> to succeed anywhere.</h1>
   </div>
 
-  <div class="stack-stage">
+  <div class="stack-stage" style="top:174px;bottom:34px;width:1320px">
     <!-- Left Vertical Elevation Gauge -->
     <div class="stack-rail a left" style="--d:.35s">
       <div class="srail-star">★</div>
@@ -1893,7 +1877,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
       <!-- LAYER 1 (Bottom Foundation - CADT) -->
       <div class="stack-layer base a up" style="--d:.45s;--sw:100%;--z:2;--c:#12B886;--cd:#0B815D">
         <div class="slab-top"></div>
-        <div class="slab-front">
+        <div class="slab-front" style="padding:13px 20px 14px">
           <div class="slab-lv"><small>LAYER</small><b>01</b></div>
           <span class="stack-where">🎓 Learn at CADT</span>
           <div class="slab-copy">
@@ -1904,24 +1888,37 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         </div>
       </div>
 
-      <!-- LAYER 2 (Your Major) -->
-      <div class="stack-layer step a stack-drop" data-order="1" data-slv="2" style="--sw:96%;--z:3;--c:#2F7BFF;--cd:#1B54C9">
+      <!-- LAYER 2 (Your Major: Computer Science · Network · CyberSecurity) -->
+      <div class="stack-layer step a stack-drop" data-order="1" data-slv="2" style="--sw:97%;--z:3;--c:#2F7BFF;--cd:#1B54C9">
         <div class="slab-top"></div>
-        <div class="slab-front">
+        <div class="slab-front" style="padding:13px 20px 14px;align-items:center">
           <div class="slab-lv"><small>LAYER</small><b>02</b></div>
           <span class="stack-where">🛡️ Your Major</span>
           <div class="slab-copy">
-            <h3>Your Specialty (CS · Cybersecurity · Network)</h3>
-            <p>Deep technical defense &amp; architecture against AI-era hacking troubles</p>
+            <h3>Your Specialty (Computer Science · Network · CyberSecurity)</h3>
+            <div class="slab-majors">
+              <div class="slab-m" style="--mc:#2F7BFF">
+                <b>Computer Science</b>
+                <span>Master AI as a Project Manager with strong client skills</span>
+              </div>
+              <div class="slab-m" style="--mc:#0EA5B7">
+                <b>Network</b>
+                <span>Full network design &amp; architecture AI can’t manage alone</span>
+              </div>
+              <div class="slab-m" style="--mc:#7C5CFF">
+                <b>CyberSecurity</b>
+                <span>AI-hack surge · Defend with AI &amp; explain its decisions</span>
+              </div>
+            </div>
           </div>
           <span class="slab-plus">+ STACK ▲</span>
         </div>
       </div>
 
       <!-- LAYER 3 (AI Skills) -->
-      <div class="stack-layer step a stack-drop" data-order="2" data-slv="3" style="--sw:92%;--z:4;--c:#7C5CFF;--cd:#5435CC">
+      <div class="stack-layer step a stack-drop" data-order="2" data-slv="3" style="--sw:93%;--z:4;--c:#7C5CFF;--cd:#5435CC">
         <div class="slab-top"></div>
-        <div class="slab-front">
+        <div class="slab-front" style="padding:13px 20px 14px">
           <div class="slab-lv"><small>LAYER</small><b>03</b></div>
           <span class="stack-where">🤖 Practice Yourself</span>
           <div class="slab-copy">
@@ -1935,7 +1932,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
       <!-- LAYER 4 (Customer Understanding in Japan) -->
       <div class="stack-layer step a stack-drop" data-order="3" data-slv="4" style="--sw:89%;--z:5;--c:#FF4D6D;--cd:#C92547">
         <div class="slab-top"></div>
-        <div class="slab-front">
+        <div class="slab-front" style="padding:13px 20px 14px">
           <div class="slab-lv"><small>LAYER</small><b>04</b></div>
           <span class="stack-where">🇯🇵 Learn in Japan</span>
           <div class="slab-copy">
@@ -1960,9 +1957,12 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
     </div>
   </div>
 
-  <aside class="notes">(~2 min) Here is the summary of Parts 1–3—watch the 4 layers stack up from the ground!
+  <aside class="notes">(~2.5 min) Here is the summary of Parts 1–2—watch the 4 layers stack up from the ground!
 • Foundation (Layer 1, at CADT): Basic IT skills—your essential base.
-• Click 1 (Layer 2, your major): Your specialty—CS, Cybersecurity, Network—protecting real systems against rising AI hacking troubles.
+• Click 1 (Layer 2, your major — spell out clearly so CS isn't confused between Computer Science &amp; CyberSecurity):
+  - Computer Science: High demand for engineers who master AI and work as Project Managers with strong client communication.
+  - Network: Many areas AI cannot run on its own—high demand for engineers who design the overall network &amp; architecture.
+  - CyberSecurity: AI-driven hacking is surging, raising demand; defense also uses AI heavily, and engineers who can explain what AI is doing are highly valued.
 • Click 2 (Layer 3, practice yourself): AI skills—get comfortable mastering AI tools daily.
 • Click 3 (Layer 4, in Japan): Understanding customers &amp; asking good questions—Japan Quality requirements definition!
 • Click 4 (Crown): By stacking all 4 layers together, you become an engineer who succeeds ANYWHERE in the world!</aside>
@@ -2232,36 +2232,7 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
   <aside class="notes">(~1 min) Remember 74% of you asked about Japanese IT companies and 68% asked about CVs &amp; interviews! You don't search alone: over 30 partner IT companies in Japan connect directly with the program, plus we coach you one-on-one on your CV, mock interviews, and career path.</aside>
 </section>
 
-<!-- 31 REAL PROOF: FIRST BATCH + CADT SENIORS -->
-<section class="slide" data-title="Already happening">
-  <div class="pad">
-    <div class="kicker a">Real Results</div>
-    <h1 class="h m split" style="--d:.2s">Students like you are <span class="g">already going.</span></h1>
-  </div>
-  <div class="proof-jitp">
-    <div class="pj a left" style="--d:.6s">
-      <div class="kbi" style="background-image:url(img/jitp/completion.jpg)"></div>
-      <div class="ov"></div>
-      <div class="cap">
-        <span class="tag">Aug 2025 · Milestone</span>
-        <h3>First batch completed</h3>
-        <p>Japanese language completion ceremony &amp; ready for Japan.</p>
-      </div>
-    </div>
-    <div class="pj a right" style="--d:.85s">
-      <div class="kbi" style="background-image:url(img/spot/r_japan.jpg);background-position:50% 35%"></div>
-      <div class="ov"></div>
-      <div class="cap">
-        <span class="tag sky"><svg class="icon"><use href="#i-plane"/></svg>January 2027 · CADT</span>
-        <h3>CADT seniors intern in Japan</h3>
-        <p>Seniors from your own campus are flying to Japan next!</p>
-      </div>
-    </div>
-  </div>
-  <aside class="notes">(~1.5 min) This isn't a dream—it's happening right now. Left: our first batch completed the Japanese course in August 2025. Right: big news for CADT—in January 2027, CADT seniors from your own university are flying to Japan for their internship! Soon you'll be able to ask them directly what it's like.</aside>
-</section>
-
-<!-- 32 YOUR WORRIES, OUR SUPPORT (SURVEY + TALK 1 HIDDEN!) -->
+<!-- 31 YOUR WORRIES, OUR SUPPORT (MOVED RIGHT AFTER MEET 30+ COMPANIES) -->
 <section class="slide" data-title="Your worries, our support">
   <div class="pad">
     <div class="kicker a">Answering Your Survey Worries</div>
@@ -2278,54 +2249,71 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
       <span class="wpct">55% worry</span>
       <div class="pimg" style="background-image:url(img/spot/sp_housing.jpg)"></div>
       <h3>Living &amp; Housing</h3>
-      <p>Safe, affordable share house &amp; Osaka setup help.</p>
+      <p>NEXT MAKE supports your housing search—and a safe, affordable share house is available to keep costs low.</p>
     </div>
     <div class="card a up" style="--d:.85s;--c:#12B886">
       <span class="wpct">37% worry</span>
       <div class="pimg" style="background-image:url(img/spot/sp_work.jpg)"></div>
       <h3>Work Culture</h3>
-      <p>Business manners, teamwork &amp; real Japanese PM lab.</p>
+      <p>Business manners, teamwork &amp; real Internship lab.</p>
     </div>
     <div class="card a up" style="--d:1.0s;--c:#2F7BFF">
       <span class="wpct">38% worry</span>
       <div class="pimg" style="background-image:url(img/spot/sp_contact.jpg)"></div>
-      <h3>Far from Family</h3>
-      <p>Osaka contact from Day 1 + senior network waiting.</p>
+      <h3>Feel Lonely</h3>
+      <p>e.g. far from family — Osaka contact from Day 1 + senior network waiting.</p>
     </div>
   </div>
-  <aside class="notes">(~1.5 min) Look at the exact top 4 worries you wrote in the Session 1 survey: Japanese (76%), Money &amp; Housing (55%), Work culture (37%), Far from family (38%). You don't face any of them alone: structured Japanese study, housing help in Osaka, real work-culture practice before you fly, and a senior community + Next Make team waiting in Osaka from Day 1.</aside>
+  <aside class="notes">(~1.5 min) Look at the exact top 4 worries you wrote in the Session 1 survey: Japanese (76%), Living &amp; Housing (55%), Work culture (37%), and Feeling lonely / far from family (38%). You don't face any of them alone: structured Japanese study, NEXT MAKE supports your housing search (plus a safe, affordable share house option if you want to keep costs down), real work-culture practice in our Internship lab, and a senior community + NEXT MAKE team waiting in Osaka from Day 1.</aside>
 </section>
 
-<!-- 33 HONEST GUIDE & HOW TO JOIN (ANSWERING 88 SURVEY QUESTIONS) -->
-<section class="slide" data-title="How to join & what's next">
+<!-- 32 REAL PROOF: CADT COMPLETION CEREMONY + CADT SENIORS -->
+<section class="slide" data-title="Already happening">
   <div class="pad">
-    <div class="kicker a">Honest Guide · How to Join</div>
-    <h1 class="h m split" style="--d:.2s">Clear facts, <span class="g">simple next steps.</span></h1>
+    <div class="kicker a">Real Results</div>
+    <h1 class="h m split" style="--d:.2s">Students like you are <span class="g">already going.</span></h1>
   </div>
-  <div class="guide3">
-    <div class="card a up" style="--d:.55s;--c:var(--sky)">
-      <span class="ic"><svg class="icon"><use href="#i-cap"/></svg></span>
-      <div><b>Who can join</b><span>CADT IT students (year &amp; intake details shared at Session 3)</span></div>
+  <div class="proof-jitp">
+    <div class="pj a left" style="--d:.6s">
+      <div class="kbi" style="background-image:url(img/jitp/cadt_completion.jpg);--kbo:50% 35%"></div>
+      <div class="ov"></div>
+      <div class="cap">
+        <span class="tag">Jan 2026 · CADT Milestone</span>
+        <h3>CADT batch completed</h3>
+        <p>CADT × NEXT MAKE Japanese Language Completion Ceremony.</p>
+      </div>
     </div>
-    <div class="card a up" style="--d:.75s;--c:var(--coral)">
-      <span class="ic"><svg class="icon"><use href="#i-book"/></svg></span>
-      <div><b>Alongside CADT</b><span>Intensive Japanese on top of university studies—steady effort</span></div>
-    </div>
-    <div class="card a up" style="--d:.95s;--c:var(--mint)">
-      <span class="ic"><svg class="icon"><use href="#i-doc"/></svg></span>
-      <div><b>All terms in writing</b><span>Costs, schedule &amp; conditions explained clearly before signing</span></div>
+    <div class="pj a right" style="--d:.85s">
+      <div class="kbi" style="background-image:url(img/spot/r_japan.jpg);background-position:50% 35%"></div>
+      <div class="ov"></div>
+      <div class="cap">
+        <span class="tag sky"><svg class="icon"><use href="#i-plane"/></svg>January 2027 · CADT</span>
+        <h3>CADT seniors intern in Japan</h3>
+        <p>Seniors from your own campus are flying to Japan next!</p>
+      </div>
     </div>
   </div>
-  <div class="strip4">
-    <div class="done a up" style="--d:1.15s"><span class="num-badge">✓</span><b>Session 1</b><small>Why Japan</small></div>
-    <i class="a fade" style="--d:1.3s">→</i>
-    <div class="now a up" style="--d:1.35s"><span class="num-badge">2</span><b>Session 2</b><small>Today · AI &amp; Skills</small></div>
-    <i class="a fade" style="--d:1.5s">→</i>
-    <div class="a up" style="--d:1.55s"><span class="num-badge" style="background:#C9D0DE">3</span><b>Session 3</b><small>Apply &amp; Q&amp;A</small></div>
-    <i class="a fade" style="--d:1.7s">→</i>
-    <div class="trial a up" style="--d:1.75s"><span class="num-badge"><svg class="icon"><use href="#i-star"/></svg></span><b>Trial Class</b><small>Try Japanese free!</small></div>
+  <aside class="notes">(~1.5 min) This isn't a dream—it's happening right now at CADT. Left: the CADT × NEXT MAKE Japanese Language Completion Ceremony in January 2026! Right: in January 2027, CADT seniors from your own university are flying to Japan for their internship!</aside>
+</section>
+
+<!-- 33 HEAR FROM A REAL STUDENT: TITH SATHYA -->
+<section class="slide" data-title="Hear from TITH SATHYA" data-fx="petals">
+  <div class="sathya-wrap">
+    <div class="kicker a">Real Student Voice · Japanese IT Pathway</div>
+    <div class="sathya-proverb a pop" style="--d:.2s">
+      <span class="jp">百聞は一見にしかず。</span>
+      <i class="sep"></i>
+      <span class="en">Seeing is believing.</span>
+    </div>
+    <h1 class="sathya-name a up" style="--d:.45s">Let’s hear from <span class="g">TITH SATHYA</span></h1>
+    <p class="sathya-sub a up" style="--d:.65s">Hear directly from a real <b>Japanese IT Pathway</b> student about our program!</p>
+    <div class="sathya-jp a up" style="--d:.85s">実際の Japanese IT Pathway の生徒 TITH SATHYA さんから、私たちのプログラムの話を聞きましょう。</div>
+    <div class="sathya-chips a up" style="--d:1.05s">
+      <span class="sathya-chip">🎓 Japanese IT Pathway Student</span>
+      <span class="sathya-chip">🎤 Real Program Experience</span>
+    </div>
   </div>
-  <aside class="notes">(~1.5 min) In the survey, 88 of you asked about how to apply, eligibility (including 3rd-year students), and cost. Let's be completely transparent: 1) Eligibility &amp; intake schedule for CADT will be announced clearly at Session 3; 2) Japanese study is intensive alongside your regular CADT classes, so commitment matters; 3) Every condition including fees/repayment is explained in writing before you decide (for speaker reference only: AUPP model is ~$200/mo for 4 years after landing a job—confirm exact CADT terms before quoting). Next up: Session 3, then a fun Japanese Trial Class!</aside>
+  <aside class="notes">(~5 min) 百聞は一見にしかず — "Seeing is believing." Instead of only hearing from us, let's invite TITH SATHYA, a real Japanese IT Pathway student, to share their honest story and experience in the program!</aside>
 </section>
 
 <!-- 34 THANK YOU (NO QUESTION QR) -->
