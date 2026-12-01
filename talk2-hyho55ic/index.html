@@ -2276,7 +2276,7 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
     { src: 'audio/jp_0.mp3', txt: 'こんにちは！', env: [0,0,0,0,2,1,2,2,1,2,1,2,2,1,2,0,0,0] },
     { src: 'audio/jp_1.mp3', txt: 'わたしは、ソカです！', env: [0,0,0,0,2,1,2,1,2,2,1,2,2,1,2,0,0,0,0,0,0,0,0,1,2,1,2,2,1,2,1,1,0,0] },
     { src: 'audio/jp_2.mp3', txt: 'わたしは、カンボジア人です。', env: [0,0,0,0,2,1,2,1,1,2,2,1,2,2,1,1,0,0,0,0,0,0,0,0,1,2,1,2,2,1,2,2,1,2,1,2,2,1,2,1,1,1,0,0] },
-    { src: 'audio/jp_3.mp3', txt: 'わたしは、CADTの がくせいです！', env: [0,0,0,0,2,1,2,2,1,2,2,1,2,2,1,1,0,0,0,0,0,0,0,0,2,1,2,2,1,2,2,1,2,1,0,0,0,0,0,0,0,0,2,1,2,1,2,1,2,2,1,2,1,1,0,0] },
+    { src: 'audio/jp_3.mp3?v=2', txt: 'わたしは、CADTの がくせいです！', say: 'わたしは、シーエーディーティーの、がくせいです！', env: [0,0,0,0,1,2,1,1,2,2,1,2,2,1,2,1,0,0,0,0,0,0,0,0,1,1,2,2,1,2,2,1,2,2,1,2,2,1,2,2,1,2,2,1,1,0,0,0,0,0,0,0,0,1,2,1,0,1,1,2,2,1,1,1,1,1,0,0] },
     { src: 'audio/jp_4.mp3', txt: 'よろしくおねがいします！', env: [0,0,0,0,2,1,2,2,1,2,1,0,2,1,2,2,1,2,2,1,2,1,1,2,1,2,1,1,0,0] }
   ];
   let jpAudio = null, jpLipRaf = null, jpTtsTimer = null, jpAutoTimer = null, jpPlayingAll = false, jpCurLine = 0;
@@ -2342,7 +2342,7 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
     const fallbackTts = () => {
       if (!window.speechSynthesis) { finish(); return; }
       try {
-        const u = new SpeechSynthesisUtterance(info.txt);
+        const u = new SpeechSynthesisUtterance(info.say || info.txt);
         u.lang = 'ja-JP';
         u.rate = 0.96;
         u.pitch = 1.08;
