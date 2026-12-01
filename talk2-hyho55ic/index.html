@@ -104,90 +104,142 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 
 /* ========== SLIDE-SPECIFIC LAYOUTS ========== */
 
-/* Slide 2: Dynamic Survey -> Agenda Board Builder */
-.ag-wrap{position:absolute;left:96px;right:96px;top:216px;bottom:62px;display:grid;grid-template-columns:1.15fr 68px .95fr;align-items:stretch;z-index:6}
-.ag-left{position:relative;padding:26px 32px 28px;display:flex;flex-direction:column;overflow:hidden}
-.ag-tabs{display:flex;gap:10px;margin-bottom:18px;flex:none;z-index:3}
-.ag-tab{appearance:none;border:1.5px solid var(--line);background:#F6F8FC;color:var(--muted);border-radius:99px;padding:9px 20px;font:800 18px var(--font);cursor:pointer;transition:all .25s var(--ease)}
-.ag-tab.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 10px 24px rgba(20,33,61,.18)}
+/* Slide 2: Dynamic Survey -> Agenda Board Builder (Rich Choreography) */
+.ag-wrap{position:absolute;left:88px;right:88px;top:210px;bottom:56px;display:grid;grid-template-columns:1.13fr 94px .97fr;align-items:stretch;z-index:6}
+.ag-left{--ac:#FF4D6D;position:relative;padding:24px 30px 26px;display:flex;flex-direction:column;overflow:hidden;z-index:4;border:2px solid #E4EAF5;box-shadow:0 24px 60px rgba(20,33,61,.10);transition:transform .45s var(--ease),border-color .4s,box-shadow .45s}
+.ag-left::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--ac);transition:background .4s}
+.ag-left.sending{border-color:color-mix(in srgb,var(--ac) 58%,#fff);box-shadow:0 26px 68px color-mix(in srgb,var(--ac) 22%,rgba(20,33,61,.12))}
+.ag-tabs{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex:none;z-index:3;flex-wrap:nowrap}
+.ag-tab{appearance:none;border:1.5px solid var(--line);background:#F6F8FC;color:var(--muted);border-radius:99px;padding:8px 16px;font:800 16.5px var(--font);cursor:pointer;transition:all .3s var(--ease);position:relative;white-space:nowrap;flex-shrink:0}
+.ag-tab.sent{border-color:#86EFAC;background:#ECFDF5;color:#059669}
+.ag-tab.sent::after{content:" ✓";font-weight:900}
+.ag-tab.on{background:var(--tc,var(--ink));color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:0 12px 26px color-mix(in srgb,var(--tc,var(--ink)) 40%,transparent)}
+.ag-sent-pill{margin-left:auto;padding:6px 13px;border-radius:99px;background:color-mix(in srgb,var(--ac) 13%,#fff);border:1.5px solid color-mix(in srgb,var(--ac) 40%,#fff);color:var(--ac);font-size:13.5px;font-weight:800;letter-spacing:.03em;opacity:0;transform:translateX(-10px) scale(.92);transition:all .35s var(--ease);white-space:nowrap;flex-shrink:0}
+.ag-left.sending .ag-sent-pill{opacity:1;transform:none}
 .ag-stage{position:relative;flex:1;min-height:0}
-.ag-pane{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;opacity:0;transform:translateY(26px) scale(.98);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.ag-pane{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:15px;opacity:0;transform:translateY(24px) scale(.985);pointer-events:none;transition:opacity .42s var(--ease),transform .42s var(--ease)}
 .ag-pane.on{opacity:1;transform:none;pointer-events:auto}
-.ag-q{font-size:20px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);display:flex;align-items:center;justify-content:space-between}
-.ag-q span{font-size:16px;color:#8A93A6;letter-spacing:.04em;text-transform:none}
-.ag-bars{display:flex;flex-direction:column;gap:14px}
-.ag-bar{display:grid;grid-template-columns:295px 1fr 94px;align-items:center;gap:16px;padding:12px 18px;border-radius:18px;background:#F7F9FD;border:1.5px solid #E6ECF5}
-.ag-bar.hl{background:#FFF6F8;border-color:#FFC7D3}
-.ag-bar.hl2{background:#F2F6FF;border-color:#C6DAFF}
-.ag-bar.dim{opacity:.48;background:#F5F6FA;border-style:dashed}
-.ag-bar .lbl{font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
-.ag-bar .lbl small{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:800;vertical-align:middle}
+.ag-q{font-size:19.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sky);display:flex;align-items:center;justify-content:space-between}
+.ag-q span{font-size:15.5px;color:#64748B;background:#F1F5F9;padding:4px 12px;border-radius:99px;letter-spacing:.02em;text-transform:none}
+.ag-bars{display:flex;flex-direction:column;gap:13px}
+.ag-bar{display:grid;grid-template-columns:295px 1fr 92px;align-items:center;gap:16px;padding:12px 18px;border-radius:18px;background:#F7F9FD;border:1.5px solid #E6ECF5;transition:transform .35s var(--ease),box-shadow .35s}
+.ag-bar.hl{background:linear-gradient(90deg,#FFF5F7,#FFF9FA);border-color:#FFC2CF;box-shadow:0 10px 24px rgba(255,77,109,.08)}
+.ag-bar.hl2{background:linear-gradient(90deg,#F1F6FF,#F7F9FF);border-color:#C2D7FF;box-shadow:0 10px 24px rgba(47,123,255,.08)}
+.ag-bar.dim{opacity:.46;background:#F5F6FA;border-style:dashed}
+.ag-left.sending .ag-pane.on .ag-bar.hl,.ag-left.sending .ag-pane.on .ag-bar.hl2{transform:translateX(4px)}
+.ag-bar .lbl{font-size:21.5px;font-weight:800;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
+.ag-bar .lbl small{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:800;vertical-align:middle}
 .ag-bar.hl .lbl small{background:#FF4D6D;color:#fff}
 .ag-bar.hl2 .lbl small{background:#2F7BFF;color:#fff}
 .ag-bar.dim .lbl small{background:#E2E6F0;color:#68738A}
-.ag-track{height:24px;border-radius:99px;background:#E9EEF6;overflow:hidden}
-.ag-fill{height:100%;width:var(--w);border-radius:inherit;background:var(--c,var(--grad))}
+.ag-track{height:24px;border-radius:99px;background:#E8EEF7;overflow:hidden;position:relative}
+.ag-fill{position:relative;height:100%;width:var(--w);border-radius:inherit;background:var(--c,var(--grad));transform-origin:left center;transform:scaleX(0)}
+.ag-pane.on .ag-fill{animation:agBarGrow .85s cubic-bezier(.16,1,.3,1) var(--bd,.08s) forwards}
+.ag-bar.hl .ag-fill::after,.ag-bar.hl2 .ag-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.45) 50%,transparent 75%);transform:translateX(-100%);animation:agSheen 2.8s ease-in-out 1s infinite}
+@keyframes agBarGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes agSheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(140%)}}
 .ag-pct{font-size:30px;font-weight:800;letter-spacing:-.03em;text-align:right;color:var(--ink)}
+/* Staggered pop-ins inside active survey pane */
+.ag-pop{opacity:0;transform:translateY(16px)}
+.ag-pane.on .ag-pop{animation:agPopIn .55s cubic-bezier(.18,.88,.26,1) var(--pd,.16s) forwards}
+@keyframes agPopIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 /* Student avatar speech bubbles */
 .ag-voices{display:flex;flex-direction:column;gap:11px;margin-top:2px}
-.ag-vhead{font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7B869E}
+.ag-vhead{font-size:15.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7B869E}
 .ag-vrow{display:flex;align-items:center;gap:14px}
-.ag-av{width:50px;height:50px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(20,33,61,.14)}
+.ag-av{width:50px;height:50px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 38%,transparent)}
 .ag-av svg{width:27px;height:27px}
-.ag-bub{position:relative;flex:1;background:#F3F6FC;border:1.5px solid #DCE4F2;border-radius:18px;padding:11px 18px;font-size:20px;font-weight:700;color:var(--ink);line-height:1.3}
-.ag-bub::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:#DCE4F2}
+.ag-bub{position:relative;flex:1;background:linear-gradient(180deg,#FFFFFF,#F4F7FD);border:1.5px solid #D8E2F2;border-radius:18px;padding:11px 18px;font-size:19.5px;font-weight:700;color:var(--ink);line-height:1.3;box-shadow:0 6px 16px rgba(20,33,61,.05)}
+.ag-bub::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:#D8E2F2}
 /* Pane 2: Tied Style + AEONA Mall exterior joke */
 .ag-tie{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;gap:12px}
-.ag-tbox{padding:22px 24px;border-radius:22px;background:#F6F8FC;border:2px solid #E2E8F4;text-align:center}
-.ag-tbox.win{background:linear-gradient(135deg,#F1F6FF,#F6F1FF);border-color:#9EC0FF;box-shadow:0 14px 34px rgba(47,123,255,.14)}
+.ag-tbox{padding:20px 22px;border-radius:22px;background:#F6F8FC;border:2px solid #E2E8F4;text-align:center}
+.ag-tbox.win{background:linear-gradient(135deg,#EEF5FF,#F5F0FF);border-color:#8AB4FF;box-shadow:0 16px 36px rgba(47,123,255,.16)}
 .ag-tbox b{display:block;font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink)}
-.ag-tbox.win b{color:#2F7BFF}
+.ag-tbox.win b{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ag-tbox span{display:block;font-size:23px;font-weight:800;margin-top:8px;color:var(--ink)}
 .ag-tbox small{display:block;font-size:16px;font-weight:700;color:#7B869E;margin-top:3px}
 .ag-eq{font-size:44px;font-weight:800;color:#94A3B8;text-align:center}
-.ag-mall{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:center;padding:16px;border-radius:24px;background:#FFF7F9;border:2px solid #FFD0DA}
-.ag-mall-pic{height:230px;border-radius:18px;background-size:cover;background-position:center;box-shadow:0 12px 28px rgba(20,33,61,.14)}
-.ag-joke{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:99px;background:#FF4D6D;color:#fff;font-size:18px;font-weight:800;margin-bottom:10px}
-.ag-joke em{font-style:normal;background:#FFE600;color:#14213D;padding:2px 10px;border-radius:99px;font-size:16px}
-.ag-mall h4{margin:0 0 8px;font-size:30px;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
-.ag-mall p{margin:0;font-size:20.5px;line-height:1.38;color:var(--muted);font-weight:600}
+.ag-mall{display:grid;grid-template-columns:334px 1fr;gap:22px;align-items:center;padding:16px;border-radius:24px;background:linear-gradient(135deg,#FFF6F8,#FFFDF9);border:2px solid #FFC9D5;box-shadow:0 14px 32px rgba(255,77,109,.10)}
+.ag-mall-pic{height:226px;border-radius:18px;background-size:cover;background-position:center;box-shadow:0 12px 28px rgba(20,33,61,.16)}
+.ag-joke{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:99px;background:#FF4D6D;color:#fff;font-size:18px;font-weight:800;margin-bottom:10px;box-shadow:0 8px 18px rgba(255,77,109,.28)}
+.ag-joke em{font-style:normal;background:#FFE600;color:#14213D;padding:2px 10px;border-radius:99px;font-size:16px;transform:rotate(-2deg);display:inline-block}
+.ag-mall h4{margin:0 0 8px;font-size:29px;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.ag-mall p{margin:0;font-size:20px;line-height:1.38;color:var(--muted);font-weight:600}
 /* Pane 3: Japanese Worry */
-.ag-jpbox{padding:24px 28px;border-radius:24px;background:linear-gradient(135deg,#EEFCF6,#F5FFFB);border:2px solid #A8EBD0;display:flex;align-items:center;gap:22px}
-.ag-jpbox .ic{width:76px;height:76px;border-radius:22px;background:#12B886;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:800;flex:none}
-.ag-jpbox b{display:block;font-size:28px;letter-spacing:-.02em;color:#0B5D43}
-.ag-jpbox span{display:block;font-size:20px;color:#3B6E5C;font-weight:600;margin-top:4px}
+.ag-jpbox{padding:22px 26px;border-radius:24px;background:linear-gradient(135deg,#EAFAF3,#F5FFFB);border:2px solid #96E6C5;display:flex;align-items:center;gap:22px;box-shadow:0 12px 28px rgba(18,184,134,.10)}
+.ag-jpbox .ic{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,#12B886,#0CA678);color:#fff;display:grid;place-items:center;font-size:36px;font-weight:800;flex:none;box-shadow:0 10px 22px rgba(18,184,134,.3)}
+.ag-jpbox b{display:block;font-size:27px;letter-spacing:-.02em;color:#0B5D43}
+.ag-jpbox span{display:block;font-size:19.5px;color:#3B6E5C;font-weight:600;margin-top:4px}
 /* Pane 4: Interest Jump 48% -> 85% & JITP questions */
-.ag-jump{padding:24px 30px;border-radius:24px;background:linear-gradient(120deg,#14213D,#243B6B);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ag-jump{padding:22px 28px;border-radius:24px;background:linear-gradient(120deg,#111D38,#243B6B);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 16px 36px rgba(17,29,56,.22)}
 .ag-jump .nums{display:flex;align-items:baseline;gap:16px;font-weight:800}
-.ag-jump .old{font-size:44px;color:#94A3B8}
+.ag-jump .old{font-size:42px;color:#94A3B8}
 .ag-jump .ar{font-size:38px;color:#FFC23C}
-.ag-jump .now{font-size:74px;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
-.ag-jump .jmeta b{display:block;font-size:26px}
+.ag-jump .now{font-size:72px;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.ag-jump .jmeta b{display:block;font-size:25px}
 .ag-jump .jmeta span{display:block;font-size:18px;color:#CBD5E1;font-weight:600;margin-top:4px}
 .ag-qchips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.ag-qchip{padding:18px 18px;border-radius:20px;background:#F6F8FC;border:1.5px solid #E2E8F4;text-align:center}
-.ag-qchip b{display:block;font-size:36px;font-weight:800;color:var(--c,var(--coral));line-height:1}
-.ag-qchip span{display:block;font-size:19px;font-weight:800;color:var(--ink);margin-top:8px}
-.ag-qchip small{display:block;font-size:15px;font-weight:600;color:var(--muted);margin-top:3px}
-/* Center Arrow & Right Agenda Board */
-.ag-mid{display:grid;place-items:center}
-.ag-arrow{width:54px;height:54px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;box-shadow:0 14px 30px rgba(255,77,109,.35);transition:transform .35s var(--ease)}
-.ag-board{background:linear-gradient(150deg,#0F1932 0%,#19294F 100%);border-radius:32px;padding:28px 30px;color:#fff;box-shadow:0 30px 70px rgba(15,25,50,.32);display:flex;flex-direction:column;gap:16px;border:1.5px solid rgba(255,255,255,.12)}
-.ag-bhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14)}
-.ag-bhead b{font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#93C5FD}
-.ag-bhead span{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.12);font-size:16px;font-weight:800;color:#E2E8F0}
-.ag-slots{flex:1;display:grid;grid-template-rows:repeat(4,1fr);gap:14px}
-.ag-slot{position:relative;border-radius:22px;border:2px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);display:flex;align-items:center;padding:0 22px;overflow:hidden;cursor:pointer;transition:all .4s var(--ease)}
-.ag-slot .ph-txt{font-size:19px;font-weight:700;color:rgba(255,255,255,.28);letter-spacing:.06em}
-.ag-item{position:absolute;inset:0;background:#fff;color:var(--ink);border-radius:20px;padding:16px 22px;display:flex;align-items:center;gap:18px;opacity:0;transform:translateX(-36px) scale(.96);transition:opacity .48s var(--ease),transform .48s var(--ease),box-shadow .35s}
-.ag-slot.filled{border-color:transparent}
-.ag-slot.filled .ag-item{opacity:1;transform:none}
-.ag-slot.current .ag-item{box-shadow:0 0 0 4px var(--c),0 18px 40px rgba(0,0,0,.35)}
-.ag-num{width:58px;height:58px;border-radius:18px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800;flex:none}
+.ag-qchip{padding:17px 16px;border-radius:20px;background:#F6F8FC;border:1.5px solid #E2E8F4;border-top:5px solid var(--c,var(--coral));text-align:center;box-shadow:0 8px 18px rgba(20,33,61,.05)}
+.ag-qchip b{display:block;font-size:35px;font-weight:800;color:var(--c,var(--coral));line-height:1}
+.ag-qchip span{display:block;font-size:18.5px;font-weight:800;color:var(--ink);margin-top:8px}
+.ag-qchip small{display:block;font-size:14.5px;font-weight:600;color:var(--muted);margin-top:3px}
+
+/* Center Energy Bridge & Vertical Slot Tracker */
+.ag-mid{position:relative;display:flex;align-items:center;justify-content:center;z-index:9;--ac:#FF4D6D;--by:0px}
+.ag-rail{position:absolute;top:92px;bottom:34px;left:50%;width:4px;margin-left:-2px;border-radius:99px;background:linear-gradient(180deg,rgba(148,163,184,.15),rgba(148,163,184,.38),rgba(148,163,184,.15))}
+.ag-bridge{position:relative;width:72px;height:72px;display:grid;place-items:center;transform:translateY(var(--by));transition:transform .52s cubic-bezier(.2,.9,.24,1)}
+.ag-beam{position:absolute;left:-34px;right:-34px;top:50%;height:8px;margin-top:-4px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--ac),#fff,var(--ac),transparent);opacity:0;transform:scaleX(.2);pointer-events:none}
+.ag-mid.sent .ag-beam{animation:agBeamShoot .65s ease-out forwards}
+@keyframes agBeamShoot{0%{opacity:0;transform:scaleX(.2)}28%{opacity:1;transform:scaleX(1.25);filter:drop-shadow(0 0 14px var(--ac))}100%{opacity:0;transform:scaleX(1.4)}}
+.ag-arrow{position:relative;width:62px;height:62px;border-radius:50%;background:#fff;border:3px solid color-mix(in srgb,var(--ac) 65%,#CBD5E1);color:var(--ac);display:grid;place-items:center;font-size:28px;font-weight:900;box-shadow:0 12px 28px rgba(20,33,61,.14);transition:all .4s cubic-bezier(.18,.88,.24,1);animation:agOrbPulse 2s ease-in-out infinite}
+.ag-mid.sent .ag-arrow{background:var(--ac);border-color:#fff;color:#fff;box-shadow:0 0 0 8px color-mix(in srgb,var(--ac) 24%,transparent),0 18px 40px color-mix(in srgb,var(--ac) 55%,transparent);transform:translateX(6px) scale(1.12);animation:none}
+@keyframes agOrbPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 32%,transparent),0 10px 24px rgba(20,33,61,.12)}50%{transform:scale(1.07);box-shadow:0 0 0 11px color-mix(in srgb,var(--ac) 0%,transparent),0 14px 30px rgba(20,33,61,.18)}}
+
+/* Right: Today's Agenda Glass Command Board */
+.ag-board{position:relative;z-index:10;background:radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.2px) 0 0/22px 22px,linear-gradient(155deg,#0B142B 0%,#15254A 58%,#1C2E5C 100%);border-radius:32px;padding:24px 28px 26px;color:#fff;box-shadow:0 32px 76px rgba(11,20,43,.38),inset 0 1px 0 rgba(255,255,255,.22);display:flex;flex-direction:column;gap:14px;border:2px solid rgba(147,197,253,.20);overflow:visible;transition:border-color .5s,box-shadow .5s}
+.ag-board.all-done{border-color:rgba(253,224,71,.65);box-shadow:0 32px 84px rgba(11,20,43,.42),0 0 42px rgba(250,204,21,.24),inset 0 1px 0 rgba(255,255,255,.35)}
+.ag-btop{display:flex;flex-direction:column;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.13)}
+.ag-bhead{display:flex;align-items:center;justify-content:space-between}
+.ag-bhead b{font-size:21px;letter-spacing:.13em;text-transform:uppercase;color:#BFDBFE;display:flex;align-items:center;gap:10px}
+.ag-bhead b::before{content:"";width:11px;height:11px;border-radius:50%;background:#38BDF8;box-shadow:0 0 12px #38BDF8}
+.ag-bhead span{padding:6px 15px;border-radius:99px;background:rgba(255,255,255,.11);font-size:15.5px;font-weight:800;color:#E2E8F0;transition:all .35s}
+.ag-bhead span.done{background:linear-gradient(90deg,#10B981,#059669);color:#fff;box-shadow:0 8px 22px rgba(16,185,129,.42)}
+.ag-segs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ag-segs i{display:block;height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.ag-segs i::after{content:"";position:absolute;inset:0;background:var(--sc,#38BDF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.18,.88,.24,1)}
+.ag-segs i.on::after{transform:scaleX(1)}
+.ag-slots{flex:1;display:grid;grid-template-rows:repeat(4,1fr);gap:14px;overflow:visible}
+.ag-slot{position:relative;border-radius:22px;border:2px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.035);display:flex;align-items:center;padding:0 22px;overflow:visible;cursor:pointer;transition:border-color .35s,background .35s,box-shadow .35s}
+.ag-slot.ready{border-style:solid;border-color:color-mix(in srgb,var(--c) 82%,#fff);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,transparent),rgba(255,255,255,.05));animation:agSlotReady 1.9s ease-in-out infinite}
+@keyframes agSlotReady{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 35%,transparent),inset 0 0 22px color-mix(in srgb,var(--c) 18%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 0%,transparent),inset 0 0 30px color-mix(in srgb,var(--c) 30%,transparent)}}
+.ag-slot .ph-txt{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;color:rgba(255,255,255,.28);letter-spacing:.03em;transition:color .3s}
+.ag-slot .ph-dot{width:34px;height:34px;border-radius:11px;border:1.5px dashed rgba(255,255,255,.25);display:grid;place-items:center;font-size:15px;font-weight:800}
+.ag-slot.ready .ph-txt{color:#fff}
+.ag-slot.ready .ph-dot{border-style:solid;border-color:#fff;background:var(--c);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 55%,transparent)}
+/* Shockwave ring on magnetic dock */
+.ag-slot::after{content:"";position:absolute;inset:-3px;border-radius:24px;border:3px solid var(--c);opacity:0;pointer-events:none}
+.ag-slot.launching::after{animation:agSlotWave .7s cubic-bezier(.16,1,.3,1) .42s forwards}
+@keyframes agSlotWave{0%{opacity:.95;transform:scale(.96)}100%{opacity:0;transform:scale(1.08)}}
+.ag-item{position:absolute;inset:0;background:linear-gradient(180deg,#FFFFFF 0%,#F7FAFF 100%);color:var(--ink);border-radius:20px;border-left:9px solid var(--c);padding:14px 20px 14px 18px;display:flex;align-items:center;gap:16px;opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 18px 40px rgba(6,12,28,.34)}
+.ag-slot.filled{border-color:transparent;background:transparent;animation:none}
+.ag-slot.filled .ph-txt{opacity:0}
+.ag-slot.filled .ag-item{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.ag-slot.launching .ag-item{z-index:30;animation:agCardFly .74s cubic-bezier(.2,.9,.24,1) both}
+@keyframes agCardFly{
+  0%{opacity:0;transform:translate(-660px,var(--fly-y,0px)) scale(.76) rotate(-5deg);box-shadow:0 34px 80px color-mix(in srgb,var(--c) 65%,#000)}
+  20%{opacity:1;transform:translate(-490px,calc(var(--fly-y,0px)*.52 - 26px)) scale(1.06) rotate(-2.5deg);box-shadow:0 40px 90px color-mix(in srgb,var(--c) 60%,rgba(0,0,0,.45))}
+  76%{opacity:1;transform:translate(12px,-2px) scale(1.03) rotate(.5deg)}
+  100%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}
+}
+.ag-slot.just-added .ag-item{box-shadow:0 0 0 3.5px var(--c),0 22px 50px rgba(0,0,0,.45)}
+.ag-board.all-done .ag-slot.filled .ag-item{animation:agBoardCelebrate .6s var(--ease) calc(var(--si,0) * .08s) both}
+@keyframes agBoardCelebrate{0%{transform:scale(1)}45%{transform:translateY(-4px) scale(1.022);box-shadow:0 0 0 3px var(--c),0 24px 48px rgba(0,0,0,.42)}100%{transform:none}}
+.ag-num{width:56px;height:56px;border-radius:17px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 72%,#0F172A));color:#fff;display:grid;place-items:center;font-size:25px;font-weight:800;flex:none;box-shadow:0 10px 20px color-mix(in srgb,var(--c) 36%,transparent)}
 .ag-icopy{flex:1;min-width:0}
-.ag-icopy b{display:block;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
-.ag-icopy span{display:block;font-size:17.5px;font-weight:600;color:var(--muted);margin-top:4px}
-.ag-tag{padding:6px 13px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:15px;font-weight:800;white-space:nowrap}
+.ag-icopy b{display:block;font-size:24.5px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.ag-icopy span{display:block;font-size:17px;font-weight:600;color:var(--muted);margin-top:4px}
+.ag-tag{padding:6px 13px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:14.5px;font-weight:800;white-space:nowrap}
 
 
 /* Slide 3: 2025 vs 2026 */
@@ -454,32 +506,83 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .sec-need p{margin:0;font-size:32px;font-weight:700}
 .sec-need small{font-size:19px;color:#9BA8C9;font-weight:600}
 
-/* Part 3 Summary: 4-Layer Stack to Become a World-Class Engineer */
-.stack-wrap{position:absolute;left:104px;top:218px;bottom:58px;width:1090px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;z-index:5}
-.stack-crown{padding:18px 28px;border-radius:24px;background:linear-gradient(95deg,#FF4D6D 0%,#FF8E3C 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 24px 56px rgba(255,77,109,.38)}
-.stack-crown b{font-size:28px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-.stack-crown span{font-size:19px;font-weight:700;opacity:.95;white-space:nowrap;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
-.stack-layer{display:grid;grid-template-columns:216px 1fr;align-items:center;gap:22px;padding:19px 26px;border-radius:24px;background:rgba(255,255,255,.95);border:2px solid #E6ECF5;border-left:10px solid var(--c);box-shadow:0 16px 38px rgba(20,33,61,.1)}
-.stack-where{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c);font-size:18.5px;font-weight:800;text-align:center}
-.stack-layer h3{margin:0;font-size:29px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
-.stack-layer p{margin:4px 0 0;font-size:19px;font-weight:600;color:var(--muted)}
+/* Part 3 Summary: Rich 3D Stepped 4-Layer Skill Stack Monument */
+.stack-stage{position:absolute;left:84px;top:196px;bottom:44px;width:1256px;display:grid;grid-template-columns:80px 1fr;gap:20px;align-items:end;z-index:5}
+.stack-rail{height:676px;background:linear-gradient(180deg,#0F1932 0%,#1A2B52 100%);border-radius:26px;padding:18px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff;box-shadow:0 24px 52px rgba(15,25,50,.26);border:1.5px solid rgba(147,197,253,.22);position:relative;overflow:hidden}
+.srail-star{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.1);color:#94A3B8;display:grid;place-items:center;font-size:24px;font-weight:900;transition:all .45s var(--ease);z-index:2}
+.srail-body{position:relative;flex:1;width:100%;margin:14px 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0}
+.srail-track{position:absolute;top:12px;bottom:12px;left:50%;width:8px;margin-left:-4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.srail-fill{position:absolute;left:0;right:0;bottom:0;height:25%;border-radius:99px;background:linear-gradient(0deg,#12B886 0%,#2F7BFF 38%,#7C5CFF 68%,#FF4D6D 100%);box-shadow:0 0 16px rgba(255,77,109,.6);transition:height .55s cubic-bezier(.2,.9,.24,1)}
+.srail-node{position:relative;z-index:2;padding:5px 9px;border-radius:10px;background:#1E2E52;border:1.5px solid rgba(255,255,255,.16);font-size:13px;font-weight:800;letter-spacing:.04em;color:#94A3B8;transition:all .4s var(--ease)}
+.srail-node.on{background:var(--nc,#12B886);border-color:#fff;color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--nc,#12B886) 55%,transparent);transform:scale(1.06)}
+.srail-lbl{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:#93C5FD;text-align:center;line-height:1.2}
+.stack-stage:has([data-slv="2"].shown) .srail-fill{height:50%}
+.stack-stage:has([data-slv="2"].shown) .srail-node[data-rn="2"]{background:#2F7BFF;border-color:#fff;color:#fff;box-shadow:0 6px 16px rgba(47,123,255,.55);transform:scale(1.06)}
+.stack-stage:has([data-slv="3"].shown) .srail-fill{height:75%}
+.stack-stage:has([data-slv="3"].shown) .srail-node[data-rn="3"]{background:#7C5CFF;border-color:#fff;color:#fff;box-shadow:0 6px 16px rgba(124,92,255,.55);transform:scale(1.06)}
+.stack-stage:has([data-slv="4"].shown) .srail-fill{height:100%}
+.stack-stage:has([data-slv="4"].shown) .srail-node[data-rn="4"]{background:#FF4D6D;border-color:#fff;color:#fff;box-shadow:0 6px 16px rgba(255,77,109,.55);transform:scale(1.06)}
+.stack-stage:has(.stack-crown.shown) .srail-star{background:linear-gradient(135deg,#FF4D6D,#FFB800);color:#fff;box-shadow:0 0 24px rgba(255,184,0,.75);transform:scale(1.12)}
 
-/* Easy Japanese Self-Introduction Slide (adapted from image.png) */
-.jp-card{position:absolute;left:92px;top:228px;bottom:62px;width:1316px;padding:26px 34px;display:flex;flex-direction:column;justify-content:space-between;z-index:5}
-.jp-line{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:12px 18px;border-radius:22px;border:2px solid transparent;transition:all .35s var(--ease)}
-.jp-line.hi{background:#FFF8FA;border-color:#FFC9D5;box-shadow:0 12px 30px rgba(255,77,109,.1)}
-.jp-segs{display:flex;align-items:flex-end;flex-wrap:nowrap;gap:8px}
-.jp-num{font-size:36px;font-weight:800;color:var(--coral);margin-right:4px;line-height:1.15}
-.jseg{display:inline-flex;flex-direction:column;align-items:center}
-.jseg rt,.jseg small{font-size:17.5px;font-weight:700;color:#56627A;letter-spacing:.02em;line-height:1.1;margin-bottom:5px;white-space:nowrap}
-.jseg b{font-size:38px;font-weight:800;color:var(--ink);line-height:1.15;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif;white-space:nowrap}
-.jp-slot{display:inline-block;padding:2px 14px 3px;border-radius:15px;border:2.5px dashed var(--c,#FF4D6D);background:color-mix(in srgb,var(--c,#FF4D6D) 10%,#fff);color:var(--c,#FF4D6D) !important}
-.jp-en{font-size:18.5px;font-weight:700;color:#7B869E;background:#F4F7FC;padding:7px 14px;border-radius:99px;white-space:nowrap;align-self:center;flex:none}
-.jp-side{position:absolute;right:84px;top:104px;bottom:62px;width:394px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;z-index:5}
-.kh-flag{width:230px;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px rgba(20,33,61,.18);border:3px solid #fff;flex:none}
+.stack-tower{position:relative;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:2px}
+.stack-plinth{width:100%;height:24px;border-radius:14px;background:linear-gradient(90deg,#0F172A 0%,#243452 50%,#0F172A 100%);border-top:3px solid #64748B;box-shadow:0 18px 34px rgba(15,23,42,.32);z-index:1;display:flex;align-items:center;justify-content:center}
+.stack-plinth span{font-size:11px;font-weight:800;letter-spacing:.28em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.stack-layer{position:relative;width:var(--sw,100%);z-index:var(--z,2);margin-bottom:-11px;filter:drop-shadow(0 14px 24px rgba(15,23,48,.16))}
+.stack-layer.base{margin-bottom:-7px}
+.stack-drop{--an:stackDrop;--du:.65s}
+@keyframes stackDrop{
+  0%{opacity:0;transform:translateY(-68px) scale(1.03)}
+  68%{opacity:1;transform:translateY(4px) scale(.996)}
+  100%{opacity:1;transform:none}
+}
+.slab-top{height:20px;margin:0 8px;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 100%,0 100%);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 38%,#fff) 0%,color-mix(in srgb,var(--c) 16%,#fff) 50%,color-mix(in srgb,var(--c) 36%,#fff) 100%);border-bottom:2px solid #fff}
+.slab-front{display:grid;grid-template-columns:62px 176px 1fr auto;align-items:center;gap:16px;padding:16px 22px 17px;border-radius:18px;background:linear-gradient(180deg,#FFFFFF 0%,color-mix(in srgb,var(--c) 8%,#F6F9FF) 100%);border:2px solid color-mix(in srgb,var(--c) 45%,#DCE5F2);border-bottom:10px solid var(--cd)}
+.slab-lv{width:60px;height:60px;border-radius:16px;background:linear-gradient(145deg,var(--c),var(--cd));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 5px 0 color-mix(in srgb,var(--cd) 68%,#000),0 10px 20px color-mix(in srgb,var(--c) 34%,transparent)}
+.slab-lv small{font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.88}
+.slab-lv b{font-size:25px;font-weight:800;margin-top:2px}
+.stack-where{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 13%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 28%,#fff);color:var(--cd);font-size:17px;font-weight:800;text-align:center;white-space:nowrap}
+.slab-copy{min-width:0}
+.slab-copy h3{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.15;white-space:nowrap}
+.slab-copy p{margin:4px 0 0;font-size:17px;font-weight:600;color:var(--muted);white-space:nowrap}
+.slab-plus{padding:7px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 11%,#fff);color:var(--cd);font-size:13px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+
+.stack-crown{position:relative;width:93%;z-index:9;margin-bottom:14px;filter:drop-shadow(0 22px 44px rgba(255,77,109,.38))}
+.stack-crown::after{content:"";position:absolute;left:50%;bottom:-13px;width:44px;height:14px;margin-left:-22px;clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);background:#C83249}
+.crown-top{height:18px;margin:0 10px;clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 100%,0 100%);background:linear-gradient(90deg,#FF9BB0 0%,#FFD27D 52%,#FFB076 100%);border-bottom:2px solid rgba(255,255,255,.9)}
+.crown-front{padding:17px 24px;border-radius:20px;background:linear-gradient(95deg,#FF3B6B 0%,#FF7A2F 55%,#F59E0B 100%);border:2px solid rgba(255,255,255,.55);border-bottom:9px solid #BE2945;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.crown-l{display:flex;align-items:center;gap:14px}
+.crown-ic{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:28px;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.crown-front b{display:block;font-size:25px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.16)}
+.crown-front span{font-size:17.5px;font-weight:800;background:rgba(15,23,42,.24);padding:7px 14px;border-radius:99px;white-space:nowrap;flex:none;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
+
+/* Slide 33: Easy Japanese Self-Introduction (matching image.png layout + Tokyo/Mt.Fuji background) */
+.jp-head{position:absolute;left:58px;top:30px;z-index:6}
+.jp-title{margin:8px 0 0;font-size:70px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:#14213D;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
+.jp-sub{margin:4px 0 0;font-size:30px;font-weight:800;letter-spacing:-.01em;color:#5B6B8A}
+.jp-khwrap{position:absolute;right:272px;top:68px;z-index:6;display:flex;align-items:flex-start}
+.jp-khrays{width:38px;height:38px;margin-right:-6px;margin-top:-14px;flex:none}
+.kh-flag{width:196px;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px rgba(20,33,61,.22);border:4px solid #fff}
 .kh-flag svg{display:block;width:100%;height:auto}
-.jp-char{flex:1;width:100%;min-height:0;background:#fff url(img/jp_student_intro.jpg) center/contain no-repeat;border-radius:28px;border:1.5px solid var(--line);box-shadow:0 20px 48px rgba(20,33,61,.1)}
-.jp-try{width:100%;text-align:center;padding:16px 20px;border-radius:20px;background:var(--grad);color:#fff;font-size:21px;font-weight:800;box-shadow:0 16px 36px rgba(255,77,109,.32)}
+.jp-hello-wrap{position:absolute;left:290px;top:222px;z-index:6;display:inline-flex;align-items:center}
+.jp-hello{display:inline-flex;align-items:center;gap:22px;padding:15px 52px;border-radius:999px;background:linear-gradient(90deg,#FF4D6D 0%,#FF9436 100%);color:#fff;box-shadow:0 18px 40px rgba(255,77,109,.32);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
+.jp-hello.hi{transform:scale(1.03);box-shadow:0 0 0 4px rgba(255,77,109,.28),0 22px 46px rgba(255,77,109,.4)}
+.jp-hello b{font-size:50px;font-weight:900;letter-spacing:.02em;line-height:1.1;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
+.jp-hello small{font-size:21px;font-weight:700;opacity:.92}
+.jp-hrays{width:36px;height:36px;margin-left:6px;margin-top:-42px}
+.jp-list{position:absolute;left:54px;top:356px;width:1138px;display:flex;flex-direction:column;gap:24px;z-index:6}
+.jp-rowcard{display:grid;grid-template-columns:88px 56px 1fr;align-items:center;gap:20px;padding:21px 28px 21px 24px;border-radius:26px;background:rgba(255,255,255,.97);border:1.5px solid #E6ECF5;border-left:12px solid var(--c);box-shadow:0 16px 38px rgba(20,33,61,.10);cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.jp-rowcard.hi{transform:translateX(10px) scale(1.012);border-color:color-mix(in srgb,var(--c) 55%,#fff);border-left-width:12px;border-left-color:var(--c);box-shadow:0 22px 48px color-mix(in srgb,var(--c) 24%,rgba(20,33,61,.14))}
+.jp-icbox{width:88px;height:88px;border-radius:20px;background:var(--ibg);display:grid;place-items:center}
+.jp-icbox svg{width:60px;height:60px;display:block}
+.jp-cnum{width:54px;height:54px;border-radius:50%;border:3.5px solid var(--c);color:var(--c);display:grid;place-items:center;font-size:31px;font-weight:900;line-height:1}
+.jp-rcopy b{display:block;font-size:44px;font-weight:900;color:#14213D;letter-spacing:.01em;line-height:1.15;white-space:nowrap;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
+.jp-rcopy span{display:block;font-size:24px;font-weight:700;color:#5B6B8A;margin-top:5px;letter-spacing:.01em}
+.jp-outro{position:absolute;left:54px;bottom:42px;width:1368px;height:108px;border-radius:999px;background:linear-gradient(90deg,#FF4D6D 0%,#FF7847 54%,#FFA737 100%);color:#fff;display:flex;align-items:center;padding:0 42px;gap:28px;box-shadow:0 22px 50px rgba(255,77,109,.35);z-index:6;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s}
+.jp-outro.hi{transform:scale(1.015);box-shadow:0 0 0 4px rgba(255,150,60,.35),0 26px 58px rgba(255,77,109,.44)}
+.jp-outro svg{width:76px;height:64px;flex:none}
+.jp-outro .sep{width:2px;height:50px;background:rgba(255,255,255,.45);flex:none}
+.jp-outro b{font-size:45px;font-weight:900;letter-spacing:.01em;white-space:nowrap;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
+.jp-outro span{font-size:25px;font-weight:700;white-space:nowrap;opacity:.97}
 
 /* Slide 27: Video */
 .deckvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:4;cursor:pointer}
@@ -559,7 +662,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 #deck.ov .slide.active{outline:44px solid var(--coral)}
 #deck.ov .a,#deck.ov .w,#deck.ov .step{opacity:1!important;animation:none!important}
 #deck.ov #fx,#deck.ov #progress,#deck.ov #pageno{display:none}
-#deck.ov .hfill{width:var(--v)}#deck.ov .donut .val{stroke-dasharray:var(--len) 2000;transition:none}#deck.ov .lc-line{stroke-dashoffset:0;transition:none}
+#deck.ov .hfill{width:var(--v)}#deck.ov .donut .val{stroke-dasharray:var(--len) 2000;transition:none}#deck.ov .lc-line{stroke-dashoffset:0;transition:none}#deck.ov .ag-fill{transform:scaleX(1)!important;animation:none!important}#deck.ov .ag-pop{opacity:1!important;transform:none!important;animation:none!important}
 .notes{display:none}
 
 /* static capture mode (?shot) */
@@ -570,6 +673,9 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .shot .hfill{width:var(--v)!important}
 .shot .donut .val{stroke-dasharray:var(--len) 2000!important}
 .shot .lc-line{stroke-dashoffset:0!important}
+.shot .ag-fill{transform:scaleX(1)!important;animation:none!important}
+.shot .ag-pop{opacity:1!important;transform:none!important;animation:none!important}
+.shot .ag-arrow,.shot .ag-slot.ready,.shot .ag-slot .ag-item,.shot .ag-fill::after{animation:none!important}
 </style>
 </head>
 <body>
@@ -628,19 +734,20 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 
 <!-- 02 DYNAMIC SURVEY -> TODAY'S AGENDA BOARD -->
 <section class="slide" id="agendaSlide" data-title="Your Voices → Today's Agenda">
-  <div class="pad" style="top:54px">
+  <div class="pad" style="top:50px">
     <div class="kicker a">From Your Session 1 Survey (N = 222)</div>
     <h1 class="h m split" style="--d:.15s">Your voices built <span class="g">today’s agenda.</span></h1>
   </div>
 
   <div class="ag-wrap a up" style="--d:.35s">
     <!-- LEFT: Dynamic Survey Voices (4 Stages) -->
-    <div class="card ag-left">
+    <div class="card ag-left" id="agLeft">
       <div class="ag-tabs">
-        <button type="button" class="ag-tab on" data-agjump="0">① Topics</button>
-        <button type="button" class="ag-tab" data-agjump="1">② Style</button>
-        <button type="button" class="ag-tab" data-agjump="2">③ Japanese</button>
-        <button type="button" class="ag-tab" data-agjump="3">④ Pathway</button>
+        <button type="button" class="ag-tab on" data-agjump="0" style="--tc:#FF4D6D">① Topics</button>
+        <button type="button" class="ag-tab" data-agjump="1" style="--tc:#2F7BFF">② Style</button>
+        <button type="button" class="ag-tab" data-agjump="2" style="--tc:#12B886">③ Japanese</button>
+        <button type="button" class="ag-tab" data-agjump="3" style="--tc:#E9A400">④ Pathway</button>
+        <span class="ag-sent-pill" id="agSentPill">✨ Pinned to Board!</span>
       </div>
 
       <div class="ag-stage">
@@ -650,31 +757,31 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
           <div class="ag-bars">
             <div class="ag-bar hl">
               <div class="lbl">IT companies &amp; jobs<small>TODAY</small></div>
-              <div class="ag-track"><div class="ag-fill" style="--w:74%;--c:linear-gradient(90deg,#FF4D6D,#FF8E3C)"></div></div>
+              <div class="ag-track"><div class="ag-fill" style="--w:74%;--bd:.06s;--c:linear-gradient(90deg,#FF4D6D,#FF8E3C)"></div></div>
               <div class="ag-pct">74%</div>
             </div>
             <div class="ag-bar dim">
               <div class="lbl">CV &amp; interviews<small>In IT Pathway</small></div>
-              <div class="ag-track"><div class="ag-fill" style="--w:68%;--c:#CBD5E1"></div></div>
+              <div class="ag-track"><div class="ag-fill" style="--w:68%;--bd:.16s;--c:#CBD5E1"></div></div>
               <div class="ag-pct">68%</div>
             </div>
             <div class="ag-bar hl2">
               <div class="lbl">AI &amp; future IT careers<small>TODAY</small></div>
-              <div class="ag-track"><div class="ag-fill" style="--w:45%;--c:linear-gradient(90deg,#2F7BFF,#7C5CFF)"></div></div>
+              <div class="ag-track"><div class="ag-fill" style="--w:45%;--bd:.26s;--c:linear-gradient(90deg,#2F7BFF,#7C5CFF)"></div></div>
               <div class="ag-pct">45%</div>
             </div>
           </div>
           <div class="ag-voices">
             <div class="ag-vhead">💬 Real Free-Text Voices from You</div>
-            <div class="ag-vrow">
+            <div class="ag-vrow ag-pop" style="--pd:.22s">
               <span class="ag-av" style="--c:#FF4D6D"><svg class="icon"><use href="#i-users"/></svg></span>
               <div class="ag-bub">“In this AI situation, does Japan still need this much engineering?”</div>
             </div>
-            <div class="ag-vrow">
+            <div class="ag-vrow ag-pop" style="--pd:.34s">
               <span class="ag-av" style="--c:#2F7BFF"><svg class="icon"><use href="#i-users"/></svg></span>
               <div class="ag-bub">“What skills do Japanese IT companies really look for?”</div>
             </div>
-            <div class="ag-vrow">
+            <div class="ag-vrow ag-pop" style="--pd:.46s">
               <span class="ag-av" style="--c:#7C5CFF"><svg class="icon"><use href="#i-users"/></svg></span>
               <div class="ag-bub">“I’m worried about the skill gap between university and real work…”</div>
             </div>
@@ -684,7 +791,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         <!-- PANE 1: ② Workshop Tied #1 + AEONA Mall Exterior Joke -->
         <div class="ag-pane" data-agpane="1">
           <div class="ag-q">Q. Which class style do you prefer? <span>Tied at #1!</span></div>
-          <div class="ag-tie">
+          <div class="ag-tie ag-pop" style="--pd:.08s">
             <div class="ag-tbox">
               <b>59%</b>
               <span>Talk / Lecture</span>
@@ -697,7 +804,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
               <small>130 students · Tied #1!</small>
             </div>
           </div>
-          <div class="ag-mall">
+          <div class="ag-mall ag-pop" style="--pd:.24s">
             <div class="ag-mall-pic" style="background-image:url(img/aeona_mall_exterior.jpg)"></div>
             <div>
               <div class="ag-joke">🏬 AEONA Mall 4 <em>Not AEON Mall! 😄</em></div>
@@ -711,22 +818,22 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         <div class="ag-pane" data-agpane="2">
           <div class="ag-q">Q. What worries you most about working in Japan? <span>Top worry</span></div>
           <div class="ag-bars">
-            <div class="ag-bar hl" style="background:#EEFCF6;border-color:#9BE5C8">
+            <div class="ag-bar hl" style="background:linear-gradient(90deg,#EAFAF3,#F5FFFB);border-color:#96E6C5">
               <div class="lbl">Japanese language<small style="background:#12B886">#1 WORRY</small></div>
-              <div class="ag-track"><div class="ag-fill" style="--w:76%;--c:linear-gradient(90deg,#12B886,#0EA5B7)"></div></div>
+              <div class="ag-track"><div class="ag-fill" style="--w:76%;--bd:.06s;--c:linear-gradient(90deg,#12B886,#0EA5B7)"></div></div>
               <div class="ag-pct" style="color:#0B7A56">76%</div>
             </div>
             <div class="ag-bar dim">
               <div class="lbl">Money &amp; living costs</div>
-              <div class="ag-track"><div class="ag-fill" style="--w:55%;--c:#CBD5E1"></div></div>
+              <div class="ag-track"><div class="ag-fill" style="--w:55%;--bd:.18s;--c:#CBD5E1"></div></div>
               <div class="ag-pct">55%</div>
             </div>
           </div>
-          <div class="ag-vrow">
+          <div class="ag-vrow ag-pop" style="--pd:.22s">
             <span class="ag-av" style="--c:#12B886"><svg class="icon"><use href="#i-users"/></svg></span>
             <div class="ag-bub">“Japan is super interesting, but the Japanese language looks really hard to learn…”</div>
           </div>
-          <div class="ag-jpbox">
+          <div class="ag-jpbox ag-pop" style="--pd:.36s">
             <div class="ic">あ</div>
             <div>
               <b>Today: Try Speaking Easy Japanese!</b>
@@ -738,7 +845,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         <!-- PANE 3: ④ Interest 48% -> 85% & Want More JITP Details -->
         <div class="ag-pane" data-agpane="3">
           <div class="ag-q">Interest Jumped — And 138 Questions Asked “How?” <span>68% left contacts</span></div>
-          <div class="ag-jump">
+          <div class="ag-jump ag-pop" style="--pd:.06s">
             <div class="nums">
               <span class="old">48%</span>
               <span class="ar">→</span>
@@ -749,13 +856,13 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
               <span>152 students (68%) registered for updates</span>
             </div>
           </div>
-          <div class="ag-qchips">
+          <div class="ag-qchips ag-pop" style="--pd:.20s">
             <div class="ag-qchip" style="--c:#FF4D6D"><b>35%</b><span>How to Apply</span><small>#1 written question</small></div>
             <div class="ag-qchip" style="--c:#2F7BFF"><b>18%</b><span>Eligibility &amp; Year</span><small>Grades, N3 &amp; schedule</small></div>
             <div class="ag-qchip" style="--c:#E9A400"><b>55%</b><span>Living &amp; Support</span><small>Costs, housing &amp; life</small></div>
           </div>
-          <div class="ag-jpbox" style="background:#FFF8EB;border-color:#FCD34D">
-            <div class="ic" style="background:#E9A400">🇯🇵</div>
+          <div class="ag-jpbox ag-pop" style="--pd:.34s;background:linear-gradient(135deg,#FFF8EB,#FFFDF5);border-color:#FCD34D">
+            <div class="ic" style="background:linear-gradient(135deg,#F59E0B,#D97706);box-shadow:0 10px 22px rgba(245,158,11,.32)">🇯🇵</div>
             <div>
               <b style="color:#784900">Today: More Details on Japanese IT Pathway!</b>
               <span style="color:#8A5A00">Responding to your requests, we’ll share a closer look at how the program &amp; support work.</span>
@@ -765,18 +872,32 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
       </div>
     </div>
 
-    <!-- CENTER CONNECTOR -->
-    <div class="ag-mid"><div class="ag-arrow" id="agArrow">➔</div></div>
+    <!-- CENTER ENERGY CONDUIT -->
+    <div class="ag-mid" id="agMid">
+      <div class="ag-rail"></div>
+      <div class="ag-bridge" id="agBridge">
+        <div class="ag-beam"></div>
+        <div class="ag-arrow" id="agArrow">➔</div>
+      </div>
+    </div>
 
     <!-- RIGHT: Today's Agenda Board -->
-    <div class="ag-board">
-      <div class="ag-bhead">
-        <b>Today’s Agenda Board</b>
-        <span>~60 MIN</span>
+    <div class="ag-board" id="agBoard">
+      <div class="ag-btop">
+        <div class="ag-bhead">
+          <b>Today’s Agenda Board</b>
+          <span id="agCount">0 / 4</span>
+        </div>
+        <div class="ag-segs" id="agSegs">
+          <i style="--sc:#FF4D6D"></i>
+          <i style="--sc:#2F7BFF"></i>
+          <i style="--sc:#12B886"></i>
+          <i style="--sc:#F59E0B"></i>
+        </div>
       </div>
       <div class="ag-slots">
-        <div class="ag-slot filled current" data-agslot="0" style="--c:#FF4D6D">
-          <span class="ph-txt">01 · · ·</span>
+        <div class="ag-slot ready" data-agslot="0" style="--c:#FF4D6D;--fly-y:175px;--si:0">
+          <span class="ph-txt"><i class="ph-dot" style="font-style:normal">01</i><em style="font-style:normal" class="ph-lbl">Press → to add from Survey ①</em></span>
           <div class="ag-item">
             <div class="ag-num">01</div>
             <div class="ag-icopy">
@@ -786,8 +907,8 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
             <span class="ag-tag">Part 1–2</span>
           </div>
         </div>
-        <div class="ag-slot" data-agslot="1" style="--c:#2F7BFF">
-          <span class="ph-txt">02 · Click → for next voice</span>
+        <div class="ag-slot" data-agslot="1" style="--c:#2F7BFF;--fly-y:58px;--si:1">
+          <span class="ph-txt"><i class="ph-dot" style="font-style:normal">02</i><em style="font-style:normal" class="ph-lbl">Waiting for Survey ②</em></span>
           <div class="ag-item">
             <div class="ag-num">02</div>
             <div class="ag-icopy">
@@ -797,8 +918,8 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
             <span class="ag-tag">Part 3</span>
           </div>
         </div>
-        <div class="ag-slot" data-agslot="2" style="--c:#12B886">
-          <span class="ph-txt">03 · · ·</span>
+        <div class="ag-slot" data-agslot="2" style="--c:#12B886;--fly-y:-58px;--si:2">
+          <span class="ph-txt"><i class="ph-dot" style="font-style:normal">03</i><em style="font-style:normal" class="ph-lbl">Waiting for Survey ③</em></span>
           <div class="ag-item">
             <div class="ag-num">03</div>
             <div class="ag-icopy">
@@ -808,8 +929,8 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
             <span class="ag-tag">Experience</span>
           </div>
         </div>
-        <div class="ag-slot" data-agslot="3" style="--c:#E9A400">
-          <span class="ph-txt">04 · · ·</span>
+        <div class="ag-slot" data-agslot="3" style="--c:#E9A400;--fly-y:-175px;--si:3">
+          <span class="ph-txt"><i class="ph-dot" style="font-style:normal">04</i><em style="font-style:normal" class="ph-lbl">Waiting for Survey ④</em></span>
           <div class="ag-item">
             <div class="ag-num">04</div>
             <div class="ag-icopy">
@@ -823,11 +944,11 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
     </div>
   </div>
 
-  <aside class="notes">(~2.5 min) Press → 3 times to dynamically build Today's Agenda Board from the 222 Session 1 survey responses!
-① Topics: 74% want IT companies &amp; jobs in Japan, and 45% want AI &amp; future IT careers (CVs &amp; interviews at 68% is dimmed—that comes later inside the IT Pathway!). Look at your real comments: "Does Japan still need engineers in this AI situation?" → Locks in Agenda 01!
-② Style: Lecture (59%) and Workshop (59%) tied at #1! So after Part 1, let's do a hands-on workshop too—building a system for AEONA Mall 4 (joke: "AEONA Mall—NOT AEON Mall! 😄"). → Locks in Agenda 02!
-③ Top Worry: 76% worry about Japanese language—so today we'll also experience a super easy 5-line Japanese self-intro together! → Locks in Agenda 03!
-④ Pathway: Interest in Japan jumped from 48% to 85%, and most of your 138 written questions asked how the Japanese IT Pathway works—so we'll cover it in more detail at the end! → Locks in Agenda 04!</aside>
+  <aside class="notes">(~2.5 min) Each survey result appears FIRST on the left—then press → to fly its takeaway across the glowing bridge onto Today's Agenda Board!
+• Step 0 → Click 1: Explain Survey ① (74% IT jobs, 68% CV dimmed for later, 45% AI + student bubbles) → Click → launches "01 IT Jobs &amp; Skills" onto the Board!
+• Click 2 → Click 3: Show Survey ② (Lecture 59% = Workshop 59% + AEONA Mall 4 "Not AEON Mall! 😄") → Click → launches "02 Live Workshop" onto the Board!
+• Click 4 → Click 5: Show Survey ③ (76% worry about Japanese) → Click → launches "03 Try Easy Japanese!" onto the Board!
+• Click 6 → Click 7: Show Survey ④ (48%→85% interested in Japan + 138 questions on how JITP works) → Click → launches "04 Japanese IT Pathway Guide" onto the Board (4/4 Complete)!</aside>
 </section>
 
 <!-- 03 2025 vs 2026 -->
@@ -1487,142 +1608,229 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 <!-- 32 PART 3 SUMMARY: 4-LAYER STACK TO BECOME A WORLD-CLASS ENGINEER -->
 <section class="slide" data-title="Part 3 Summary: 4-Layer Career Stack" data-fx="petals">
   <div class="bg"><div class="kbi" style="background-image:url(img/world_bridge.jpg);--kbo:76% 45%"></div></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.97) 52%,rgba(255,255,255,.55) 68%,rgba(255,255,255,0) 84%);z-index:1"></div>
-  <div class="pad" style="left:104px;top:52px;width:1280px">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.97) 54%,rgba(255,255,255,.58) 70%,rgba(255,255,255,0) 86%);z-index:1"></div>
+  <div class="pad" style="left:86px;top:48px;width:1300px">
     <div class="kicker a">Part 3 Summary · Becoming a Global Engineer</div>
     <h1 class="h s split" style="--d:.15s;white-space:nowrap">Stack <span class="g">4 layers</span> to succeed anywhere.</h1>
   </div>
-  <div class="stack-wrap">
-    <div class="stack-crown step a pop">
-      <b>🌏 Become an Engineer Who Succeeds Anywhere!</b>
-      <span>世界で通用するエンジニアへ</span>
-    </div>
-    <div class="stack-layer a up" style="--d:1.25s;--c:#FF4D6D">
-      <span class="stack-where">🇯🇵 Learn in Japan</span>
-      <div>
-        <h3>4. Understanding Customers &amp; Good Questions</h3>
-        <p>Defining what truly solves the client’s problem (要件定義・察する力)</p>
+
+  <div class="stack-stage">
+    <!-- Left Vertical Elevation Gauge -->
+    <div class="stack-rail a left" style="--d:.35s">
+      <div class="srail-star">★</div>
+      <div class="srail-body">
+        <div class="srail-track"><div class="srail-fill"></div></div>
+        <span class="srail-node" data-rn="4">LV 4</span>
+        <span class="srail-node" data-rn="3">LV 3</span>
+        <span class="srail-node" data-rn="2">LV 2</span>
+        <span class="srail-node on" style="--nc:#12B886" data-rn="1">LV 1</span>
       </div>
+      <div class="srail-lbl">▲<br>STACK</div>
     </div>
-    <div class="stack-layer a up" style="--d:1.0s;--c:#7C5CFF">
-      <span class="stack-where">🤖 Practice Yourself</span>
-      <div>
-        <h3>3. AI Skills</h3>
-        <p>Get comfortable using AI coding &amp; problem-solving tools every day</p>
+
+    <!-- 3D Stepped Architectural Block Monument (column-reverse: Layer 1 bottom -> Crown top) -->
+    <div class="stack-tower">
+      <div class="stack-plinth a fade" style="--d:.3s"><span>Career Foundation Base</span></div>
+
+      <!-- LAYER 1 (Bottom Foundation - CADT) -->
+      <div class="stack-layer base a up" style="--d:.45s;--sw:100%;--z:2;--c:#12B886;--cd:#0B815D">
+        <div class="slab-top"></div>
+        <div class="slab-front">
+          <div class="slab-lv"><small>LAYER</small><b>01</b></div>
+          <span class="stack-where">🎓 Learn at CADT</span>
+          <div class="slab-copy">
+            <h3>Basic IT Skills</h3>
+            <p>Programming fundamentals, logic &amp; how computer systems work</p>
+          </div>
+          <span class="slab-plus">BASE ▲</span>
+        </div>
       </div>
-    </div>
-    <div class="stack-layer a up" style="--d:.75s;--c:#2F7BFF">
-      <span class="stack-where">🛡️ Your Major</span>
-      <div>
-        <h3>2. Your Specialty (CS · Cybersecurity · Network)</h3>
-        <p>Deep technical defense &amp; architecture in an era of AI hacking troubles</p>
+
+      <!-- LAYER 2 (Your Major) -->
+      <div class="stack-layer step a stack-drop" data-order="1" data-slv="2" style="--sw:96%;--z:3;--c:#2F7BFF;--cd:#1B54C9">
+        <div class="slab-top"></div>
+        <div class="slab-front">
+          <div class="slab-lv"><small>LAYER</small><b>02</b></div>
+          <span class="stack-where">🛡️ Your Major</span>
+          <div class="slab-copy">
+            <h3>Your Specialty (CS · Cybersecurity · Network)</h3>
+            <p>Deep technical defense &amp; architecture against AI-era hacking troubles</p>
+          </div>
+          <span class="slab-plus">+ STACK ▲</span>
+        </div>
       </div>
-    </div>
-    <div class="stack-layer a up" style="--d:.5s;--c:#12B886">
-      <span class="stack-where">🎓 Learn at CADT</span>
-      <div>
-        <h3>1. Basic IT Skills</h3>
-        <p>Programming fundamentals, logic &amp; how computer systems work</p>
+
+      <!-- LAYER 3 (AI Skills) -->
+      <div class="stack-layer step a stack-drop" data-order="2" data-slv="3" style="--sw:92%;--z:4;--c:#7C5CFF;--cd:#5435CC">
+        <div class="slab-top"></div>
+        <div class="slab-front">
+          <div class="slab-lv"><small>LAYER</small><b>03</b></div>
+          <span class="stack-where">🤖 Practice Yourself</span>
+          <div class="slab-copy">
+            <h3>AI Skills</h3>
+            <p>Get comfortable using AI coding &amp; problem-solving tools every day</p>
+          </div>
+          <span class="slab-plus">+ STACK ▲</span>
+        </div>
+      </div>
+
+      <!-- LAYER 4 (Customer Understanding in Japan) -->
+      <div class="stack-layer step a stack-drop" data-order="3" data-slv="4" style="--sw:89%;--z:5;--c:#FF4D6D;--cd:#C92547">
+        <div class="slab-top"></div>
+        <div class="slab-front">
+          <div class="slab-lv"><small>LAYER</small><b>04</b></div>
+          <span class="stack-where">🇯🇵 Learn in Japan</span>
+          <div class="slab-copy">
+            <h3>Understanding Customers &amp; Good Questions</h3>
+            <p>Defining what truly solves the client’s problem (要件定義・察する力)</p>
+          </div>
+          <span class="slab-plus">+ STACK ▲</span>
+        </div>
+      </div>
+
+      <!-- SUMMIT CAPSTONE CROWN -->
+      <div class="stack-crown step a pop" data-order="4">
+        <div class="crown-top"></div>
+        <div class="crown-front">
+          <div class="crown-l">
+            <span class="crown-ic">🌏</span>
+            <b>Become an Engineer Who Succeeds Anywhere!</b>
+          </div>
+          <span>世界で通用するエンジニアへ</span>
+        </div>
       </div>
     </div>
   </div>
-  <aside class="notes">(~2 min) Here is the summary of Parts 1–3—read from the bottom up!
-Layer 1 (at CADT): Basic IT fundamentals—your essential foundation.
-Layer 2 (your major): Your specialty—CS, Cybersecurity, Network—protecting real systems against rising AI hacking troubles.
-Layer 3 (on your own): AI skills—get used to mastering AI tools daily.
-Layer 4 (in Japan): Customer-understanding &amp; questioning skills—learning Japan Quality requirements definition!
-Click: Stack all four together, and you become an engineer who can succeed ANYWHERE in the world!</aside>
+
+  <aside class="notes">(~2 min) Here is the summary of Parts 1–3—watch the 4 layers stack up from the ground!
+• Foundation (Layer 1, at CADT): Basic IT skills—your essential base.
+• Click 1 (Layer 2, your major): Your specialty—CS, Cybersecurity, Network—protecting real systems against rising AI hacking troubles.
+• Click 2 (Layer 3, practice yourself): AI skills—get comfortable mastering AI tools daily.
+• Click 3 (Layer 4, in Japan): Understanding customers &amp; asking good questions—Japan Quality requirements definition!
+• Click 4 (Crown): By stacking all 4 layers together, you become an engineer who succeeds ANYWHERE in the world!</aside>
 </section>
 
-<!-- 33 03: TRY EASY JAPANESE! (ADAPTED FROM IMAGE.PNG) -->
-<section class="slide" id="jpIntroSlide" data-title="Try Easy Japanese!">
-  <div class="pad" style="top:54px">
-    <div class="kicker mint a">03 · Try Easy Japanese! · 76% Worried? Let’s Try!</div>
-    <h1 class="h m split" style="--d:.15s">Introduce yourself in <span class="g">easy Japanese!</span></h1>
+<!-- 33 03: TRY EASY JAPANESE! (MATCHING IMAGE.PNG LAYOUT WITH NEW TOKYO & MT. FUJI BACKGROUND) -->
+<section class="slide" id="jpIntroSlide" data-title="Try Easy Japanese!" data-fx="petals">
+  <div class="bg"><div class="kbi" style="background-image:url(img/jp_intro_tokyo.jpg);--kbo:78% 45%"></div></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.94) 47%,rgba(255,255,255,.52) 61%,rgba(255,255,255,0) 75%);z-index:1"></div>
+
+  <!-- Header -->
+  <div class="jp-head">
+    <div class="kicker a">Introduce Yourself</div>
+    <h1 class="jp-title a up" style="--d:.12s">日本語で自己紹介をしよう！</h1>
+    <p class="jp-sub a up" style="--d:.22s">Introduce Yourself in Japanese</p>
   </div>
 
-  <div class="card jp-card a up" style="--d:.35s">
-    <!-- Line 0: Greeting -->
-    <div class="jp-line hi" data-jpline="0">
-      <div class="jp-segs">
-        <span class="jseg"><small>(Ko n ni chi wa)</small><b>こんにちは。</b></span>
-      </div>
-      <span class="jp-en">Hello!</span>
-    </div>
-
-    <!-- Line ① -->
-    <div class="jp-line step a up" data-order="1" data-jpline="1">
-      <div class="jp-segs">
-        <span class="jp-num">①</span>
-        <span class="jseg"><small>Watashi wa</small><b>わたし は</b></span>
-        <span class="jseg"><small>(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</small><b class="jp-slot" style="--c:#FF4D6D">（ name ）</b></span>
-        <span class="jseg"><small>desu</small><b>です。</b></span>
-      </div>
-      <span class="jp-en">I am [your name].</span>
-    </div>
-
-    <!-- Line ② -->
-    <div class="jp-line step a up" data-order="2" data-jpline="2">
-      <div class="jp-segs">
-        <span class="jp-num">②</span>
-        <span class="jseg"><small>Watashi wa</small><b>わたし は</b></span>
-        <span class="jseg"><small>( Cambodia )</small><b class="jp-slot" style="--c:#2F7BFF">（カンボジア）</b></span>
-        <span class="jseg"><small>jin desu</small><b>人 です。</b></span>
-      </div>
-      <span class="jp-en">I am Cambodian.</span>
-    </div>
-
-    <!-- Line ③ -->
-    <div class="jp-line step a up" data-order="3" data-jpline="3">
-      <div class="jp-segs">
-        <span class="jp-num">③</span>
-        <span class="jseg"><small>Watashi wa</small><b>わたし は</b></span>
-        <span class="jseg"><small>(CADT)</small><b class="jp-slot" style="--c:#12B886">（CADT）</b></span>
-        <span class="jseg"><small>no</small><b>の</b></span>
-        <span class="jseg"><small>( gakusei )</small><b class="jp-slot" style="--c:#FF8E3C">（ がくせい ）</b></span>
-        <span class="jseg"><small>desu</small><b>です。</b></span>
-      </div>
-      <span class="jp-en">I am a student at CADT.</span>
-    </div>
-
-    <!-- Line 4: Closing -->
-    <div class="jp-line step a up" data-order="4" data-jpline="4">
-      <div class="jp-segs">
-        <span class="jseg"><small>(Yoroshiku onegai shimasu)</small><b>よろしく おねがい します。</b></span>
-      </div>
-      <span class="jp-en">Nice to meet you!</span>
-    </div>
-  </div>
-
-  <div class="jp-side a right" style="--d:.5s">
+  <!-- Cambodia Flag Badge + Sparkle Rays -->
+  <div class="jp-khwrap a pop" style="--d:.35s">
+    <svg class="jp-khrays" viewBox="0 0 40 40" fill="none">
+      <path d="M8 28L22 33M15 14L27 24M27 5L34 18" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
     <div class="kh-flag" aria-label="Flag of Cambodia">
       <svg viewBox="0 0 300 192">
         <rect width="300" height="192" fill="#032EA1"/>
         <rect y="48" width="300" height="96" fill="#E00025"/>
-        <!-- Crisp stylized white Angkor Wat silhouette -->
         <g fill="#FFFFFF" stroke="#032EA1" stroke-width="1.2" stroke-linejoin="round">
           <rect x="86" y="124" width="128" height="8" rx="1"/>
           <rect x="94" y="115" width="112" height="9" rx="1"/>
           <rect x="104" y="102" width="92" height="13" rx="1"/>
-          <!-- Left tower -->
           <path d="M 112 102 L 116 80 L 122 72 L 128 80 L 132 102 Z"/>
-          <!-- Right tower -->
           <path d="M 168 102 L 172 80 L 178 72 L 184 80 L 188 102 Z"/>
-          <!-- Center main tower -->
           <path d="M 136 102 L 142 70 L 150 58 L 158 70 L 164 102 Z"/>
-          <!-- Steps -->
           <rect x="142" y="108" width="16" height="24" fill="#FFFFFF"/>
         </g>
       </svg>
     </div>
-    <div class="jp-char"></div>
-    <div class="jp-try">🗣️ Turn to a friend &amp; try it!</div>
+  </div>
+
+  <!-- Line 0: Greeting Pill (こんにちは。) -->
+  <div class="jp-hello-wrap a pop" style="--d:.42s">
+    <div class="jp-hello jp-item hi" data-jpline="0">
+      <svg width="56" height="52" viewBox="0 0 56 52" fill="none">
+        <path d="M28 4C14.2 4 3 13.4 3 25c0 5.3 2.3 10.1 6.2 13.8L6 48l11.2-4.3c3.3 1.1 7 1.8 10.8 1.8 13.8 0 25-9.4 25-20.5S41.8 4 28 4Z" fill="#fff"/>
+        <circle cx="19" cy="25" r="3.3" fill="#FF5C6C"/>
+        <circle cx="28" cy="25" r="3.3" fill="#FF7355"/>
+        <circle cx="37" cy="25" r="3.3" fill="#FF8A3D"/>
+      </svg>
+      <b>こんにちは。</b>
+      <small>Konnichiwa.</small>
+    </div>
+    <svg class="jp-hrays" viewBox="0 0 40 40" fill="none">
+      <path d="M6 18L12 4M16 24L28 11M21 32L36 27" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- 3 Numbered Self-Introduction Cards -->
+  <div class="jp-list">
+    <!-- Card ① -->
+    <div class="jp-rowcard jp-item step a up" data-order="1" data-jpline="1" style="--c:#FF4D6D;--ibg:#FFEBEF">
+      <div class="jp-icbox">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="27" cy="23" r="9.5" stroke="#3B0D1E" stroke-width="3.4" fill="#fff"/>
+          <path d="M11 50c0-8.8 7.2-15 16-15s16 6.2 16 15H11Z" stroke="#3B0D1E" stroke-width="3.4" stroke-linejoin="round" fill="#fff"/>
+          <path d="M13 50h28" stroke="#FF4D6D" stroke-width="4" stroke-linecap="round"/>
+          <path d="M43 16l6-6M46 23l8-2M45 30l7 3" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="jp-cnum">1</div>
+      <div class="jp-rcopy">
+        <b>わたしは ( name ) です。</b>
+        <span>Watashi wa ( name ) desu.</span>
+      </div>
+    </div>
+
+    <!-- Card ② -->
+    <div class="jp-rowcard jp-item step a up" data-order="2" data-jpline="2" style="--c:#1E88FF;--ibg:#E7F2FF">
+      <div class="jp-icbox">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M8 50h48M12 44h40v6H12v-6ZM16 36h32v8H16v-8Z" stroke="#1E3A5F" stroke-width="2.8" stroke-linejoin="round" fill="#fff"/>
+          <path d="M19 36l3-13 3-5 3 5 3 13H19ZM39 36l3-13 3-5 3 5 3 13H39ZM27 36l3-18 2-6 2 6 3 18H27Z" stroke="#1E3A5F" stroke-width="2.8" stroke-linejoin="round" fill="#CFE4FF"/>
+          <path d="M10 50h44" stroke="#1E88FF" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="jp-cnum">2</div>
+      <div class="jp-rcopy">
+        <b>わたしは カンボジア人 です。</b>
+        <span>Watashi wa Kanbojiajin desu.</span>
+      </div>
+    </div>
+
+    <!-- Card ③ -->
+    <div class="jp-rowcard jp-item step a up" data-order="3" data-jpline="3" style="--c:#16B877;--ibg:#E6FBF1">
+      <div class="jp-icbox">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M32 14L8 25l24 11 24-11-24-11Z" fill="#D2F7E6" stroke="#14332B" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M17 30v11c0 4.5 6.7 8 15 8s15-3.5 15-8V30" fill="#fff" stroke="#14332B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M52 27v14" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="52" cy="43" r="3.4" fill="#F59E0B"/>
+        </svg>
+      </div>
+      <div class="jp-cnum">3</div>
+      <div class="jp-rcopy">
+        <b>わたしは CADT の がくせい です。</b>
+        <span>Watashi wa CADT no gakusei desu.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Line 4: Closing Pill (よろしくおねがいします。) -->
+  <div class="jp-outro jp-item step a pop" data-order="4" data-jpline="4">
+    <svg viewBox="0 0 84 68" fill="none">
+      <path d="M36 10l2-6M45 11l5-5M28 12l-4-5" stroke="#FFE484" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M12 31l13-10c4-3 9-3 13 0l5 4 6-4c4-3 9-3 13 0l10 8-9 13-8-5-13 13c-4 4-10 4-14 0L12 34v-3Z" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255,255,255,.16)"/>
+      <path d="M29 44l6 5M35 39l7 6M41 34l7 6" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>
+    <i class="sep"></i>
+    <b>よろしくおねがいします。</b>
+    <i class="sep"></i>
+    <span>Yoroshiku onegai shimasu.</span>
   </div>
 
   <aside class="notes">(~3 min) 76% of you wrote that Japanese feels scary or difficult—so let's experience how fun and approachable it actually is right now!
 Start with "Konnichiwa!"
 Click 1: ① Watashi wa (your name) desu.
-Click 2: ② Watashi wa Kambodia-jin desu.
+Click 2: ② Watashi wa Kanbojiajin desu.
 Click 3: ③ Watashi wa CADT no gakusei desu.
 Click 4: Yoroshiku onegai shimasu!
 Give everyone 60 seconds to turn to the person next to them and introduce themselves in Japanese!</aside>
@@ -1926,47 +2134,103 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
   const steps = s => [...s.querySelectorAll('.step')].map((el, i) => ({ el, i, o: parseFloat(el.dataset.order) || 0 })).sort((a, b) => a.o - b.o || a.i - b.i).map(x => x.el);
   function groupOf(st) { return st.dataset.group ? steps(slides[cur]).filter(x => x.dataset.group === st.dataset.group) : [st]; }
   const agSlide = document.getElementById('agendaSlide');
-  let agStage = 0;
-  function setAgStage(idx) {
-    agStage = Math.max(0, Math.min(3, idx));
+  const AG_MAX = 7; // 0:Survey1 -> 1:+Board1 -> 2:Survey2 -> 3:+Board2 -> 4:Survey3 -> 5:+Board3 -> 6:Survey4 -> 7:+Board4
+  const AG_COLS = ['#FF4D6D', '#2F7BFF', '#12B886', '#E9A400'];
+  const AG_BY = [-224, -50, 125, 300];
+  const AG_FLYY = [248, 72, -102, -278];
+  const AG_NUMS = ['①', '②', '③', '④'];
+  let agStage = 0, agDoneTimer = null;
+  function setAgStage(idx, animate = false) {
+    agStage = Math.max(0, Math.min(AG_MAX, idx));
     if (!agSlide) return;
-    agSlide.querySelectorAll('[data-agjump]').forEach(b => b.classList.toggle('on', +b.dataset.agjump === agStage));
-    agSlide.querySelectorAll('[data-agpane]').forEach(p => p.classList.toggle('on', +p.dataset.agpane === agStage));
+    clearTimeout(agDoneTimer);
+    const paneIdx = Math.floor(agStage / 2);
+    const isSent = (agStage % 2) === 1;
+    const sentUpTo = isSent ? paneIdx : paneIdx - 1;
+    const col = AG_COLS[paneIdx] || AG_COLS[0];
+    const doFly = animate && isSent && !SHOT;
+
+    const leftEl = document.getElementById('agLeft');
+    if (leftEl) {
+      leftEl.style.setProperty('--ac', col);
+      leftEl.classList.toggle('sending', isSent);
+    }
+    const pill = document.getElementById('agSentPill');
+    if (pill) pill.textContent = `✨ #0${paneIdx + 1} Added!`;
+
+    agSlide.querySelectorAll('[data-agjump]').forEach(b => {
+      const k = +b.dataset.agjump;
+      b.classList.toggle('on', k === paneIdx);
+      b.classList.toggle('sent', k <= sentUpTo && k !== paneIdx);
+    });
+    agSlide.querySelectorAll('[data-agpane]').forEach(p => p.classList.toggle('on', +p.dataset.agpane === paneIdx));
+
+    const mid = document.getElementById('agMid');
+    if (mid) {
+      mid.style.setProperty('--ac', col);
+      mid.style.setProperty('--by', AG_BY[paneIdx] + 'px');
+      mid.classList.remove('sent');
+      if (isSent) { if (doFly) void mid.offsetWidth; mid.classList.add('sent'); }
+    }
+
     agSlide.querySelectorAll('[data-agslot]').forEach(sl => {
       const k = +sl.dataset.agslot;
-      sl.classList.toggle('filled', k <= agStage);
-      sl.classList.toggle('current', k === agStage);
+      sl.style.setProperty('--fly-y', AG_FLYY[k] + 'px');
+      sl.classList.remove('launching');
+      sl.classList.toggle('filled', k <= sentUpTo);
+      sl.classList.toggle('just-added', isSent && k === paneIdx);
+      sl.classList.toggle('ready', !isSent && k === paneIdx);
+      if (doFly && k === paneIdx) {
+        void sl.offsetWidth;
+        sl.classList.add('launching');
+      }
+      const lbl = sl.querySelector('.ph-lbl');
+      if (lbl) lbl.textContent = (!isSent && k === paneIdx)
+        ? `Press → to add from Survey ${AG_NUMS[k]}`
+        : `Waiting for Survey ${AG_NUMS[k]}`;
     });
-    const ar = document.getElementById('agArrow');
-    if (ar && !SHOT) {
-      ar.style.transform = 'scale(1.22)';
-      clearTimeout(ar._t);
-      ar._t = setTimeout(() => { ar.style.transform = ''; }, 280);
+
+    const segs = document.querySelectorAll('#agSegs i');
+    segs.forEach((sg, k) => sg.classList.toggle('on', k <= sentUpTo));
+
+    const board = document.getElementById('agBoard');
+    const n = sentUpTo + 1;
+    if (board) {
+      if (n === 4 && doFly) {
+        board.classList.remove('all-done');
+        agDoneTimer = setTimeout(() => board.classList.add('all-done'), 760);
+      } else {
+        board.classList.toggle('all-done', n === 4);
+      }
+    }
+    const cnt = document.getElementById('agCount');
+    if (cnt) {
+      cnt.textContent = n === 4 ? '✨ 4 / 4 · ~60 MIN' : `${n} / 4`;
+      cnt.classList.toggle('done', n === 4);
     }
   }
   if (agSlide) {
     agSlide.addEventListener('click', e => {
-      const t = e.target.closest('[data-agjump],[data-agslot]');
-      if (!t) return;
-      e.stopPropagation();
-      setAgStage(+(t.dataset.agjump ?? t.dataset.agslot));
-      renderNotes();
+      const jb = e.target.closest('[data-agjump]');
+      if (jb) { e.stopPropagation(); setAgStage((+jb.dataset.agjump) * 2, false); renderNotes(); return; }
+      const sl = e.target.closest('[data-agslot]');
+      if (sl) { e.stopPropagation(); setAgStage((+sl.dataset.agslot) * 2 + 1, true); renderNotes(); }
     });
   }
 
   const jpSlide = document.getElementById('jpIntroSlide');
   function syncJpHighlight() {
     if (!jpSlide) return;
-    const shown = [...jpSlide.querySelectorAll('.jp-line.step.shown')];
+    const shown = [...jpSlide.querySelectorAll('.jp-item.step.shown')];
     const activeIdx = shown.length ? +shown[shown.length - 1].dataset.jpline : 0;
-    jpSlide.querySelectorAll('.jp-line').forEach(l => l.classList.toggle('hi', +l.dataset.jpline === activeIdx));
+    jpSlide.querySelectorAll('.jp-item').forEach(l => l.classList.toggle('hi', +l.dataset.jpline === activeIdx));
   }
   if (jpSlide) {
     jpSlide.addEventListener('click', e => {
-      const ln = e.target.closest('.jp-line');
+      const ln = e.target.closest('.jp-item');
       if (!ln || (ln.classList.contains('step') && !ln.classList.contains('shown'))) return;
       e.stopPropagation();
-      jpSlide.querySelectorAll('.jp-line').forEach(l => l.classList.toggle('hi', l === ln));
+      jpSlide.querySelectorAll('.jp-item').forEach(l => l.classList.toggle('hi', l === ln));
     });
   }
 
@@ -2013,7 +2277,7 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
     }
     if (s === agSlide) {
       const qAg = new URLSearchParams(location.search).get('ag');
-      setAgStage(qAg !== null ? parseInt(qAg, 10) : (opts.allSteps ? 3 : 0));
+      setAgStage(qAg !== null ? parseInt(qAg, 10) : ((opts.allSteps || SHOT) ? AG_MAX : 0), false);
     }
     if (s === jpSlide) syncJpHighlight();
     if (window.LiveQ && LiveQ.resetSlidePager) LiveQ.resetSlidePager(s, !!opts.allSteps && !SHOT);
@@ -2034,7 +2298,7 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
   function next() {
     if (ov) return;
     const s = slides[cur];
-    if (s === agSlide && agStage < 3) { setAgStage(agStage + 1); renderNotes(); return; }
+    if (s === agSlide && agStage < AG_MAX) { setAgStage(agStage + 1, true); renderNotes(); return; }
     if (window.LiveQ && LiveQ.stepSlidePager && LiveQ.stepSlidePager(s, 1)) { renderNotes(); return; }
     const st = nextHidden(s);
     if (st) { showStep(st); renderNotes(); } else go(cur + 1);
@@ -2042,7 +2306,7 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
   function prev() {
     if (ov) return;
     const s = slides[cur];
-    if (s === agSlide && agStage > 0) { setAgStage(agStage - 1); renderNotes(); return; }
+    if (s === agSlide && agStage > 0) { setAgStage(agStage - 1, false); renderNotes(); return; }
     if (window.LiveQ && LiveQ.stepSlidePager && LiveQ.stepSlidePager(s, -1)) { renderNotes(); return; }
     const sh = shownSteps(s);
     if (sh.length) { hideStep(sh[sh.length - 1]); renderNotes(); } else go(cur - 1, { allSteps: true });
@@ -2080,7 +2344,7 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
   function noteOf(i) { const n = slides[i] && slides[i].querySelector('.notes'); return n ? n.innerHTML : ''; }
   function renderNotes() {
     const s = slides[cur];
-    const total = s === agSlide ? 3 : steps(s).length, shown = s === agSlide ? agStage : shownSteps(s).length;
+    const total = s === agSlide ? AG_MAX : steps(s).length, shown = s === agSlide ? agStage : shownSteps(s).length;
     notesPanel.innerHTML = `<h5>${cur + 1} / ${slides.length} · ${s.dataset.title || ''}${total ? ` · click ${shown}/${total}` : ''}</h5>${noteOf(cur)}`;
     if (pw && !pw.closed) {
       const d = pw.document;
