@@ -561,17 +561,23 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .slab-m span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.28;margin-top:3px}
 
 /* TITH SATHYA Real Student Voice Slide */
-.sathya-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 150px;z-index:5;gap:26px}
-.sathya-proverb{display:inline-flex;align-items:center;gap:18px;padding:16px 36px;border-radius:999px;background:rgba(255,255,255,.94);border:2px solid #FFD0DA;box-shadow:0 18px 46px rgba(255,77,109,.16)}
-.sathya-proverb .jp{font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif;font-size:44px;font-weight:900;color:var(--coral);letter-spacing:.04em}
-.sathya-proverb .sep{width:2px;height:36px;background:#E2E8F4}
-.sathya-proverb .en{font-size:28px;font-weight:800;color:var(--ink)}
-.sathya-name{margin:8px 0 0;font-size:104px;font-weight:900;line-height:1.04;letter-spacing:-.04em;color:var(--ink)}
-.sathya-sub{margin:0;font-size:36px;line-height:1.42;font-weight:700;color:var(--muted);max-width:1280px}
+.sathya-wrap{position:absolute;left:120px;right:120px;top:92px;bottom:84px;display:grid;grid-template-columns:1.18fr 510px;align-items:center;gap:64px;z-index:5}
+.sathya-left{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:24px}
+.sathya-proverb{display:inline-flex;align-items:center;gap:16px;padding:14px 30px;border-radius:999px;background:rgba(255,255,255,.94);border:2px solid #FFD0DA;box-shadow:0 16px 40px rgba(255,77,109,.15)}
+.sathya-proverb .jp{font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif;font-size:38px;font-weight:900;color:var(--coral);letter-spacing:.04em}
+.sathya-proverb .sep{width:2px;height:32px;background:#E2E8F4}
+.sathya-proverb .en{font-size:25px;font-weight:800;color:var(--ink)}
+.sathya-name{margin:4px 0 0;font-size:88px;font-weight:900;line-height:1.05;letter-spacing:-.04em;color:var(--ink)}
+.sathya-sub{margin:0;font-size:33px;line-height:1.4;font-weight:700;color:var(--muted)}
 .sathya-sub b{color:var(--ink)}
-.sathya-jp{margin:0;padding:16px 34px;border-radius:20px;background:#F4F8FF;border:1.5px solid #D3E3FF;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif;font-size:28px;font-weight:800;color:#1E3A5F}
-.sathya-chips{display:flex;gap:16px;margin-top:10px}
-.sathya-chip{padding:14px 28px;border-radius:999px;background:#fff;border:1.5px solid var(--line);box-shadow:0 12px 28px rgba(20,33,61,.09);font-size:23px;font-weight:800;color:var(--ink)}
+.sathya-jp{margin:0;padding:16px 26px;border-radius:20px;background:#F4F8FF;border:1.5px solid #D3E3FF;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif;font-size:25px;font-weight:800;color:#1E3A5F;line-height:1.45}
+.sathya-chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
+.sathya-chip{padding:12px 24px;border-radius:999px;background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 24px rgba(20,33,61,.08);font-size:21px;font-weight:800;color:var(--ink)}
+.sathya-photo-card{position:relative;height:790px;border-radius:38px;overflow:hidden;background:#fff;border:6px solid #fff;box-shadow:0 32px 80px rgba(20,33,61,.22),0 0 0 2px rgba(255,77,109,.25)}
+.sathya-photo-card img{width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block}
+.sathya-photo-cap{position:absolute;left:22px;right:22px;bottom:22px;padding:18px 24px;border-radius:22px;background:rgba(15,23,48,.82);backdrop-filter:blur(12px);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.sathya-photo-cap b{display:block;font-size:28px;font-weight:900;letter-spacing:-.01em}
+.sathya-photo-cap span{display:block;font-size:18px;font-weight:700;color:#BFDBFE;margin-top:3px}
 
 .stack-crown{position:relative;width:93%;z-index:9;margin-bottom:14px;filter:drop-shadow(0 22px 44px rgba(255,77,109,.38))}
 .stack-crown::after{content:"";position:absolute;left:50%;bottom:-13px;width:44px;height:14px;margin-left:-22px;clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);background:#C83249}
@@ -2299,18 +2305,27 @@ Give everyone 60 seconds to turn to the person next to them and introduce themse
 <!-- 33 HEAR FROM A REAL STUDENT: TITH SATHYA -->
 <section class="slide" data-title="Hear from TITH SATHYA" data-fx="petals">
   <div class="sathya-wrap">
-    <div class="kicker a">Real Student Voice · Japanese IT Pathway</div>
-    <div class="sathya-proverb a pop" style="--d:.2s">
-      <span class="jp">百聞は一見にしかず。</span>
-      <i class="sep"></i>
-      <span class="en">Seeing is believing.</span>
+    <div class="sathya-left">
+      <div class="kicker a">Real Student Voice · Japanese IT Pathway</div>
+      <div class="sathya-proverb a pop" style="--d:.2s">
+        <span class="jp">百聞は一見にしかず。</span>
+        <i class="sep"></i>
+        <span class="en">Seeing is believing.</span>
+      </div>
+      <h1 class="sathya-name a up" style="--d:.4s">Let’s hear from<br><span class="g">TITH SATHYA</span></h1>
+      <p class="sathya-sub a up" style="--d:.6s">Hear directly from a real <b>Japanese IT Pathway</b> student about our program!</p>
+      <div class="sathya-jp a up" style="--d:.8s">実際の Japanese IT Pathway の生徒 TITH SATHYA さんから、私たちのプログラムの話を聞きましょう。</div>
+      <div class="sathya-chips a up" style="--d:1.0s">
+        <span class="sathya-chip">🎓 Japanese IT Pathway Student</span>
+        <span class="sathya-chip">🎤 Real Program Experience</span>
+      </div>
     </div>
-    <h1 class="sathya-name a up" style="--d:.45s">Let’s hear from <span class="g">TITH SATHYA</span></h1>
-    <p class="sathya-sub a up" style="--d:.65s">Hear directly from a real <b>Japanese IT Pathway</b> student about our program!</p>
-    <div class="sathya-jp a up" style="--d:.85s">実際の Japanese IT Pathway の生徒 TITH SATHYA さんから、私たちのプログラムの話を聞きましょう。</div>
-    <div class="sathya-chips a up" style="--d:1.05s">
-      <span class="sathya-chip">🎓 Japanese IT Pathway Student</span>
-      <span class="sathya-chip">🎤 Real Program Experience</span>
+    <div class="sathya-photo-card a right" style="--d:.35s">
+      <img src="img/jitp/tith_sathya.jpg" alt="TITH SATHYA">
+      <div class="sathya-photo-cap">
+        <b>TITH SATHYA</b>
+        <span>Japanese IT Pathway Student</span>
+      </div>
     </div>
   </div>
   <aside class="notes">(~5 min) 百聞は一見にしかず — "Seeing is believing." Instead of only hearing from us, let's invite TITH SATHYA, a real Japanese IT Pathway student, to share their honest story and experience in the program!</aside>
