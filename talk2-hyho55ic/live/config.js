@@ -33,7 +33,7 @@ window.LIVEQ = {
   ],
   other: { key: 'other', en: 'Other / original', ja: 'その他', c: '#64748B', icon: 'i-help' },
 
-  // Expected Q&A set (c1..c5 = Critical questions that flip the entire architecture; o1..o10 = Other expected questions)
+  // Expected Q&A set: 26 total (c1..c7 = 7 Critical questions that flip the architecture; o1..o19 = 19 Expected engineering questions)
   expectedQuestions: [
     {
       id: 'c1', critical: true, cat: 'plan',
@@ -48,10 +48,10 @@ window.LIVEQ = {
       id: 'c2', critical: true, cat: 'plan',
       qEn: 'How much development time do we have until launch?',
       qJa: 'オープンまで開発期間はどのくらいありますか？',
-      aEn: 'Only 2 months until Grand Opening! Missing the first opening weekend is not an option.',
-      aJa: 'グランドオープンまでたった2ヶ月！オープン初日の週末に間に合わないのは絶対NG。',
-      impactEn: 'Building native apps + passing App Store / Google Play review in 2 months is way too risky!',
-      re: /\b(deadline|when.*(launch|open|ready|need|start)|how (long|much time|many months|many weeks)|2 months|two months|schedule|timeline)\b|納期|期間|いつまで|何ヶ月|スケジュール/i
+      aEn: 'Only 3 months until Grand Opening! Missing the first opening weekend is not an option.',
+      aJa: 'グランドオープンまで3ヶ月！オープン初日の週末に間に合わないのは絶対NG。',
+      impactEn: 'Building native iOS/Android apps + passing App Store / Google Play review + testing in 3 months is very risky!',
+      re: /\b(deadline|when.*(launch|open|ready|need|start)|how (long|much time|many months|many weeks)|3 months|three months|2 months|schedule|timeline)\b|納期|期間|いつまで|何ヶ月|スケジュール/i
     },
     {
       id: 'c3', critical: true, cat: 'quality',
@@ -69,16 +69,34 @@ window.LIVEQ = {
       aEn: 'Waiting in line ONLY! Most guests are weekend families or first-time visitors who come occasionally—they won’t spend time on sign-up or setup.',
       aJa: '順番待ち専用です！週末にたまに来る家族連れや初来店のお客様が多く、面倒な登録や設定には時間をかけられません。',
       impactEn: 'Forcing occasional visitors to install & register a single-purpose app creates huge friction!',
-      re: /\b(how often|frequency|regular|first.?time|other (feature|use|purpose)|coupon|point|parking|only.*wait|download|install|sign.?up|login|register|telegram|web.?app)\b|頻度|普段|ポイント|クーポン|専用|ダウンロード|登録/i
+      re: /\b(how often|frequency|regular|first.?time|other (feature|use|purpose)|coupon|point|parking|only.*wait|download|install|sign.?up|login|register)\b|頻度|普段|ポイント|クーポン|専用|ダウンロード|登録/i
     },
     {
       id: 'c5', critical: true, cat: 'operation',
       qEn: 'How many restaurants will use it, and what devices will restaurant staff use?',
       qJa: '何店舗が使い、各店のスタッフは何の端末で管理しますか？',
-      aEn: '~15 restaurants, using staff’s own smartphones (no budget for shop tablets). Each shop must only see its own queue, and seat questions differ by shop.',
-      aJa: '約15店舗が参加。専用タブレット代はないためスタッフ個人のスマホで運用。他店の予約は見えず、聞く項目も店舗ごとに変えたい。',
-      impactEn: 'Must run on staff’s own phones with strict per-shop separation & custom rules!',
+      aEn: '~15 restaurants, using staff’s own smartphones (no budget for shop tablets). Each shop must only see its own queue.',
+      aJa: '約15店舗が参加。専用タブレット代はないためスタッフ個人のスマホで運用。他店の予約は見えないようにしたい。',
+      impactEn: 'Must run on staff’s own phones with strict per-shop separation!',
       re: /\b(how many (restaurant|shop|store|tenant)|all restaurant|staff.*(device|phone|tablet|manage|use)|each (restaurant|shop|store)|admin)\b|何店舗|スタッフ|店員|端末|タブレット|管理画面/i
+    },
+    {
+      id: 'c6', critical: true, cat: 'users',
+      qEn: 'Which messaging or social apps do Cambodian visitors already use every day?',
+      qJa: 'カンボジアのお客様や店員が普段毎日使っているアプリは何ですか？',
+      aEn: 'Nearly 100% of Cambodian families, students, and restaurant staff already use Telegram every single day!',
+      aJa: 'カンボジアの家族連れ・学生・店員のほぼ100%が、毎日すでに Telegram を使っています！',
+      impactEn: 'Building a Telegram Bot gives instant 100% reach with ZERO app downloads!',
+      re: /\b(telegram|messenger|facebook|whatsapp|line|social app|chat app|already (have|use|install)|popular app|web.?app|mini.?app)\b|テレグラム|メッセンジャー|普段使っているアプリ|既存アプリ/i
+    },
+    {
+      id: 'c7', critical: true, cat: 'operation',
+      qEn: 'Do all 15 restaurants share the exact same waiting rules, or does each shop need different seat options?',
+      qJa: '15店舗すべて同じ順番待ち項目ですか？それとも店舗ごとに席種や質問項目が違いますか？',
+      aEn: 'Every shop is different! Ramen needs Counter/Table + Baby chair, Cafes need Stroller space, Hotpot needs big group tables.',
+      aJa: '店舗ごとに違う！ラーメン店はカウンター/テーブルと子供イス、カフェはベビーカー、鍋屋は大人数席など自在に変えたい。',
+      impactEn: 'A fixed 1-size-fits-all form fails—you need per-shop Store Master configuration!',
+      re: /\b(different.*(shop|store|restaurant|rule|option|question)|per.?shop|customize|configurable|store master|each shop.*different)\b|店舗ごと|店によって違|カスタム|店舗設定/i
     },
     {
       id: 'o1', critical: false, cat: 'goal',
@@ -100,15 +118,15 @@ window.LIVEQ = {
       id: 'o3', critical: false, cat: 'features',
       qEn: 'What guest details do restaurants need when someone joins the queue?',
       qJa: '順番待ち登録のときにお客様に何を聞きますか？',
-      aEn: 'Varies by shop: Adults & Kids count, plus optional Table/Counter, Baby chair, or Stroller.',
-      aJa: '店舗ごとに変えたい：大人・子供人数に加え、テーブル/カウンター希望、子供用イス、ベビーカー有無など。',
+      aEn: 'Adults & Kids count, plus optional Table/Counter, Baby chair, or Stroller.',
+      aJa: '大人・子供人数に加え、テーブル/カウンター希望、子供用イス、ベビーカー有無など。',
       re: /\b(baby chair|child|children|kid|stroller|table.*counter|seat.*prefer|how many (guest|people|person)|party size|what info)\b|人数|子供|テーブル|カウンター|座席|ベビーカー/i
     },
     {
       id: 'o4', critical: false, cat: 'features',
       qEn: 'How should guests be notified, and what if they don’t show up?',
       qJa: '呼び出し方法と、お客様が来なかった場合のルールは？',
-      aEn: 'Send an instant phone notification when ready; hold the table for 10 minutes before cancelling.',
+      aEn: 'Send an instant notification when ready; hold the table for 10 minutes before cancelling.',
       aJa: '席が空き次第スマホへ通知。呼び出し後10分以内に店頭へ来なければキャンセル扱い。',
       re: /\b(no.?show|don't show|not come|late|how long.*(wait|hold)|10 min|miss.*turn|how.*(notify|call|alert))\b|通知|来ない|遅れ|何分|キャンセル/i
     },
@@ -159,6 +177,78 @@ window.LIVEQ = {
       aEn: 'Turnover is high! New staff must be able to start in 1 minute without training, and managers must remove ex-staff right away.',
       aJa: '入れ替わりが激しい！新人でも研修なしで1分で使い始められ、退職者はすぐ権限を外せるようにしたい。',
       re: /\b(turnover|part.?time|new staff|training|maintain|maintenance|after launch|staff (leave|quit|change)|add.*staff|remove.*staff)\b|アルバイト|入れ替わり|引き継ぎ|新人|研修|保守|運用|退職|権限/i
+    },
+    {
+      id: 'o11', critical: false, cat: 'features',
+      qEn: 'Should visitors see their live queue position or estimated waiting time?',
+      qJa: '現在の待ち組数や予想待ち時間はお客様に表示しますか？',
+      aEn: 'Yes! Show current queue position (#3 in line) so families know if they have time to browse other floors.',
+      aJa: 'はい！「あと何組目」を表示して、他フロアで買い物できるか判断しやすくしたい。',
+      re: /\b(estimated.*time|wait.*time|how long.*wait|queue position|how many ahead|live status|progress|track.*line)\b|待ち時間|何組待ち|順番.*確認|ステータス/i
+    },
+    {
+      id: 'o12', critical: false, cat: 'features',
+      qEn: 'Can customers cancel their own ticket or change their party size after joining?',
+      qJa: 'お客様自身がキャンセルしたり人数変更したりできますか？',
+      aEn: 'Self-cancel with 1 tap is a must so the line stays accurate! Party size edits can be handled at the entrance.',
+      aJa: '1タップでの自己キャンセルは必須！人数変更は店頭スタッフ対応でOK。',
+      re: /\b(cancel.*(own|self|ticket|queue)|edit.*(party|guest|booking)|change.*(number|people|seat))\b|自己キャンセル|キャンセルできる|人数変更|変更できる/i
+    },
+    {
+      id: 'o13', critical: false, cat: 'quality',
+      qEn: 'How many visitors and concurrent queue requests do you expect at weekend peak?',
+      qJa: '週末ピーク時は何人くらいのお客様が同時アクセスしますか？',
+      aEn: 'Up to 3,000–5,000 dining visitors per weekend day across 15 shops—lightweight API calls handle this easily.',
+      aJa: '15店舗合計で週末1日3,000〜5,000人規模。軽量なAPI設計なら低コストで十分さばける。',
+      re: /\b(how many (user|visitor|customer|people).*day|traffic|concurrent|peak|scale|load|capacity|crash|volume)\b|アクセス数|同時接続|負荷|何人くらい|ピーク/i
+    },
+    {
+      id: 'o14', critical: false, cat: 'goal',
+      qEn: 'Does mall management want analytics or reports (peak hours, wait times, no-show rates)?',
+      qJa: 'モール運営側で混雑データや待ち時間・キャンセル率の分析レポートは必要ですか？',
+      aEn: 'Simple weekly counts per shop are nice for Phase 2—Phase 1 focuses on smooth weekend operations first.',
+      aJa: '店舗ごとの利用数や混雑時間帯の簡易集計はフェーズ2で欲しい。まずは週末運用を安定させたい。',
+      re: /\b(analytics|report|dashboard|statistics|data|insight|peak hour|export|history|log)\b|分析|レポート|統計|集計|履歴/i
+    },
+    {
+      id: 'o15', critical: false, cat: 'operation',
+      qEn: 'What are the restaurant floor hours, and should queues auto-reset every night?',
+      qJa: '営業時間と、毎晩の待ちリストの自動リセット・受付終了ルールは？',
+      aEn: '10:00–22:00 daily; each shop can pause intake when sold out, and leftover tickets auto-clear at midnight.',
+      aJa: '10時〜22時。食材切れ時は店舗ごとに受付停止でき、未呼出チケットは深夜に自動クリアしたい。',
+      re: /\b(opening hour|business hour|close|closing time|reset|next day|midnight|pause|stop.*queue|sold out|last order)\b|営業時間|ラストオーダー|リセット|受付停止|締め切り/i
+    },
+    {
+      id: 'o16', critical: false, cat: 'features',
+      qEn: 'Is this only for same-day walk-in lines, or also advance date/time reservations?',
+      qJa: '当日の店頭順番待ち専用ですか？前日までの日時指定予約も必要ですか？',
+      aEn: 'Same-day walk-in waiting list ONLY! Advance table reservations are out of scope.',
+      aJa: '当日の順番待ち専用！事前日時予約はスコープ外です。',
+      re: /\b(advance|reserve|reservation|book.*ahead|future date|tomorrow|schedule.*table|walk.?in only)\b|事前予約|日時指定|前日|当日のみ/i
+    },
+    {
+      id: 'o17', critical: false, cat: 'ux',
+      qEn: 'Where will visitors scan the QR code, and how will they know how to use it?',
+      qJa: 'QRコードはどこに設置し、お客様にどう案内しますか？',
+      aEn: 'Big A-frame QR stands right outside each restaurant entrance with 3 visual icons: Scan → Tap → Shop!',
+      aJa: '各店舗の入口に大きなQR看板を設置し、「スキャン→タップ→お買い物」の3ステップ図解を載せる。',
+      re: /\b(qr|stand|poster|sign|signage|entrance|where.*scan|how.*find|onboard|guide.*user)\b|QR|看板|案内|入口|ポスター/i
+    },
+    {
+      id: 'o18', critical: false, cat: 'plan',
+      qEn: 'What is the ongoing monthly budget for server hosting and maintenance after launch?',
+      qJa: 'リリース後の毎月のサーバー代・保守費用の予算は？',
+      aEn: 'Must stay super low (~$20–$50/month) using serverless / cloud free-or-starter tiers.',
+      aJa: '月額$20〜$50以下の超低コストに抑えたい（サーバーレス構成など）。',
+      re: /\b(monthly|running cost|hosting|server cost|operating cost|cloud cost|subscription|fee.*month)\b|月額|維持費|サーバー代|ランニングコスト/i
+    },
+    {
+      id: 'o19', critical: false, cat: 'quality',
+      qEn: 'What if the internet drops briefly or a phone battery dies at a restaurant?',
+      qJa: 'もし一時的に通信が切れたり、スタッフのスマホの充電が切れたらどうしますか？',
+      aEn: 'Because 2–3 staff share the same shop queue on Telegram, another staff phone takes over instantly—zero downtime!',
+      aJa: '同じ店舗の複数スタッフのスマホに同期されているため、別の店員のスマホから即座に引き継げる！',
+      re: /\b(backup|fallback|power|battery|down|outage|fail|error|reconnect|recover|internet drop)\b|障害|充電|バッテリー|バックアップ|落ちた|復旧/i
     }
   ]
 };

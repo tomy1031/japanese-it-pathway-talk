@@ -12,11 +12,18 @@
 .tg-sbtn.reset{background:#F1F4FA;color:#56627A;border-color:#E2E8F2}
 
 .tg-phones{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.tg-col{display:flex;flex-direction:column;gap:8px;min-height:0}
-.tg-role{display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:.02em;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid #E4EAF3;box-shadow:0 6px 16px rgba(20,33,61,.06);flex:none}
+.tg-col{display:flex;flex-direction:column;gap:7px;min-height:0}
+.tg-role{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16.5px;font-weight:800;letter-spacing:.01em;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid #E4EAF3;box-shadow:0 6px 16px rgba(20,33,61,.06);flex:none;white-space:nowrap}
 .tg-role.cust{color:#0D74B8;border-color:#C7E4FA;background:#F0F8FF}
 .tg-role.shopa{color:#0A875E;border-color:#BCEAD9;background:#EEFCF6}
 .tg-role.guard{color:#6B3FA0;border-color:#DECFF5;background:#F7F3FE}
+
+/* External Simulator Switcher Bar (ABOVE the phone chassis — not part of Telegram app UI) */
+.tg-extbar{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:14px;background:rgba(20,33,61,.055);border:1.5px dashed rgba(20,33,61,.16);flex:none}
+.tg-extbar .tg-extlbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748B;padding:0 4px;white-space:nowrap}
+.tg-extbar .tg-tab{flex:1;appearance:none;border:1.5px solid #DCE3EE;background:#fff;color:#4B5874;border-radius:10px;padding:6px 8px;font:800 13px var(--font,sans-serif);cursor:pointer;text-align:center;transition:all .15s;white-space:nowrap}
+.tg-extbar .tg-tab.on{background:#14213D;border-color:#14213D;color:#fff;box-shadow:0 4px 12px rgba(20,33,61,.2)}
+.tg-extbar .tg-tab.warn{background:#FFF4E5;border-color:#FFB866;color:#9A5200}
 
 /* Smartphone chassis */
 .tg-phone{flex:1;min-height:0;background:#1A2234;border-radius:38px;padding:10px;box-shadow:0 26px 60px rgba(20,33,61,.24);display:flex;flex-direction:column;position:relative}
@@ -32,7 +39,7 @@
 .tg-vbadge{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#fff;color:#2481CC;font-size:11px;font-weight:900}
 .tg-hinfo span{display:block;font-size:13px;opacity:.9;font-weight:600;margin-top:1px}
 
-/* Sub-toolbar (shop selector / staff switcher / tabs) */
+/* Sub-toolbar inside app (kept for any in-app tabs) */
 .tg-subbar{background:#fff;border-bottom:1px solid #DDE3EC;padding:7px 10px;display:flex;gap:6px;flex:none;z-index:2}
 .tg-tab{flex:1;appearance:none;border:1.5px solid #E2E8F2;background:#F6F8FC;color:#4B5874;border-radius:12px;padding:7px 8px;font:800 13.5px var(--font,sans-serif);cursor:pointer;text-align:center;transition:all .15s;white-space:nowrap}
 .tg-tab.on{background:#E6F4FE;border-color:#2AABEE;color:#0E6EB8}
