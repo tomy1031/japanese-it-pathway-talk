@@ -37,7 +37,8 @@ h1{font-size:30px;line-height:1.12;letter-spacing:-.03em;margin:10px 0 8px;font-
 .q h2{font-size:16.5px;line-height:1.38;margin:0 0 12px;letter-spacing:-.01em;font-weight:800}
 .q h2 .req{color:var(--coral);margin-left:3px}
 .q h2 small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:3px}
-.sub-lbl{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 8px}
+.sub-lbl{font-size:13.5px;font-weight:800;color:var(--ink);margin:16px 0 8px}
+.sub-lbl small{font-weight:600;color:var(--muted);margin-left:4px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts.stack{flex-direction:column}
 .opts button{appearance:none;border:1.5px solid var(--line);background:#FAFBFD;border-radius:14px;padding:11px 14px;font:700 14.5px/1.32 var(--font);color:var(--ink);cursor:pointer;text-align:left;transition:all .15s}
@@ -54,6 +55,7 @@ textarea{min-height:84px;resize:vertical}
 textarea:focus,input:focus{border-color:#FF8AA0;background:#fff}
 .two{display:grid;gap:9px}
 .note{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.skip-note{display:inline-block;margin:0 0 10px;padding:6px 11px;border-radius:10px;background:#EEF5FF;color:#1D5BD6;font-size:12.5px;font-weight:700}
 button.send{appearance:none;border:0;width:100%;margin-top:12px;padding:17px 20px;border-radius:999px;background:var(--grad);color:#fff;font:800 17px var(--font);box-shadow:0 14px 30px rgba(255,77,109,.32);cursor:pointer}
 button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
 #msg{min-height:22px;margin-top:12px;font-size:14px;font-weight:700;text-align:center;color:#D61F45}
@@ -68,7 +70,7 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
 <div class="topbar">
   <div class="topbar-in">
     <div class="pbar"><i id="pfill"></i></div>
-    <span class="pmeta" id="pmeta">0 / 9 required</span>
+    <span class="pmeta" id="pmeta">0 / 11 required</span>
   </div>
 </div>
 
@@ -77,7 +79,7 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
   <div id="formWrap">
     <div class="kicker">Session 2 · ~5 Minutes</div>
     <h1>Share your <span class="g">Session 2</span> feedback.</h1>
-    <p class="lead">Anonymous unless you leave your contact. Your honest answers measure today’s new activities and directly shape <b>Session 3</b>!</p>
+    <p class="lead">No names needed. Your answers help us evaluate today’s new activities and plan <b>Session 3</b>!</p>
 
     <form id="f" novalidate>
       <!-- SECTION 1: PROFILE & CHANGE SINCE SESSION 1 -->
@@ -92,7 +94,7 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
           <button type="button" value="4">Year 4</button>
           <button type="button" value="other">Other</button>
         </div>
-        <div class="sub-lbl">Your major (optional)</div>
+        <div class="sub-lbl">Your major <small>(optional)</small></div>
         <div class="opts single sky" data-field="major">
           <button type="button" value="CS">Computer Science</button>
           <button type="button" value="Net">Network</button>
@@ -102,7 +104,7 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
       </div>
 
       <div class="q" data-name="useful">
-        <h2>2. Overall, how valuable was Session 2 today?<span class="req">*</span></h2>
+        <h2>2. Overall, how useful was today’s session?<span class="req">*</span></h2>
         <div class="scale" data-field="useful">
           <button type="button" value="1"><span>😕</span>1</button>
           <button type="button" value="2"><span>🙂</span>2</button>
@@ -110,11 +112,11 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
           <button type="button" value="4"><span>😃</span>4</button>
           <button type="button" value="5"><span>🤩</span>5</button>
         </div>
-        <div class="ends"><span>Not useful</span><span>Very valuable</span></div>
+        <div class="ends"><span>Not useful</span><span>Very useful</span></div>
       </div>
 
       <div class="q" data-name="interest">
-        <h2>3. How interested are you in working in Japan / Japanese IT Pathway NOW?<span class="req">*</span><small>Helps us track how your interest changed from Session 1 → Session 2</small></h2>
+        <h2>3. How interested are you in working in Japan now?<span class="req">*</span><small>Helps us see how your interest changed since Session 1</small></h2>
         <div class="scale" data-field="interest">
           <button type="button" value="1">1</button>
           <button type="button" value="2">2</button>
@@ -131,42 +133,63 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
         </div>
       </div>
 
-      <!-- SECTION 2: EFFECT OF TODAY'S NEW EXPERIMENTS -->
-      <div class="sec-lbl c2">Part B · Today’s New Activities</div>
+      <!-- SECTION 2: EFFECT OF TODAY'S NEW ACTIVITIES -->
+      <div class="sec-lbl c2">Part B · Today’s Activities</div>
 
       <div class="q" data-name="liked">
-        <h2>4. Which of today’s NEW experiences had the biggest impact on you?<span class="req">*</span><small>Choose up to 2</small></h2>
-        <div class="opts multi stack" data-field="liked" data-max="2">
-          <button type="button" value="exercise">🏬 AEONA Mall 4 Live Workshop &amp; Telegram Prototype</button>
-          <button type="button" value="japan">🗣️ Try Basic Japanese! (5-line self-introduction)</button>
-          <button type="button" value="program">🎤 Hearing directly from TITH SATHYA (JITP student)</button>
-          <button type="button" value="ai">🌍 2026 AI Shift &amp; Global vs. Japan IT Hiring</button>
-          <button type="button" value="security">🧱 4-Layer Career Stack (Major + AI + Client Skills)</button>
+        <h2>4. Which parts of today’s session were most interesting or useful?<span class="req">*</span><small>Select all that apply</small></h2>
+        <div class="opts multi stack" data-field="liked">
+          <button type="button" value="ai">IT Jobs &amp; Skills in the AI Era</button>
+          <button type="button" value="exercise">Live Workshop</button>
+          <button type="button" value="japan">Try Basic Japanese!</button>
+          <button type="button" value="program">Japanese IT Pathway Guide</button>
+          <button type="button" value="security">Hearing from TITH SATHYA (JITP student)</button>
         </div>
       </div>
 
-      <div class="q" data-name="ws_effect">
-        <h2>5. How did the AEONA Mall 4 Live Workshop &amp; Prototype change your view of IT work?<span class="req">*</span></h2>
-        <div class="opts single stack sky" data-field="ws_effect">
-          <button type="button" value="reqs_clear">Clearly saw why asking client questions matters more than coding alone</button>
-          <button type="button" value="proto_real">Seeing the live Telegram prototype made system design feel real</button>
-          <button type="button" value="more_ws">It was fun — I want even more hands-on workshops!</button>
-          <button type="button" value="too_fast">A bit fast or hard to follow</button>
+      <div class="q" data-name="ws_sat">
+        <h2>5. Live Workshop<span class="req">*</span></h2>
+        <div class="sub-lbl" style="margin-top:0">5a. How satisfied were you with the Live Workshop?<span class="req" style="color:var(--coral)">*</span></div>
+        <div class="scale" data-field="ws_sat">
+          <button type="button" value="1">1</button>
+          <button type="button" value="2">2</button>
+          <button type="button" value="3">3</button>
+          <button type="button" value="4">4</button>
+          <button type="button" value="5">5</button>
+        </div>
+        <div class="ends"><span>Not satisfied</span><span>Very satisfied</span></div>
+        <div class="sub-lbl">5b. Did the workshop help you imagine what IT work in Japan is really like?<span class="req" style="color:var(--coral)">*</span></div>
+        <div class="opts single stack sky" data-field="ws_img">
+          <button type="button" value="clear">Yes, I got a much clearer picture of Japanese IT work</button>
+          <button type="button" value="somewhat">Somewhat — I got a better idea</button>
+          <button type="button" value="unsure">Not sure yet</button>
+          <button type="button" value="hard">It was a bit hard to imagine</button>
         </div>
       </div>
 
-      <div class="q" data-name="jp_feel">
-        <h2>6. After trying “Basic Japanese” today, how do you feel about learning Japanese?<span class="req">*</span><small>In Session 1, 76% worried Japanese looked hard</small></h2>
+      <div class="q" data-name="jp_sat">
+        <h2>6. Try Basic Japanese!<span class="req">*</span></h2>
+        <div class="sub-lbl" style="margin-top:0">6a. How satisfied were you with “Try Basic Japanese!”?<span class="req" style="color:var(--coral)">*</span></div>
+        <div class="scale" data-field="jp_sat">
+          <button type="button" value="1">1</button>
+          <button type="button" value="2">2</button>
+          <button type="button" value="3">3</button>
+          <button type="button" value="4">4</button>
+          <button type="button" value="5">5</button>
+        </div>
+        <div class="ends"><span>Not satisfied</span><span>Very satisfied</span></div>
+        <div class="sub-lbl">6b. After trying it today, how do you feel about learning Japanese?<span class="req" style="color:var(--coral)">*</span></div>
         <div class="opts single stack" data-field="jp_feel">
           <button type="button" value="easier">Much easier &amp; more fun than I expected!</button>
-          <button type="button" value="try">Still challenging, but I feel ready to try</button>
+          <button type="button" value="try">Still challenging, but I want to try</button>
           <button type="button" value="hard">Still feels difficult for me</button>
           <button type="button" value="confident">I was already confident</button>
         </div>
       </div>
 
       <div class="q" data-name="sathya">
-        <h2>7. How helpful was hearing directly from TITH SATHYA (a real JITP student)?<span class="req">*</span></h2>
+        <h2>7. Hearing from TITH SATHYA &amp; CADT seniors<span class="req">*</span></h2>
+        <div class="sub-lbl" style="margin-top:0">7a. How helpful was hearing directly from TITH SATHYA?<span class="req" style="color:var(--coral)">*</span></div>
         <div class="scale" data-field="sathya">
           <button type="button" value="1">1</button>
           <button type="button" value="2">2</button>
@@ -174,52 +197,62 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
           <button type="button" value="4">4</button>
           <button type="button" value="5">5</button>
         </div>
-        <div class="ends"><span>Not helpful</span><span>Super inspiring!</span></div>
+        <div class="ends"><span>Not helpful</span><span>Super helpful!</span></div>
+        <div class="sub-lbl">7b. What else would you like to ask CADT seniors in the program? <small>(Select all that apply)</small></div>
+        <div class="opts multi stack sky" data-field="ask_seniors">
+          <button type="button" value="jp_study">How to study Japanese effectively</button>
+          <button type="button" value="time_mgmt">How to manage time when university is busy</button>
+          <button type="button" value="jp_fun">What makes learning Japanese fun</button>
+          <button type="button" value="it_lab">What the IT classes &amp; Internship lab are like</button>
+          <button type="button" value="jp_prep">How they prepare for working &amp; living in Japan</button>
+        </div>
+        <input type="text" id="senior_other" maxlength="160" placeholder="Anything else you want to ask CADT seniors? (Optional)" style="margin-top:10px">
       </div>
 
       <!-- SECTION 3: SHAPING SESSION 3 & FREE TEXT -->
-      <div class="sec-lbl c3">Part C · Shaping Session 3 &amp; Your Voice</div>
+      <div class="sec-lbl c3">Part C · Next Steps &amp; Session 3</div>
 
       <div class="q" data-name="trial">
-        <h2>8. Would you like to join Session 3 / a free Japanese Trial Class?<span class="req">*</span></h2>
+        <h2>8. Would you like to join Session 3 / a Japanese trial lesson?<span class="req">*</span></h2>
         <div class="opts single" data-field="trial">
-          <button type="button" value="yes">Yes, definitely!</button>
-          <button type="button" value="maybe">Maybe / tell me more</button>
+          <button type="button" value="yes">Yes!</button>
+          <button type="button" value="maybe">Depends on the content / schedule</button>
           <button type="button" value="no">Not now</button>
         </div>
       </div>
 
       <div class="q" data-name="s3_want">
-        <h2>9. What do you MOST want to experience in Session 3?<span class="req">*</span><small>Choose up to 2 — this directly decides Session 3’s agenda</small></h2>
-        <div class="opts multi stack sky" data-field="s3_want" data-max="2">
-          <button type="button" value="ai_workshop">🤖 Hands-on AI + System Design mini-workshop</button>
-          <button type="button" value="jp_trial">🇯🇵 Live Japanese Trial Lesson (more speaking practice)</button>
-          <button type="button" value="senior_qa">💬 Live Q&amp;A / Panel with CADT seniors &amp; JITP students</button>
-          <button type="button" value="apply_info">📋 How to apply, eligibility, fees &amp; schedule details</button>
-          <button type="button" value="jp_career">🏢 Japanese IT company culture, CV &amp; interview tips</button>
+        <h2>9. What would you like to experience in Session 3?<span class="req">*</span><small>Select all that apply</small></h2>
+        <div class="opts multi stack sky" data-field="s3_want">
+          <button type="button" value="jp_it_ws">Workshop about working at a Japanese IT company</button>
+          <button type="button" value="jp_trial">Live Japanese Trial Lesson (more speaking practice)</button>
+          <button type="button" value="senior_qa">Q&amp;A / Panel with CADT seniors &amp; JITP students</button>
+          <button type="button" value="apply_info">How to apply, eligibility, fees &amp; schedule details</button>
+          <button type="button" value="jp_career">Japanese IT company culture, CV &amp; interview tips</button>
         </div>
       </div>
 
       <div class="q">
-        <h2>10. What surprised you most or stayed in your mind from today’s session?<small>Optional · English or Khmer (1–2 sentences)</small></h2>
-        <textarea id="takeaway" maxlength="650" placeholder="e.g., I was surprised that Japan is hiring more new grads, or that Telegram was better than building a native app..."></textarea>
+        <h2>10. What surprised you most or stayed in your mind from today’s session?</h2>
+        <textarea id="takeaway" maxlength="500" placeholder="Write freely..."></textarea>
       </div>
 
       <div class="q">
-        <h2>11. What specific question, topic, or activity would you like in Session 3?<small>Optional · English or Khmer — anything you want to ask NEXT MAKE or JITP students</small></h2>
-        <textarea id="next_q" maxlength="380" placeholder="e.g., Can 3rd-year students apply? How do you balance CADT classes with Japanese study?"></textarea>
+        <h2>11. Any other questions or topics you would like to hear about in Session 3?</h2>
+        <textarea id="next_q" maxlength="320" placeholder="For example: daily life, salary, interviews, program details..."></textarea>
       </div>
 
       <div class="q">
-        <h2>12. Want updates on Session 3 &amp; the free Japanese Trial Class?<small>Optional — only if you want us to contact you</small></h2>
+        <h2>12. Want news about Session 3 and trial lessons?<small>Optional. Only if you want us to contact you.</small></h2>
+        <div class="skip-note">※ If you already shared your Telegram in Session 1, you don’t need to enter it again.</div>
         <div class="two">
           <input type="text" id="contact_name" maxlength="100" placeholder="Your name" autocomplete="name">
-          <input type="text" id="contact" maxlength="200" placeholder="Telegram (@username / phone) or email" autocomplete="email">
+          <input type="text" id="contact" maxlength="200" placeholder="Telegram or email" autocomplete="email">
         </div>
-        <p class="note">Used only to send Japanese IT Pathway updates. Never shared with third parties.</p>
+        <p class="note">We use this only to contact you about the Japanese IT Pathway program, and we never share it.</p>
       </div>
 
-      <button class="send" id="send" type="submit">Submit Feedback</button>
+      <button class="send" id="send" type="submit">Send</button>
       <div id="msg" role="status" aria-live="polite"></div>
     </form>
   </div>
@@ -227,7 +260,7 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
   <div class="done" id="done">
     <div class="big">🙏</div>
     <h2>Thank you!</h2>
-    <p>Your Session 2 feedback was received.<br>We will use your answers to build an awesome <b>Session 3</b>!</p>
+    <p>Your answers were sent.<br>See you at <b>Session 3</b>!</p>
   </div>
 </main>
 
@@ -263,8 +296,9 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
   };
   if (store.get(doneKey)) showDone();
 
-  const REQUIRED = ['year', 'useful', 'interest', 'liked', 'ws_effect', 'jp_feel', 'sathya', 'trial', 's3_want'];
-  const val = { liked: [], s3_want: [] };
+  const REQUIRED = ['year', 'useful', 'interest', 'liked', 'ws_sat', 'ws_img', 'jp_sat', 'jp_feel', 'sathya', 'trial', 's3_want'];
+  const CARD_OF = { ws_img: 'ws_sat', jp_feel: 'jp_sat' };
+  const val = { liked: [], ask_seniors: [], s3_want: [] };
 
   const updateProgress = () => {
     const doneCount = REQUIRED.filter(k => Array.isArray(val[k]) ? val[k].length > 0 : !!val[k]).length;
@@ -287,7 +321,10 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
         group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
         val[field] = b.value;
       }
-      group.closest('.q').classList.remove('miss');
+      const card = group.closest('.q');
+      const cardName = card && card.dataset.name;
+      const stillMissing = REQUIRED.some(k => (CARD_OF[k] || k) === cardName && (Array.isArray(val[k]) ? val[k].length === 0 : !val[k]));
+      if (card && !stillMissing) card.classList.remove('miss');
       if (!document.querySelector('.q.miss')) $('msg').textContent = '';
       updateProgress();
     }));
@@ -297,7 +334,8 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
     const need = REQUIRED.filter(k => Array.isArray(val[k]) ? val[k].length === 0 : !val[k]);
-    document.querySelectorAll('.q[data-name]').forEach(q => q.classList.toggle('miss', need.includes(q.dataset.name)));
+    const missCards = new Set(need.map(k => CARD_OF[k] || k));
+    document.querySelectorAll('.q[data-name]').forEach(q => q.classList.toggle('miss', missCards.has(q.dataset.name)));
     if (need.length) {
       $('msg').textContent = 'Please answer the highlighted questions.';
       document.querySelector('.q.miss').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -306,10 +344,13 @@ button.send[disabled]{opacity:.55;box-shadow:none;cursor:default}
 
     const clean = id => $(id).value.replace(/\s+/g, ' ').trim();
     const s3Tag = `[S3:${val.s3_want.join(',')}]`;
+    const senChoices = val.ask_seniors.length ? `[AskSenior:${val.ask_seniors.join(',')}]` : '';
+    const senOther = clean('senior_other');
     const nextRaw = clean('next_q');
-    const next_topic = (nextRaw ? `${s3Tag} ${nextRaw}` : s3Tag).slice(0, 500);
+    const nextParts = [s3Tag, senChoices, senOther ? `SeniorQ:${senOther}` : '', nextRaw].filter(Boolean);
+    const next_topic = nextParts.join(' | ').slice(0, 500);
 
-    const metaTag = `[Major:${val.major || '-'} | WS:${val.ws_effect} | JP:${val.jp_feel} | Sathya:${val.sathya}/5]`;
+    const metaTag = `[Major:${val.major || '-'} | WS:${val.ws_sat}/5(${val.ws_img}) | JP:${val.jp_sat}/5(${val.jp_feel}) | Sathya:${val.sathya}/5]`;
     const takeRaw = clean('takeaway');
     const comment = (takeRaw ? `${metaTag} ${takeRaw}` : metaTag).slice(0, 1000);
 
