@@ -13,6 +13,13 @@ window.LIVEQ = {
     const s = new URLSearchParams(location.search).get('s') || '';
     return /^[A-Za-z0-9_-]{1,40}$/.test(s) ? s : this.defaultSession;
   },
+  // end-of-talk 5-minute survey (public /survey/ folder so the slide URL stays private)
+  surveyUrl: 'https://tomy1031.github.io/japanese-it-pathway-talk/survey/',
+  surveyDefault: 'session2-v2',
+  surveySession() {
+    const s = new URLSearchParams(location.search).get('s') || '';
+    return /^[A-Za-z0-9_-]{1,40}$/.test(s) ? s : this.surveyDefault;
+  },
   // the case study: AEONA Mall 4 (planned right behind CADT!)
   client: {
     company: 'AEONA Mall 4 (behind CADT)',
