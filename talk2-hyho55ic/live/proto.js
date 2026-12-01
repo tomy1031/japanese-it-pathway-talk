@@ -31,6 +31,7 @@
       cust: {
         shop: 'shop_a', adults: 3, kids: 1, seat: 'Table', babyChair: true, stroller: false,
         nextSeqA: 12, nextSeqB: 5,
+        myTickets: [],
         msgs: [
           {
             kind: 'bot',
@@ -101,6 +102,7 @@
       if (st.askStroller && S.cust.stroller) prefs.push('Stroller');
 
       const waitingCount = S.tickets.filter(t => t.shop === st.id && t.status === 'waiting').length + 1;
+      const ahead = waitingCount - 1;
       const ord = waitingCount === 1 ? '1st' : waitingCount === 2 ? '2nd' : waitingCount === 3 ? '3rd' : `${waitingCount}th`;
       const ticket = {
         no, shop: st.id,
@@ -109,10 +111,11 @@
         pos: waitingCount, status: 'waiting', calledBy: null
       };
       S.tickets.push(ticket);
+      S.cust.myTickets.push(no);
 
       S.cust.msgs.push({
         kind: 'bot',
-        html: `🎟️ <b>Joined Queue — ${esc(st.name)}</b><br>・Ticket: <b>${no}</b> (${ord} in line)<br>・Party: ${esc(ticket.guests)} (${esc(ticket.prefs)})<br>🛍️ Feel free to shop around! We’ll message you right here.`
+        html: `🎟️ <b>Joined Queue — ${esc(st.name)}</b><br>・Ticket: <b>${no}</b> (${ord} in line · <b>${ahead} group${ahead===1?'':'s'} ahead</b>)<br>・Party: ${esc(ticket.guests)} (${esc(ticket.prefs)})<br>🛍️ Shop around! Tap <b>📊 How many ahead?</b> anytime.`
       });
 
       if (st.id === 'shop_a') {
@@ -124,6 +127,86 @@
         S.shopBMsgs.push({
           kind: 'alert',
           html: `🔔 <b>New Queue Ticket (Shop B)</b><br>・Ticket: <b>${no}</b> · ${esc(ticket.guests)} (${esc(ticket.prefs)})`
+        });
+      }
+      render();
+      scrollBottom('.p1-body');
+      scrollBottom('.p2-body');
+      scrollBottom('.p3-body');
+    }
+
+    function latestCustomerTicket(onlyWaiting) {
+      for (let i = S.cust.myTickets.length - 1; i >= 0; i--) {
+        const t = S.tickets.find(x => x.no === S.cust.myTickets[i]);
+        if (t && (!onlyWaiting || t.status === 'waiting')) return t;
+      }
+      return null;
+    }
+
+    function customerCheckQueue() {
+      const t = latestCustomerTicket(true) || latestCustomerTicket(false);
+      if (!t) {
+        S.cust.msgs.push({
+          kind: 'bot',
+          html: `ℹ️ No active ticket yet. Tap <b>🎟️ Join Waiting List</b> above to get a ticket!`
+        });
+        render();
+        scrollBottom('.p1-body');
+        return;
+      }
+      const st = S.stores[t.shop];
+      S.cust.msgs.push({ kind: 'me', html: `📊 How many ahead? (${t.no})` });
+      if (t.status === 'called') {
+        S.cust.msgs.push({
+          kind: 'ready',
+          html: `🎉 <b>[${esc(st.name)}] Ticket ${t.no}</b> is already called!<br>Please head to the entrance within <b>10 minutes</b>.`
+        });
+      } else if (t.status === 'cancelled') {
+        S.cust.msgs.push({
+          kind: 'bot',
+          html: `ℹ️ Ticket <b>${t.no}</b> was cancelled. Tap <b>🎟️ Join Waiting List</b> to rejoin.`
+        });
+      } else {
+        const waitingInShop = S.tickets.filter(x => x.shop === t.shop && x.status === 'waiting');
+        const ahead = waitingInShop.findIndex(x => x.no === t.no);
+        const estMin = Math.max(5, ahead * 8);
+        S.cust.msgs.push({
+          kind: 'bot',
+          html: ahead === 0
+            ? `📊 <b>[${esc(st.name)}] Ticket ${t.no}</b><br><b>You’re NEXT! (0 groups ahead)</b><br>Please head near the restaurant entrance.`
+            : `📊 <b>[${esc(st.name)}] Ticket ${t.no}</b><br><b>${ahead} group${ahead===1?'':'s'} ahead of you</b> (Est. ~${estMin} min)<br>🛍️ Keep shopping! We’ll alert you right here.`
+        });
+      }
+      render();
+      scrollBottom('.p1-body');
+    }
+
+    function customerCancelTicket() {
+      const t = latestCustomerTicket(true);
+      if (!t) {
+        S.cust.msgs.push({
+          kind: 'bot',
+          html: `ℹ️ No active waiting ticket to cancel.`
+        });
+        render();
+        scrollBottom('.p1-body');
+        return;
+      }
+      const st = S.stores[t.shop];
+      t.status = 'cancelled';
+      S.cust.msgs.push(
+        { kind: 'me', html: `❌ Cancel ${t.no}` },
+        { kind: 'bot', html: `✅ <b>Cancelled ${t.no}</b> (${esc(st.name)}). Thanks for letting us know!` }
+      );
+      if (t.shop === 'shop_a') {
+        S.shopA.msgs.push({
+          kind: 'bot',
+          html: `ℹ️ <b>Customer Self-Cancelled ${t.no}</b> — removed from Shop A queue automatically.`
+        });
+      } else {
+        S.shopBMsgs.push({
+          kind: 'bot',
+          html: `ℹ️ <b>Customer Self-Cancelled ${t.no}</b> — removed from Shop B queue.`
         });
       }
       render();
@@ -255,6 +338,7 @@
       const stMaster = S.stores[S.masterShop];
       const shopATickets = S.tickets.filter(t => t.shop === 'shop_a');
       const shopBTickets = S.tickets.filter(t => t.shop === 'shop_b');
+      const waitingPos = (shopId, no) => S.tickets.filter(x => x.shop === shopId && x.status === 'waiting').findIndex(x => x.no === no) + 1;
       const tm = nowTime();
 
       root.innerHTML = `
@@ -321,6 +405,10 @@
                   </div>
                   ${S.cust.msgs.map(m => `<div class="tg-msg ${m.kind}">${m.html}<span class="tg-time">${tm} ✓✓</span></div>`).join('')}
                 </div>
+                <div class="tg-botbar">
+                  <button type="button" class="tg-menubtn sm" data-act="custcheck">📊 How many ahead?</button>
+                  <button type="button" class="tg-menubtn sm ng" data-act="custcancel">❌ Cancel</button>
+                </div>
               </div>
             </div>
           </div>
@@ -352,7 +440,7 @@
                       <div class="tg-qitem ${t.no==='#A-012'&&t.status==='waiting'?'hl':''} ${t.status}">
                         <div class="tg-qrow">
                           <span class="tg-tno">${esc(t.no)}</span>
-                          <span class="tg-qstat">${t.status==='called' ? '✅ Called ('+esc(t.calledBy)+')' : t.status==='cancelled' ? '❌ Cancelled' : '⏳ Waiting #'+t.pos}</span>
+                          <span class="tg-qstat">${t.status==='called' ? '✅ Called ('+esc(t.calledBy)+')' : t.status==='cancelled' ? '❌ Cancelled' : '⏳ Waiting #'+waitingPos('shop_a', t.no)}</span>
                         </div>
                         <div class="tg-qmeta">${esc(t.guests)} · ${esc(t.prefs)}</div>
                         ${t.status !== 'cancelled' ? `
@@ -392,10 +480,10 @@
                 ${S.rightTab === 'shopb' ? `
                 <div class="tg-body p3-body">
                   <div class="tg-qbox">
-                    <div class="tg-qhead"><span>📋 Shop B Queue (Own Store Only)</span><span>${shopBTickets.length} waiting</span></div>
+                    <div class="tg-qhead"><span>📋 Shop B Queue (Own Store Only)</span><span>${shopBTickets.filter(t=>t.status==='waiting').length} waiting</span></div>
                     ${shopBTickets.map(t => `
-                      <div class="tg-qitem">
-                        <div class="tg-qrow"><span class="tg-tno">${esc(t.no)}</span><span class="tg-qstat">⏳ Waiting #${t.pos}</span></div>
+                      <div class="tg-qitem ${t.status}">
+                        <div class="tg-qrow"><span class="tg-tno">${esc(t.no)}</span><span class="tg-qstat">${t.status==='cancelled' ? '❌ Cancelled' : '⏳ Waiting #'+waitingPos('shop_b', t.no)}</span></div>
                         <div class="tg-qmeta">${esc(t.guests)} · ${esc(t.prefs)}</div>
                       </div>
                     `).join('')}
@@ -470,6 +558,8 @@
       if (btn.dataset.tog === 'baby') { S.cust.babyChair = !S.cust.babyChair; render(); return; }
       if (btn.dataset.tog === 'stroller') { S.cust.stroller = !S.cust.stroller; render(); return; }
       if (btn.dataset.act === 'join') { customerJoinQueue(); return; }
+      if (btn.dataset.act === 'custcheck') { customerCheckQueue(); return; }
+      if (btn.dataset.act === 'custcancel') { customerCancelTicket(); return; }
       if (btn.dataset.actor) { S.shopA.actorId = btn.dataset.actor; render(); return; }
       if (btn.dataset.act === 'invqr') { scanInviteQr(); return; }
       if (btn.dataset.act === 'togglelist') { S.shopA.showList = !S.shopA.showList; render(); scrollBottom('.p2-body'); return; }

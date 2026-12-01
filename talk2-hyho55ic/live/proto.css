@@ -100,8 +100,11 @@
 
 /* Bottom Bot Menu Bar */
 .tg-botbar{background:#fff;border-top:1px solid #DCE3EC;padding:8px 10px;display:flex;gap:8px;flex:none}
-.tg-menubtn{flex:1;appearance:none;border:0;border-radius:12px;padding:10px 12px;background:#E8F4FD;color:#0D6DB8;font:800 14.5px var(--font,sans-serif);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.tg-menubtn{flex:1;appearance:none;border:0;border-radius:12px;padding:10px 12px;background:#E8F4FD;color:#0D6DB8;font:800 14.5px var(--font,sans-serif);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .tg-menubtn:hover{background:#D6ECFC}
+.tg-menubtn.sm{padding:9px 10px;font-size:13.5px}
+.tg-menubtn.ng{flex:0 0 auto;background:#FFE8EC;color:#C81E45}
+.tg-menubtn.ng:hover{background:#FFD6DE}
 
 /* Store Master Settings inside Phone 3 */
 .tg-mcard{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 4px 14px rgba(20,33,61,.07);display:flex;flex-direction:column;gap:9px}

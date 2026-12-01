@@ -45,12 +45,12 @@ export const CATEGORIES: Record<string, string> = {
 };
 
 export const EXPECTED_QUESTIONS: Record<string, string> = {
-  c1: "CRITICAL - Budget / cost: asks how much budget or money is available to build and run this system (or hardware/tablet budget).",
+  c1: "CRITICAL - Budget / cost: asks how much budget or money is available to build and run this system (around $10,000, or hardware/tablet budget).",
   c2: "CRITICAL - Deadline / development time: asks when the mall opens, the launch deadline, or how many weeks/months we have to build it (3 months).",
   c3: "CRITICAL - Internet / Wi-Fi / mobile signal: asks about network speed, mall Wi-Fi congestion on opening days (many smartphone-heavy university students nearby), indoor mobile signal strength, or offline/low-bandwidth conditions.",
   c4: "CRITICAL - Usage frequency / single-purpose vs multi-purpose: asks how often customers visit the mall, who the visitors are, or whether visitors will use this app for other things (points, coupons, parking) or ONLY for restaurant waiting lists.",
   c5: "CRITICAL - Multi-restaurant count & staff devices: asks how many restaurants will use it, what device restaurant staff use (tablets vs own smartphones), or how each restaurant manages only its own queue.",
-  c6: "CRITICAL - Existing messaging/social apps: asks which smartphone apps (like Telegram, Messenger, Facebook) Cambodian visitors and staff already use every day.",
+  c6: "Expected - Existing messaging/social apps: asks which smartphone apps (like Telegram, Messenger, Facebook) Cambodian visitors and staff already use every day.",
   c7: "CRITICAL - Per-shop differences & Store Master rules: asks whether all 15 restaurants share the same waiting-list rules or need different seat options/questions per shop.",
   o1: "Expected - Underlying business goal / KPI: asks why long restaurant lines hurt the mall (e.g. visitors getting tired and going home vs shopping while waiting) or how success is measured.",
   o2: "Expected - Languages: asks which languages are needed (Khmer, English, Japanese, Chinese, etc.).",
@@ -62,14 +62,14 @@ export const EXPECTED_QUESTIONS: Record<string, string> = {
   o8: "Expected - Joining multiple queues / ghost bookings: asks whether one visitor can join many restaurant queues at once or how fake/duplicate bookings are prevented.",
   o9: "Expected - Personal info & customer privacy: asks whether customer phone numbers, names, or member accounts need to be collected, or how each restaurant's customer list is kept private.",
   o10: "Expected - Staff turnover & onboarding: asks how new part-time restaurant staff start using the system or how permissions are removed when staff leave.",
-  o11: "Expected - Live queue position / estimated wait time: asks whether visitors can see how many groups are ahead of them or estimated waiting minutes.",
+  o11: "CRITICAL - Live queue position / how many ahead: asks whether visitors can check anytime how many groups are ahead of them or estimated waiting time while shopping.",
   o12: "Expected - Self-cancel or edit party size: asks whether visitors can cancel their own ticket or change their party size after joining.",
   o13: "Expected - Peak traffic / concurrent users: asks how many visitors or concurrent requests are expected on busy weekends.",
   o14: "Expected - Analytics & reports: asks whether mall management wants statistics, peak-hour data, or wait-time reports.",
   o15: "Expected - Operating hours & daily reset: asks about restaurant operating hours, pausing intake when sold out, or auto-clearing queues overnight.",
   o16: "Expected - Same-day walk-in vs advance reservation: asks whether this is only for same-day walk-in queues or also future date/time table reservations.",
   o17: "Expected - QR placement & visitor guidance: asks where QR codes are placed at the mall and how visitors learn how to scan/use it.",
-  o18: "Expected - Monthly hosting & maintenance cost: asks about ongoing monthly server/cloud costs or post-launch maintenance budget.",
+  o18: "Expected - Monthly hosting & maintenance cost: asks about ongoing monthly server/cloud costs or post-launch maintenance budget (~$200/month).",
   o19: "Expected - Outage / battery / fallback handling: asks what happens if the internet drops briefly or a staff phone battery dies.",
   none: "None of the above: asks about something else not covered by c1-c7 or o1-o19, or is off-topic.",
 };
@@ -99,7 +99,7 @@ const QUESTIONS = {
     criteria: [
       "Surface: asks about a small UI detail (a colour, a font, a button) without asking about needs or constraints.",
       "Clarifies: asks the client to clarify one requirement (which feature, which language, how many restaurants).",
-      "Context: asks about real-world constraints or user situation (budget, 3-month deadline, weak mall Wi-Fi, visit frequency, existing apps like Telegram, how staff operate).",
+      "Context: asks about real-world constraints or user situation ($10,000 budget, ~$200/month maintenance, 3-month deadline, weak mall Wi-Fi, visit frequency, live queue count check, how staff operate).",
       "Goal: asks about the client's underlying business goal, questions whether a standalone app is needed, or asks how success will be judged.",
     ],
   },
@@ -171,15 +171,17 @@ const WORDS: Record<string, RegExp> = {
   operation: /\b(how many.*(restaurant|shop|store)|staff|manager|employee|tablet|device|maintain|support|turnover|quit|invite)\b/i,
   goal: /\b(why|goal|purpose|aim|problem|success|measure|kpi|target|objective|reason|shop.*while)\b/i,
   ux: /\b(language|khmer|english|japanese|design|easy|simple|ui|ux|qr|scan|login|sign.?up|register)\b/i,
-  features: /\b(seat|table|counter|baby|child|kid|stroller|party size|how many people|notify|call|10 min|late|no.?show|cancel|menu|order|pay|khqr|multiple queue)\b/i,
+  features: /\b(seat|table|counter|baby|child|kid|stroller|party size|how many people|how many ahead|queue position|wait time|notify|call|10 min|late|no.?show|cancel|menu|order|pay|khqr|multiple queue)\b/i,
   data: /\b(data|connect|integrat|api|pos|system|bot|database)\b/i,
 };
 const MATCH_RULES: Array<[string, RegExp]> = [
   ["c1", /\b(budget|cost|how much.*(money|spend|cost)|funding|financial|price to build)\b/i],
   ["c2", /\b(deadline|when.*(launch|open|ready|need)|how (long|much time|many months|many weeks)|schedule|timeline)\b/i],
   ["c3", /\b(wifi|wi-fi|internet|signal|network|offline|connection|4g|5g|bandwidth|slow)\b/i],
-  ["c4", /\b(how often|frequency|regular|first.?time|other (feature|use|purpose)|coupon|point|parking|only.*wait|download|install|sign.?up|login|register|telegram|web.?app)\b/i],
+  ["c4", /\b(how often|frequency|regular|first.?time|other (feature|use|purpose)|coupon|point|parking|only.*wait|download|install|sign.?up|login|register)\b/i],
   ["c5", /\b(how many (restaurant|shop|store|tenant)|staff.*(device|phone|tablet|manage|use)|each (restaurant|shop|store))\b/i],
+  ["c6", /\b(telegram|messenger|facebook|whatsapp|social app|chat app|already (have|use|install)|popular app|web.?app|mini.?app)\b/i],
+  ["c7", /\b(different.*(shop|store|restaurant|rule|option|question)|per.?shop|customize|configurable|store master)\b/i],
   ["o1", /\b(why.*want|main goal|business goal|purpose|measure success|kpi|what problem)\b/i],
   ["o2", /\b(language|khmer|english|japanese|chinese|translate)\b/i],
   ["o3", /\b(baby chair|child|kid|stroller|table.*counter|seat.*prefer|how many (guest|people|person)|party size|what info.*ask)\b/i],
@@ -189,7 +191,10 @@ const MATCH_RULES: Array<[string, RegExp]> = [
   ["o7", /\b(how many staff|multiple staff|same time|simultaneous|two staff|double|duplicate|entrance)\b/i],
   ["o8", /\b(many queue|multiple (restaurant|queue|line)|book.*all|spam|fake booking)\b/i],
   ["o9", /\b(privacy|personal data|phone number|member|profile|other (shop|restaurant|store).*see|permission|security)\b/i],
-  ["o10", /\b(turnover|part.?time|new staff|training|maintain|after launch|staff (leave|quit|change)|add.*staff)\b/i],
+  ["o10", /\b(turnover|part.?time|new staff|training|staff (leave|quit|change)|add.*staff|remove.*staff)\b/i],
+  ["o11", /\b(estimated.*time|wait.*time|how long.*wait|queue position|how many ahead|live status|progress|track.*line)\b/i],
+  ["o12", /\b(cancel.*(own|self|ticket|queue)|edit.*(party|guest|booking)|change.*(number|people|seat))\b/i],
+  ["o18", /\b(monthly|running cost|hosting|server cost|operating cost|cloud cost|maintenance.*budget|fee.*month)\b/i],
 ];
 
 function keywords(text: string): Result {

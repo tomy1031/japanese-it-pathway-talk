@@ -502,7 +502,27 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .q3 .qic{width:110px;height:110px;border-radius:34px;display:grid;place-items:center;font-size:56px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
 .q3 h3{font-size:48px;margin:6px 0 0;letter-spacing:-.03em;line-height:1.06}
 .q3 small{font-size:24px;color:var(--muted);font-weight:700;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
-.kakunin{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:6}
+.w5h1-leg{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:7px 20px;border-radius:99px;background:#fff;border:1.5px solid #E2E8F0;box-shadow:0 6px 18px rgba(20,33,61,.06);font-size:20px;font-weight:800;color:#475569}
+.w5h1-leg .sw{display:inline-flex;align-items:center;gap:8px;color:#C81E45}
+.w5h1-leg .sw::before{content:"";width:14px;height:14px;border-radius:5px;background:linear-gradient(135deg,#FF4D6D,#FF8E3C)}
+.w5h1{position:absolute;left:92px;right:92px;top:270px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;z-index:5}
+.w5c{border-radius:26px;padding:24px 28px 24px;display:flex;flex-direction:column;gap:8px;background:#fff;border:2px solid #E2E8F0;box-shadow:0 10px 26px rgba(20,33,61,.06);position:relative;overflow:hidden}
+.w5c.crit{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 13%,#fff) 0%,color-mix(in srgb,var(--c) 6%,#fff) 100%);border:2.5px solid color-mix(in srgb,var(--c) 55%,#fff);box-shadow:0 14px 32px color-mix(in srgb,var(--c) 18%,transparent)}
+.w5c.crit::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:var(--c)}
+.w5c .w5-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.w5c h3{margin:0;font-size:38px;font-weight:900;letter-spacing:-.03em;line-height:1;color:#14213D}
+.w5c.crit h3{color:color-mix(in srgb,var(--c) 82%,#0F172A)}
+.w5c .w5-tag{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px;background:#F1F5F9;color:#64748B;white-space:nowrap}
+.w5c.crit .w5-tag{background:var(--c);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 32%,transparent)}
+.w5c p{margin:4px 0 0;font-size:22px;font-weight:800;line-height:1.28;color:#1E293B}
+.w5c small{font-size:17.5px;color:#56627A;font-weight:700;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
+.bestway-bar{position:absolute;left:92px;right:92px;top:748px;z-index:6;border-radius:28px;padding:22px 34px;background:linear-gradient(115deg,#0EA57A 0%,#12B886 52%,#0D9488 100%);color:#fff;box-shadow:0 20px 44px rgba(18,184,134,.28);display:flex;align-items:center;justify-content:space-between;gap:28px}
+.bestway-bar .bw-l{display:flex;align-items:center;gap:22px;min-width:0}
+.bestway-bar .bw-badge{flex:none;background:#fff;color:#0A875E;border-radius:18px;padding:10px 20px;font-size:28px;font-weight:900;letter-spacing:-.02em;box-shadow:0 8px 20px rgba(0,0,0,.12);white-space:nowrap}
+.bestway-bar .bw-copy b{display:block;font-size:29px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.bestway-bar .bw-copy span{display:block;margin-top:4px;font-size:20px;font-weight:700;opacity:.93;font-family:'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif}
+.bestway-bar .bw-tag{flex:none;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.45);border-radius:99px;padding:8px 18px;font-size:18px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.kakunin{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);z-index:6}
 
 /* Slide 22: Security incidents */
 .inc3{position:absolute;left:130px;right:130px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:38px;z-index:5}
@@ -1775,7 +1795,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
     <h1 class="h split" style="--d:.15s">Critical questions <span class="g">nobody asked!</span></h1>
   </div>
   <div id="ansCritMissed"></div>
-  <aside class="notes">(~2.5 min) Now look closely—THESE are the critical questions nobody asked (shown BIG!). Missing even ONE of these—tiny ~$4k promo budget, only 3 months until opening, congested opening-day Wi-Fi &amp; weak indoor signal behind CADT, zero appetite to download an app when everyone has Telegram, or 15 separate restaurants—completely sinks a native app project! (Press → for next page.)</aside>
+  <aside class="notes">(~2.5 min) Now look closely—THESE are the critical questions nobody asked (shown BIG!). Missing even ONE of these—tight ~$10k budget (+ ~$200/mo maintenance), only 3 months until opening, congested opening-day Wi-Fi &amp; weak indoor signal behind CADT, live "how many ahead?" check, zero appetite to download a single-purpose app, or 15 separate restaurants—completely sinks a native app project! (Press → for next page.)</aside>
 </section>
 
 <!-- 23 ANSWER CHECK 4: REMAINING EXPECTED Q&A (COMPACT READABLE GRID) -->
@@ -1802,8 +1822,8 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
     </div>
     <div class="card pwhy a up" style="--d:.75s;--c:#E9A400">
       <span class="ic"><svg class="icon"><use href="#i-brief"/></svg></span>
-      <b>Small Budget (~$4k)</b>
-      <p>Building iOS + Android apps &amp; buying shop tablets costs far too much.</p>
+      <b>Tight Budget (~$10k)</b>
+      <p>Native iOS + Android apps &amp; shop tablets blow past ~$10k build + ~$200/mo maintenance.</p>
     </div>
     <div class="card pwhy a up" style="--d:.95s;--c:#12B886">
       <span class="ic"><svg class="icon"><use href="#i-phone"/></svg></span>
@@ -1819,9 +1839,9 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         <span>Scan QR → 2 taps → Done! Fast to build using existing Telegram features, works even on weak 4G.</span>
       </div>
     </div>
-    <div class="cost-pill">3 months OK · Budget OK!</div>
+    <div class="cost-pill">3 months OK · ~$10k OK!</div>
   </div>
-  <aside class="notes">(~2 min) Here is the "Aha!" moment of requirements definition! If you just tell AI "build a smartphone app", AI blindly writes a native app that fails. A great human engineer tells Mr. Sato: "I propose NOT building an app!" Why? 1) Only 3 months + weak signal at opening; 2) Small ~$4,000 promo budget; 3) Zero download friction needed. Click: With a Telegram Bot, visitors scan a QR, tap twice, and walk around shopping—built well within 3 months at a fraction of the cost!</aside>
+  <aside class="notes">(~2 min) Here is the "Aha!" moment of requirements definition! If you just tell AI "build a smartphone app", AI blindly writes a native app that fails. A great human engineer tells Mr. Sato: "I propose NOT building an app!" Why? 1) Only 3 months + weak signal at opening; 2) Tight ~$10,000 build budget &amp; ~$200/mo maintenance; 3) Zero download friction needed. Click: With a Telegram Bot, visitors scan a QR, tap twice, check how many groups are ahead anytime, and walk around shopping—built well within 3 months and budget!</aside>
 </section>
 
 <!-- 25 LIVE INTERACTIVE PROTOTYPE: 3-PHONE TELEGRAM BOT -->
@@ -1829,10 +1849,10 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   <div id="tgProto"></div>
   <aside class="notes">(~4 min) LIVE DEMO! Click through buttons ① → ⑤ at the top right (or tap directly inside the 3 phones!):
 ① Manager scans Shop A's Invite QR → links Telegram ID 123456789 to Shop A (multiple staff can link too!).
-② Customer scans Shop A QR, picks Adults 3 / Kids 1, Table + Baby chair → gets #A-012, and Shop A Manager immediately receives the 🔔 notification!
-③ Shop A Manager taps "📋 待ちリスト確認" → sees ONLY Shop A's queue → taps "✅ 呼び出し (OK)" → Customer immediately receives "🎉 10分以内に店頭へ"!
-④ Staff B taps "✅ OK" at the same time → Concurrency Lock blocks duplicate notification!
-⑤ Shop B Staff (ID 987654321) tries touching #A-012 → 403 Blocked! Switch to ⚙️ Store Master tab to toggle Stroller ON/OFF or remove a retired staff ID live!</aside>
+② Customer scans Shop A QR, picks Adults 3 / Kids 1, Table + Baby chair → gets #A-012, and Shop A Manager immediately receives the 🔔 notification! Customer can also tap "📊 How many ahead?" or "❌ Cancel" right at the bottom of Phone 1!
+③ Shop A Manager taps "📋 Check Waiting List" → sees ONLY Shop A's queue → taps "✅ Call (OK)" → Customer immediately receives "🎉 Table Ready — 10 minutes"!
+④ Staff B taps "✅ Call (OK)" at the same time → Concurrency Lock blocks duplicate notification!
+⑤ Shop B Manager (ID 987654321) tries touching #A-012 → 403 Blocked! Switch to 🛠️ Mall Admin tab to toggle Stroller ON/OFF or remove a retired staff ID live!</aside>
 </section>
 
 <!-- 26 MULTI-STORE ARCHITECTURE: 3 SAFEGUARDS -->
@@ -1871,34 +1891,61 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   <aside class="notes">(~2 min) Recap the 3 engineering safeguards that make this Japan-Quality ready for 15 real restaurants: 1) Invite QR binds each staff member's Telegram ID to their store_id (easy for multiple staff, 1-tap removal when someone quits); 2) Concurrency lock prevents double alerts when two staff tap OK at once; 3) Per-shop master settings let Ramen ask about baby chairs while Sushi asks counter vs table. Click: AI writes code in minutes—designing THIS for real people is an engineer's true value!</aside>
 </section>
 
-<!-- 27 3 MAGIC QUESTIONS -->
-<section class="slide" data-title="3 questions that unlock any project">
-  <div class="pad" style="text-align:center">
+<!-- 27 WORKSHOP TAKEAWAY: 5W1H + BEST WAY? -->
+<section class="slide" data-title="5W1H + Best Way?">
+  <div class="pad" style="text-align:center;top:52px">
     <div class="kicker a">Workshop Takeaway</div>
-    <h1 class="h m split" style="--d:.2s"><span class="g">3 questions</span> that uncover what wasn’t said.</h1>
-  </div>
-  <div class="q3">
-    <div class="card a up" style="--d:.65s;--c:var(--sky)">
-      <span class="qn">01</span>
-      <span class="qic"><svg class="icon"><use href="#i-users"/></svg></span>
-      <h3>Who &amp; Where?</h3>
-      <small>誰が、どんな環境で使う？</small>
-    </div>
-    <div class="card a up" style="--d:.85s;--c:var(--coral)">
-      <span class="qn">02</span>
-      <span class="qic"><svg class="icon"><use href="#i-target"/></svg></span>
-      <h3>Why &amp; Limits?</h3>
-      <small>本当の目的・予算・期限は？</small>
-    </div>
-    <div class="card a up" style="--d:1.05s;--c:var(--mint)">
-      <span class="qn">03</span>
-      <span class="qic"><svg class="icon"><use href="#i-compass"/></svg></span>
-      <h3>Best Way?</h3>
-      <small>本当に「アプリ」が必要？</small>
+    <h1 class="h s split" style="--d:.15s"><span class="g">5W1H</span> + <span class="g3">Best Way?</span> to uncover what wasn’t said.</h1>
+    <div class="w5h1-leg a fade" style="--d:.35s">
+      <span class="sw">Colored = Critical impact on our app today</span>
+      <span style="color:#CBD5E1">|</span>
+      <span>White = Background context</span>
     </div>
   </div>
-  <div class="kakunin step a pop"><span class="pill" style="background:var(--sun-s);border-color:#FFE08A;color:#7A5300"><b style="font-family:'Hiragino Sans',sans-serif;font-size:34px;color:var(--coral)">確認</b> kakunin — Prototype &amp; confirm early!</span></div>
-  <aside class="notes">(~1.5 min) Three takeaways from AEONA Mall 4: 1) Who &amp; in what network/environment? 2) Why &amp; what are the real budget/time limits? 3) Is a native app really the best way—or is Telegram 10x better? Click: And 確認 (kakunin)—show a clickable prototype early just like we did!</aside>
+  <div class="w5h1">
+    <div class="w5c crit a up" style="--d:.45s;--c:#2F7BFF">
+      <div class="w5-top"><h3>Who</h3><span class="w5-tag">★ Critical</span></div>
+      <p>15 shops on staff phones &amp; occasional weekend families</p>
+      <small>誰が？ → 15店舗（個人スマホ）・週末の家族連れ</small>
+    </div>
+    <div class="w5c crit a up" style="--d:.55s;--c:#7C5CFF">
+      <div class="w5-top"><h3>What</h3><span class="w5-tag">★ Critical</span></div>
+      <p>Per-shop seat rules &amp; live “how many ahead?” check</p>
+      <small>何を？ → 店舗別設定・「あと何組待ち」確認</small>
+    </div>
+    <div class="w5c crit a up" style="--d:.65s;--c:#FF8E3C">
+      <div class="w5-top"><h3>When</h3><span class="w5-tag">★ Critical</span></div>
+      <p>Only 3 months until Grand Opening weekend</p>
+      <small>いつまで？ → グランドオープンまで3ヶ月</small>
+    </div>
+    <div class="w5c crit a up" style="--d:.75s;--c:#E64980">
+      <div class="w5-top"><h3>Where</h3><span class="w5-tag">★ Critical</span></div>
+      <p>Congested opening Wi-Fi &amp; weak indoor mobile signal</p>
+      <small>どこで？ → 混雑Wi-Fi・屋内電波の弱い環境</small>
+    </div>
+    <div class="w5c a up" style="--d:.85s">
+      <div class="w5-top"><h3>Why</h3><span class="w5-tag">Context</span></div>
+      <p>Free families to shop around instead of waiting outside</p>
+      <small>なぜ？ → 待ち時間に館内で買い物してもらうため</small>
+    </div>
+    <div class="w5c crit a up" style="--d:.95s;--c:#E9A400">
+      <div class="w5-top"><h3>How much</h3><span class="w5-tag">★ Critical</span></div>
+      <p>~$10,000 build budget + ~$200/mo maintenance</p>
+      <small>いくら？ → 開発約$10,000・保守月$200前後</small>
+    </div>
+  </div>
+  <div class="bestway-bar a up" style="--d:1.1s">
+    <div class="bw-l">
+      <span class="bw-badge">＋ Best Way?</span>
+      <div class="bw-copy">
+        <b>Do we really need a native app? → Official Telegram Bot!</b>
+        <span>本当に「アプリ」が必要？ → 5W1Hの制約から最適な解決策（Telegram Bot）を導く！</span>
+      </div>
+    </div>
+    <span class="bw-tag">★ KEY INSIGHT</span>
+  </div>
+  <div class="kakunin step a pop"><span class="pill" style="background:var(--sun-s);border-color:#FFE08A;color:#7A5300"><b style="font-family:'Hiragino Sans',sans-serif;font-size:32px;color:var(--coral)">確認</b> kakunin — Prototype &amp; confirm early!</span></div>
+  <aside class="notes">(~1.5 min) Summarize the AEONA Mall 4 workshop with 5W1H (where How = How much) plus "Best Way?". Notice the 5 COLORED cards—Who, What, When, Where, and How much—were the Critical questions that directly changed our app architecture today! And once you know 5W1H, always ask "+ Best Way?": do we really need a native app, or is a Telegram Bot 10× better? Click: And 確認 (kakunin)—show a clickable prototype early just like we did!</aside>
 </section>
 
 <!-- 32 PART 2 SUMMARY: 4-LAYER STACK TO BECOME A WORLD-CLASS ENGINEER -->
