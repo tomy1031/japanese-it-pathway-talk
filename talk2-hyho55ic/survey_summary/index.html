@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Session 2 Survey Summary — Japanese IT Pathway</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --ink:#14213D;--muted:#5B6780;--line:#E5EAF2;--bg:#F6F8FC;--card:#FFFFFF;
+  --coral:#FF4D6D;--orange:#FF8E3C;--sky:#2F7BFF;--mint:#12B886;--violet:#7C5CFF;--gold:#E9A400;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
+  background:radial-gradient(60% 45% at 0% 0%,rgba(255,77,109,.10),transparent 65%),
+             radial-gradient(55% 45% at 100% 0%,rgba(47,123,255,.10),transparent 65%),var(--bg);
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 64px}
+
+/* Top Bar */
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 22px;
+  box-shadow:0 12px 30px rgba(20,33,61,.06);margin-bottom:20px}
+.tb-l h1{margin:2px 0 0;font-size:clamp(22px,2.4vw,30px);font-weight:900;letter-spacing:-.03em;line-height:1.15}
+.tb-l .kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);display:inline-flex;align-items:center;gap:8px}
+.tb-l .kicker::before{content:"";width:18px;height:3px;border-radius:99px;background:var(--coral)}
+.tb-l .g{background:linear-gradient(120deg,var(--coral),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.tb-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ctrl{display:inline-flex;align-items:center;gap:6px;background:#F4F7FC;border:1.5px solid #DCE3EE;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;color:var(--ink)}
+.ctrl select,.ctrl input{border:0;background:transparent;font:800 13px var(--font);color:var(--ink);outline:none}
+.ctrl input{width:118px}
+.btn{appearance:none;border:1.5px solid #DCE3EE;background:#fff;color:var(--ink);border-radius:12px;padding:8px 14px;font:800 13.5px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.btn:hover{border-color:var(--sky);color:var(--sky);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.pri{background:linear-gradient(120deg,var(--coral),var(--orange));color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(255,77,109,.22)}
+.btn.pri:hover{color:#fff;filter:brightness(1.04)}
+.btn.csv{background:#EEF8FF;border-color:#C5E2FA;color:#0E6EB8}
+
+/* Status bar */
+.status-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 18px;font-size:13px;font-weight:700;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--ink)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.pill.v1 .dot{background:var(--gold)}
+.pill.csv .dot{background:var(--sky)}
+.pill.err .dot{background:var(--coral)}
+
+/* Info banner (shown in v1 fallback mode) */
+.notice{background:linear-gradient(135deg,#FFFBEB,#FFF7E6);border:1.5px solid #FDE68A;border-radius:16px;padding:13px 16px;margin-bottom:20px;font-size:13.5px;line-height:1.55;color:#784900;display:none}
+.notice b{color:#5C3700}
+.notice code{background:rgba(120,73,0,.09);padding:1px 6px;border-radius:6px;font-size:12.5px}
+
+/* KPI Strip */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 10px 26px rgba(20,33,61,.05);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c,var(--coral))}
+.kpi .kl{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .kv{font-size:36px;font-weight:900;letter-spacing:-.03em;margin:6px 0 2px;line-height:1.05;color:var(--ink)}
+.kpi .ks{font-size:12.5px;font-weight:700;color:var(--muted)}
+
+/* Section headers */
+.sec{font-size:12.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin:26px 4px 12px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec.c2{color:var(--sky)}
+.sec.c3{color:var(--mint)}
+
+/* Card Grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 10px 26px rgba(20,33,61,.05)}
+.card.full{grid-column:1/-1}
+.card.locked{opacity:.72;background:repeating-linear-gradient(-45deg,#fff,#fff 14px,#FAFBFD 14px,#FAFBFD 28px)}
+.ch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ch h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.015em;line-height:1.3}
+.ch .avg{font-size:14px;font-weight:900;padding:4px 10px;border-radius:99px;background:#F3F6FB;color:var(--ink);white-space:nowrap}
+.subh{font-size:13px;font-weight:800;color:var(--muted);margin:16px 0 10px;padding-top:12px;border-top:1px dashed var(--line)}
+
+/* Horizontal bars */
+.bars{display:flex;flex-direction:column;gap:9px}
+.brow{display:grid;grid-template-columns:minmax(130px,42%) 1fr 78px;align-items:center;gap:10px;font-size:13.5px}
+.blbl{font-weight:700;color:var(--ink);line-height:1.25}
+.btrack{height:14px;border-radius:99px;background:#EEF2F8;overflow:hidden}
+.bfill{height:100%;border-radius:99px;background:var(--c,var(--sky));transition:width .45s cubic-bezier(.2,.8,.2,1);min-width:0}
+.bval{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.bval small{color:var(--muted);font-weight:700;margin-left:3px}
+
+/* 1-5 Emoji Scale Bars */
+.scale-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:136px;padding-top:14px}
+.scol{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.scnt{font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.sbar-wrap{width:100%;max-width:54px;flex:1;display:flex;align-items:flex-end;background:#EEF2F8;border-radius:10px;overflow:hidden}
+.sbar{width:100%;border-radius:10px 10px 0 0;background:var(--c,var(--coral));transition:height .45s cubic-bezier(.2,.8,.2,1)}
+.slbl{font-size:13px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:3px}
+.slbl span{font-size:16px}
+
+/* Free text list */
+.ft-list{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;padding-right:4px}
+.ft-item{background:#F7F9FD;border:1px solid #E6ECF5;border-radius:13px;padding:10px 13px;font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink)}
+.empty{font-size:13.5px;color:var(--muted);font-weight:600;padding:12px 0;text-align:center}
+
+/* Drop overlay */
+.drop-hint{display:none;position:fixed;inset:0;background:rgba(20,33,61,.55);backdrop-filter:blur(4px);z-index:50;place-items:center;color:#fff;font-size:24px;font-weight:900}
+.drop-hint.on{display:grid}
+</style>
+</head>
+<body>
+<div class="drop-hint" id="dropHint">📄 Drop Supabase survey_responses CSV here</div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="tb-l">
+      <div class="kicker">CADT × NextMake · Staff Dashboard</div>
+      <h1>Session 2 <span class="g">Survey Summary</span></h1>
+    </div>
+    <div class="tb-r">
+      <label class="ctrl" title="Session ID (?s=...)">
+        <span>Session</span>
+        <select id="sessPreset">
+          <option value="session2-v2">session2-v2 (本番)</option>
+          <option value="test">test (テスト)</option>
+          <option value="__custom">その他…</option>
+        </select>
+        <input id="sessCustom" type="text" placeholder="session id" style="display:none">
+      </label>
+      <label class="ctrl" title="Supabase無料プランの負荷を抑えるためデフォルトOFF">
+        <span>自動更新</span>
+        <select id="autoInt">
+          <option value="0" selected>OFF（省負荷）</option>
+          <option value="30">30秒</option>
+          <option value="60">60秒</option>
+        </select>
+      </label>
+      <button type="button" class="btn pri" id="btnRefresh">↻ 更新</button>
+      <button type="button" class="btn csv" id="btnCsv" title="SupabaseからエクスポートしたCSVを読み込んで全項目＋自由記述を表示">📄 CSV読込</button>
+      <input type="file" id="csvInput" accept=".csv,text/csv" style="display:none">
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="pill" id="modePill"><span class="dot"></span><span id="modeText">Connecting…</span></span>
+      <span id="lastUpdated"></span>
+    </div>
+    <div id="loadTip">※ タブ非表示時は自動更新を自動停止します（1回の更新＝軽量RPC 1回のみ）</div>
+  </div>
+
+  <div class="notice" id="v1Notice">
+    <b>基本集計モード（survey_summary）で表示中：</b>
+    Q1（学年）・Q2・Q3・Q4・Q8 はこのままリアルタイム集計されます。
+    Q5（Live Workshop）・Q6（日本語体験）・Q7（TITH SATHYA）・Q9（Session 3希望）・自由記述までリアルタイム表示するには、
+    Supabase SQL Editor で <code>server/supabase/migrations/20261202_survey_summary_v2.sql</code> を一度実行するか、
+    右上の <b>「📄 CSV読込」</b> から Supabase の <code>survey_responses</code> CSV を読み込んでください（個人情報列は表示しません）。
+  </div>
+
+  <!-- KPI HERO STRIP -->
+  <section class="kpis">
+    <div class="kpi" style="--c:var(--coral)">
+      <div class="kl">回答数 / Responses</div>
+      <div class="kv" id="kN">—</div>
+      <div class="ks" id="kSession">session2-v2</div>
+    </div>
+    <div class="kpi" style="--c:var(--orange)">
+      <div class="kl">Q2 総合満足度</div>
+      <div class="kv" id="kUseful">—</div>
+      <div class="ks" id="kUsefulSub">5点満点</div>
+    </div>
+    <div class="kpi" style="--c:var(--sky)">
+      <div class="kl">Q3 日本就労への関心</div>
+      <div class="kv" id="kInt">—</div>
+      <div class="ks" id="kIntSub">前回比 Higher の割合</div>
+    </div>
+    <div class="kpi" style="--c:var(--mint)">
+      <div class="kl">Q8 Session 3 / 体験参加</div>
+      <div class="kv" id="kTrial">—</div>
+      <div class="ks" id="kTrialSub">Yes + Depends</div>
+    </div>
+    <div class="kpi" style="--c:var(--violet)">
+      <div class="kl">Q5/Q6/Q7 平均スコア</div>
+      <div class="kv" id="kAct" style="font-size:26px;padding:6px 0 4px;white-space:nowrap">—</div>
+      <div class="ks" id="kActSub">WS / 日本語 / Sathya</div>
+    </div>
+  </section>
+
+  <!-- PART A -->
+  <div class="sec">Part A · 回答者属性 ＆ 興味の変化</div>
+  <section class="grid">
+    <div class="card">
+      <div class="ch"><h2>1. 学年・専攻（Year &amp; Major）</h2></div>
+      <div class="bars" id="cYear"></div>
+      <div class="subh">専攻（Major · Optional）</div>
+      <div class="bars" id="cMajor"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h2>2. 本日のセッションの有用度（Q2）</h2><span class="avg" id="avgUseful">—</span></div>
+      <div class="scale-bars" id="cUseful"></div>
+      <div class="subh">3. 日本で働くことへの関心（Q3） <span id="avgInt" style="float:right;color:var(--sky)"></span></div>
+      <div class="scale-bars" id="cInterest"></div>
+      <div class="subh">Session 1 後と比べた関心の変化</div>
+      <div class="bars" id="cChange"></div>
+    </div>
+  </section>
+
+  <!-- PART B -->
+  <div class="sec c2">Part B · 本日のアクティビティ効果</div>
+  <section class="grid">
+    <div class="card full">
+      <div class="ch"><h2>4. 最も印象的・役立ったパート（複数選択可）</h2><span class="avg" id="likedNote">回答者比 %</span></div>
+      <div class="bars" id="cLiked"></div>
+    </div>
+
+    <div class="card" id="cardWs">
+      <div class="ch"><h2>5. Live Workshop</h2><span class="avg" id="avgWs">—</span></div>
+      <div class="scale-bars" id="cWsSat"></div>
+      <div class="subh">5b. 日本のIT業務のイメージがつかめたか？</div>
+      <div class="bars" id="cWsImg"></div>
+    </div>
+
+    <div class="card" id="cardJp">
+      <div class="ch"><h2>6. Try Basic Japanese!</h2><span class="avg" id="avgJp">—</span></div>
+      <div class="scale-bars" id="cJpSat"></div>
+      <div class="subh">6b. 日本語学習への印象（Feeling）</div>
+      <div class="bars" id="cJpFeel"></div>
+    </div>
+
+    <div class="card full" id="cardSathya">
+      <div class="ch"><h2>7. TITH SATHYA ＆ CADT先輩への質問希望</h2><span class="avg" id="avgSathya">—</span></div>
+      <div class="grid" style="gap:20px">
+        <div>
+          <div class="subh" style="margin-top:0;padding-top:0;border:0">7a. TITH SATHYA の話の参考度</div>
+          <div class="scale-bars" id="cSathya"></div>
+        </div>
+        <div>
+          <div class="subh" style="margin-top:0;padding-top:0;border:0">7b. CADTの先輩に聞いてみたいこと（複数選択）</div>
+          <div class="bars" id="cAskSeniors"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART C -->
+  <div class="sec c3">Part C · 次回（Session 3）に向けて ＆ 自由記述</div>
+  <section class="grid">
+    <div class="card">
+      <div class="ch"><h2>8. Session 3 / 日本語体験レッスン参加意向</h2></div>
+      <div class="bars" id="cTrial"></div>
+    </div>
+    <div class="card" id="cardS3">
+      <div class="ch"><h2>9. Session 3 で体験したいこと（複数選択）</h2></div>
+      <div class="bars" id="cS3"></div>
+    </div>
+    <div class="card" id="cardTake">
+      <div class="ch"><h2>10. 印象に残ったこと・驚いたこと（自由記述）</h2><span class="avg" id="cntTake">0件</span></div>
+      <div class="ft-list" id="listTake"></div>
+    </div>
+    <div class="card" id="cardNextQ">
+      <div class="ch"><h2>11. 次回聞きたいこと・先輩への質問（自由記述）</h2><span class="avg" id="cntNextQ">0件</span></div>
+      <div class="ft-list" id="listNextQ"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const SUPA_URL = 'https://odpexredcsyjynbexstj.supabase.co';
+  const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kcGV4cmVkY3N5anluYmV4c3RqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MDU3NDIsImV4cCI6MjExMDM4MTc0Mn0.mkyk8E9ih7VL8CksmlBZMsSeEkfXYNggHeZ2U56V0cA';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const EMOJIS = { 1: '😕', 2: '🙂', 3: '😊', 4: '😃', 5: '🤩' };
+  const LABELS = {
+    year: [
+      ['1', 'Year 1', '#2F7BFF'], ['2', 'Year 2', '#0EA5B7'], ['3', 'Year 3', '#12B886'],
+      ['4', 'Year 4', '#7C5CFF'], ['other', 'Other', '#94A3B8']
+    ],
+    major: [
+      ['CS', 'Computer Science', '#2F7BFF'], ['Net', 'Network', '#0EA5B7'],
+      ['Sec', 'CyberSecurity', '#7C5CFF'], ['Other', 'Other', '#94A3B8']
+    ],
+    change: [
+      ['higher', 'Higher ↗（高まった）', '#12B886'],
+      ['same', 'About the same →（変わらない）', '#2F7BFF'],
+      ['lower', 'Lower ↘（下がった）', '#FF4D6D']
+    ],
+    liked: [
+      ['ai', 'IT Jobs & Skills in the AI Era', '#FF4D6D'],
+      ['exercise', 'Live Workshop', '#FF8E3C'],
+      ['japan', 'Try Basic Japanese!', '#2F7BFF'],
+      ['program', 'Japanese IT Pathway Guide', '#12B886'],
+      ['security', 'Hearing from TITH SATHYA (JITP student)', '#7C5CFF']
+    ],
+    ws_img: [
+      ['clear', 'Much clearer picture of Japanese IT work', '#12B886'],
+      ['somewhat', 'Somewhat — got a better idea', '#2F7BFF'],
+      ['unsure', 'Not sure yet', '#E9A400'],
+      ['hard', 'A bit hard to imagine', '#FF4D6D']
+    ],
+    jp_feel: [
+      ['easier', 'Much easier & more fun than expected!', '#12B886'],
+      ['try', 'Still challenging, but want to try', '#2F7BFF'],
+      ['confident', 'Already confident', '#7C5CFF'],
+      ['hard', 'Still feels difficult', '#FF4D6D']
+    ],
+    ask_seniors: [
+      ['jp_study', 'How to study Japanese effectively', '#2F7BFF'],
+      ['time_mgmt', 'How to manage time when busy', '#FF8E3C'],
+      ['jp_fun', 'What makes learning Japanese fun', '#12B886'],
+      ['it_lab', 'What IT classes & Internship lab are like', '#7C5CFF'],
+      ['jp_prep', 'How to prepare for working & living in Japan', '#FF4D6D']
+    ],
+    trial: [
+      ['yes', 'Yes!（参加したい）', '#12B886'],
+      ['maybe', 'Depends on content / schedule（内容・日程次第）', '#E9A400'],
+      ['no', 'Not now（今は見送る）', '#94A3B8']
+    ],
+    s3_want: [
+      ['jp_it_ws', 'Workshop about working at a Japanese IT company', '#FF4D6D'],
+      ['jp_trial', 'Live Japanese Trial Lesson (speaking practice)', '#2F7BFF'],
+      ['senior_qa', 'Q&A / Panel with CADT seniors & JITP students', '#7C5CFF'],
+      ['apply_info', 'How to apply, eligibility, fees & schedule', '#12B886'],
+      ['jp_career', 'Japanese IT culture, CV & interview tips', '#FF8E3C']
+    ]
+  };
+
+  // Session state
+  const qs = new URLSearchParams(location.search).get('s') || '';
+  let currentSession = /^[A-Za-z0-9_-]{1,40}$/.test(qs) ? qs : 'session2-v2';
+  if (currentSession === 'session2-v2' || currentSession === 'test') {
+    $('sessPreset').value = currentSession;
+  } else {
+    $('sessPreset').value = '__custom';
+    $('sessCustom').style.display = 'inline-block';
+    $('sessCustom').value = currentSession;
+  }
+
+  let hasV2Rpc = null; // null = unknown, true = v2 available, false = fallback to v1
+  let autoTimer = null;
+  let lastFetchMs = 0;
+
+  function calcAvg(map) {
+    if (!map) return null;
+    let sum = 0, cnt = 0;
+    for (let i = 1; i <= 5; i++) {
+      const c = Number(map[String(i)] || 0);
+      sum += i * c; cnt += c;
+    }
+    return cnt ? (sum / cnt) : null;
+  }
+
+  function renderBars(elId, spec, dataMap, denom, isMulti) {
+    const el = $(elId);
+    if (!dataMap) {
+      el.innerHTML = '<div class="empty">データ未取得（v2 RPC または CSV 読込で表示）</div>';
+      return;
+    }
+    const total = denom || Object.values(dataMap).reduce((a, b) => a + Number(b || 0), 0);
+    if (!total) {
+      el.innerHTML = '<div class="empty">まだ回答がありません</div>';
+      return;
+    }
+    el.innerHTML = spec.map(([key, label, color]) => {
+      const c = Number(dataMap[key] || 0);
+      const pct = total ? Math.round((c / total) * 100) : 0;
+      const w = isMulti ? Math.min(100, pct) : pct;
+      return `<div class="brow">
+        <div class="blbl">${esc(label)}</div>
+        <div class="btrack"><div class="bfill" style="width:${w}%;--c:${color}"></div></div>
+        <div class="bval">${c}<small>(${pct}%)</small></div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderScale(elId, dataMap, color) {
+    const el = $(elId);
+    if (!dataMap) {
+      el.innerHTML = '<div class="empty" style="grid-column:1/-1">データ未取得（v2 RPC または CSV 読込で表示）</div>';
+      return;
+    }
+    const vals = [1, 2, 3, 4, 5].map(i => Number(dataMap[String(i)] || 0));
+    const maxV = Math.max(1, ...vals);
+    el.innerHTML = [1, 2, 3, 4, 5].map((i, idx) => {
+      const c = vals[idx];
+      const h = c ? Math.max(8, Math.round((c / maxV) * 100)) : 0;
+      return `<div class="scol">
+        <div class="scnt">${c}</div>
+        <div class="sbar-wrap"><div class="sbar" style="height:${h}%;--c:${color}"></div></div>
+        <div class="slbl"><span>${EMOJIS[i]}</span>${i}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderFreeText(elId, cntId, items, locked) {
+    const el = $(elId);
+    if (locked) {
+      $(cntId).textContent = '—';
+      el.innerHTML = '<div class="empty">v2 RPC または CSV 読込で自由記述を表示</div>';
+      return;
+    }
+    const arr = (items || []).filter(Boolean);
+    $(cntId).textContent = `${arr.length}件`;
+    if (!arr.length) {
+      el.innerHTML = '<div class="empty">まだ自由記述の回答はありません</div>';
+      return;
+    }
+    el.innerHTML = arr.map(t => `<div class="ft-item">${esc(t)}</div>`).join('');
+  }
+
+  function renderAll(d, mode) {
+    const n = Number(d.n || 0);
+    const isFull = mode === 'v2' || mode === 'csv';
+    $('v1Notice').style.display = mode === 'v1' ? 'block' : 'none';
+    ['cardWs', 'cardJp', 'cardSathya', 'cardS3', 'cardTake', 'cardNextQ'].forEach(id => {
+      $(id).classList.toggle('locked', !isFull);
+    });
+
+    // KPIs
+    $('kN').textContent = n;
+    $('kSession').textContent = mode === 'csv' ? `CSV (${currentSession})` : `session: ${currentSession}`;
+
+    const uAvg = calcAvg(d.useful);
+    $('kUseful').textContent = uAvg !== null ? uAvg.toFixed(2) : '—';
+    $('avgUseful').textContent = uAvg !== null ? `平均 ${uAvg.toFixed(2)} / 5` : '—';
+
+    const iAvg = calcAvg(d.interest);
+    $('kInt').textContent = iAvg !== null ? iAvg.toFixed(2) : '—';
+    $('avgInt').textContent = iAvg !== null ? `平均 ${iAvg.toFixed(2)} / 5` : '';
+    const chHigh = Number(d.change?.higher || 0);
+    const chTot = d.change ? Object.values(d.change).reduce((a, b) => a + Number(b || 0), 0) : 0;
+    $('kIntSub').textContent = chTot ? `Higher ↗ ${Math.round((chHigh / chTot) * 100)}% (${chHigh}/${chTot})` : '前回比 Higher の割合';
+
+    const tYes = Number(d.trial?.yes || 0);
+    const tMaybe = Number(d.trial?.maybe || 0);
+    $('kTrial').textContent = n ? `${Math.round(((tYes + tMaybe) / n) * 100)}%` : '—';
+    $('kTrialSub').textContent = n ? `Yes ${tYes} · Depends ${tMaybe}` : 'Yes + Depends';
+
+    const wsA = calcAvg(d.ws_sat), jpA = calcAvg(d.jp_sat), saA = calcAvg(d.sathya);
+    if (isFull && (wsA !== null || jpA !== null || saA !== null)) {
+      const f = v => v !== null ? v.toFixed(1) : '—';
+      $('kAct').textContent = `${f(wsA)} / ${f(jpA)} / ${f(saA)}`;
+      $('kActSub').textContent = 'WS / 日本語 / Sathya';
+    } else {
+      $('kAct').textContent = '—';
+      $('kActSub').textContent = isFull ? '回答待ち' : 'v2 RPC / CSVで表示';
+    }
+
+    // Part A
+    renderBars('cYear', LABELS.year, d.year || {}, n, false);
+    renderBars('cMajor', LABELS.major, isFull ? (d.major || {}) : null, 0, false);
+    renderScale('cUseful', d.useful || {}, '#FF4D6D');
+    renderScale('cInterest', d.interest || {}, '#2F7BFF');
+    renderBars('cChange', LABELS.change, d.change || {}, chTot || n, false);
+
+    // Part B
+    renderBars('cLiked', LABELS.liked, d.liked || {}, n, true);
+    $('avgWs').textContent = wsA !== null ? `平均 ${wsA.toFixed(2)} / 5` : '—';
+    renderScale('cWsSat', isFull ? (d.ws_sat || {}) : null, '#FF8E3C');
+    renderBars('cWsImg', LABELS.ws_img, isFull ? (d.ws_img || {}) : null, 0, false);
+
+    $('avgJp').textContent = jpA !== null ? `平均 ${jpA.toFixed(2)} / 5` : '—';
+    renderScale('cJpSat', isFull ? (d.jp_sat || {}) : null, '#2F7BFF');
+    renderBars('cJpFeel', LABELS.jp_feel, isFull ? (d.jp_feel || {}) : null, 0, false);
+
+    $('avgSathya').textContent = saA !== null ? `平均 ${saA.toFixed(2)} / 5` : '—';
+    renderScale('cSathya', isFull ? (d.sathya || {}) : null, '#7C5CFF');
+    renderBars('cAskSeniors', LABELS.ask_seniors, isFull ? (d.ask_seniors || {}) : null, n, true);
+
+    // Part C
+    renderBars('cTrial', LABELS.trial, d.trial || {}, n, false);
+    renderBars('cS3', LABELS.s3_want, isFull ? (d.s3_want || {}) : null, n, true);
+
+    renderFreeText('listTake', 'cntTake', d.takeaways, !isFull);
+    const mergedNext = [
+      ...(d.senior_others || []).map(x => `[先輩へ] ${x}`),
+      ...(d.next_qs || [])
+    ];
+    renderFreeText('listNextQ', 'cntNextQ', mergedNext, !isFull);
+  }
+
+  function setStatus(cls, text) {
+    const p = $('modePill');
+    p.className = 'pill ' + cls;
+    $('modeText').textContent = text;
+  }
+
+  async function callRpc(name, session) {
+    const r = await fetch(`${SUPA_URL}/rest/v1/rpc/${name}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPA_ANON,
+        'Authorization': 'Bearer ' + SUPA_ANON
+      },
+      body: JSON.stringify({ p_session: session })
+    });
+    if (!r.ok) {
+      const err = new Error('HTTP ' + r.status);
+      err.status = r.status;
+      throw err;
+    }
+    return r.json();
+  }
+
+  async function refresh(manual) {
+    const now = Date.now();
+    if (manual && now - lastFetchMs < 2500) return; // gentle 2.5s cooldown
+    lastFetchMs = now;
+    $('btnRefresh').disabled = true;
+    try {
+      let data, mode;
+      if (hasV2Rpc !== false) {
+        try {
+          data = await callRpc('survey_summary_v2', currentSession);
+          hasV2Rpc = true;
+          mode = 'v2';
+        } catch (e) {
+          if (e.status === 404) {
+            hasV2Rpc = false;
+            data = await callRpc('survey_summary', currentSession);
+            mode = 'v1';
+          } else {
+            throw e;
+          }
+        }
+      } else {
+        data = await callRpc('survey_summary', currentSession);
+        mode = 'v1';
+      }
+      renderAll(data || { n: 0 }, mode);
+      setStatus(mode === 'v2' ? '' : 'v1', mode === 'v2' ? 'Live · Full (survey_summary_v2)' : 'Live · Basic (survey_summary)');
+      const d = new Date();
+      $('lastUpdated').textContent = `最終更新: ${d.toLocaleTimeString('ja-JP')}`;
+    } catch (err) {
+      setStatus('err', '接続エラー: ' + (err.message || err));
+    } finally {
+      setTimeout(() => { $('btnRefresh').disabled = false; }, 1200);
+    }
+  }
+
+  // Auto-refresh with visibility pause (zero wasted Supabase calls when tab is hidden)
+  function resetAutoTimer() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    const sec = Number($('autoInt').value || 0);
+    if (sec > 0) {
+      autoTimer = setInterval(() => {
+        if (!document.hidden) refresh(false);
+      }, sec * 1000);
+    }
+  }
+  $('autoInt').addEventListener('change', resetAutoTimer);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Number($('autoInt').value || 0) > 0 && Date.now() - lastFetchMs > 25000) {
+      refresh(false);
+    }
+  });
+
+  // Session switcher
+  $('sessPreset').addEventListener('change', () => {
+    const v = $('sessPreset').value;
+    if (v === '__custom') {
+      $('sessCustom').style.display = 'inline-block';
+      $('sessCustom').focus();
+    } else {
+      $('sessCustom').style.display = 'none';
+      currentSession = v;
+      refresh(false);
+    }
+  });
+  $('sessCustom').addEventListener('change', () => {
+    const v = $('sessCustom').value.trim();
+    if (/^[A-Za-z0-9_-]{1,40}$/.test(v)) {
+      currentSession = v;
+      refresh(false);
+    }
+  });
+  $('btnRefresh').addEventListener('click', () => refresh(true));
+
+  // Local CSV parser (RFC 4180 compliant) for zero-DB-load full analytics from Supabase CSV export
+  function parseCsv(text) {
+    const rows = [];
+    let row = [], field = '', inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQ) {
+        if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (ch === '"') inQ = false;
+        else field += ch;
+      } else {
+        if (ch === '"') inQ = true;
+        else if (ch === ',') { row.push(field); field = ''; }
+        else if (ch === '\r') {}
+        else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+        else field += ch;
+      }
+    }
+    if (field.length || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(r => r.length > 1 || (r.length === 1 && r[0].trim() !== ''));
+  }
+
+  function parsePgArray(s) {
+    if (!s) return [];
+    const t = s.trim();
+    if (t.startsWith('[')) { try { return JSON.parse(t); } catch {} }
+    if (t.startsWith('{') && t.endsWith('}')) {
+      return t.slice(1, -1).split(',').map(x => x.replace(/^"|"$/g, '').trim()).filter(Boolean);
+    }
+    return t.split(',').map(x => x.trim()).filter(Boolean);
+  }
+
+  function inc(map, k) { if (k) map[k] = (map[k] || 0) + 1; }
+
+  function loadCsvFile(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const rows = parseCsv(String(reader.result || ''));
+      if (rows.length < 2) { alert('CSVにデータ行が見つかりませんでした。'); return; }
+      const hdr = rows[0].map(h => h.trim());
+      const idx = name => hdr.indexOf(name);
+      const dataRows = rows.slice(1).map(r => {
+        const obj = {};
+        hdr.forEach((h, i) => obj[h] = r[i] ?? '');
+        return obj;
+      });
+      // Filter by currentSession if session column exists and matches at least 1 row
+      const hasSess = idx('session') >= 0;
+      const filtered = hasSess && dataRows.some(r => r.session === currentSession)
+        ? dataRows.filter(r => r.session === currentSession)
+        : dataRows;
+
+      const agg = {
+        n: filtered.length,
+        year: {}, major: {}, useful: {}, interest: {}, change: {}, liked: {},
+        ws_sat: {}, ws_img: {}, jp_sat: {}, jp_feel: {}, sathya: {},
+        ask_seniors: {}, trial: {}, s3_want: {},
+        takeaways: [], senior_others: [], next_qs: []
+      };
+
+      filtered.forEach(r => {
+        inc(agg.year, r.year);
+        inc(agg.useful, r.useful);
+        inc(agg.interest, r.interest);
+        inc(agg.change, r.change);
+        inc(agg.trial, r.trial);
+        parsePgArray(r.liked).forEach(k => inc(agg.liked, k));
+
+        const cm = r.comment || '';
+        const mMaj = cm.match(/\[Major:([^|\]]+)/);
+        if (mMaj && mMaj[1].trim() !== '-') inc(agg.major, mMaj[1].trim());
+        const mWs = cm.match(/WS:([1-5])\/5\(([^)]+)\)/);
+        if (mWs) { inc(agg.ws_sat, mWs[1]); inc(agg.ws_img, mWs[2]); }
+        const mJp = cm.match(/JP:([1-5])\/5\(([^)]+)\)/);
+        if (mJp) { inc(agg.jp_sat, mJp[1]); inc(agg.jp_feel, mJp[2]); }
+        const mSa = cm.match(/Sathya:([1-5])\/5/);
+        if (mSa) inc(agg.sathya, mSa[1]);
+        const take = cm.replace(/^\[Major:[^\]]*\]\s*/, '').trim();
+        if (take) agg.takeaways.push(take);
+
+        const nt = r.next_topic || '';
+        const mS3 = nt.match(/\[S3:([^\]]+)\]/);
+        if (mS3) mS3[1].split(',').forEach(k => inc(agg.s3_want, k.trim()));
+        const mSen = nt.match(/\[AskSenior:([^\]]+)\]/);
+        if (mSen) mSen[1].split(',').forEach(k => inc(agg.ask_seniors, k.trim()));
+        const mSq = nt.match(/SeniorQ:([^|]+)/);
+        if (mSq && mSq[1].trim()) agg.senior_others.push(mSq[1].trim());
+        const nq = nt
+          .replace(/\[S3:[^\]]*\]\s*\|?\s*/, '')
+          .replace(/\[AskSenior:[^\]]*\]\s*\|?\s*/, '')
+          .replace(/SeniorQ:[^|]*\|?\s*/, '')
+          .trim();
+        if (nq) agg.next_qs.push(nq);
+      });
+
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; $('autoInt').value = '0'; }
+      renderAll(agg, 'csv');
+      setStatus('csv', `CSV Local (${file.name})`);
+      $('lastUpdated').textContent = `${filtered.length}件を読み込みました（Supabase負荷ゼロ）`;
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  $('btnCsv').addEventListener('click', () => $('csvInput').click());
+  $('csvInput').addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) loadCsvFile(e.target.files[0]);
+    e.target.value = '';
+  });
+  window.addEventListener('dragover', e => { e.preventDefault(); $('dropHint').classList.add('on'); });
+  window.addEventListener('dragleave', e => { if (e.target === $('dropHint')) $('dropHint').classList.remove('on'); });
+  window.addEventListener('drop', e => {
+    e.preventDefault(); $('dropHint').classList.remove('on');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) loadCsvFile(e.dataTransfer.files[0]);
+  });
+
+  // Initial single lightweight load
+  refresh(false);
+})();
+</script>
+</body>
+</html>
