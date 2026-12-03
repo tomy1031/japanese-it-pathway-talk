@@ -147,6 +147,9 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
 .cg-item.hi{border-color:color-mix(in srgb,var(--c,var(--coral)) 45%,#fff);background:color-mix(in srgb,var(--c,var(--coral)) 4%,#fff)}
 .cg-cnt{flex:none;font-size:11.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:#EEF2F8;color:#475569}
 .cg-tag{flex:none;font-size:11px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--coral);color:#fff}
+.ja-tr{display:block;margin-top:4px;font-size:12px;line-height:1.48;font-weight:700;color:#4B5E82}
+body.hide-ja .ja-tr{display:none}
+.btn.ja-on{background:#EEFCF6;border-color:#9BE5C8;color:#0A875E}
 .noise-box{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:12.5px;color:var(--muted)}
 .noise-box summary{cursor:pointer;font-weight:800;user-select:none}
 .noise-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -184,6 +187,7 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
           <option value="60">60秒</option>
         </select>
       </label>
+      <button type="button" class="btn ja-on" id="btnJa" aria-pressed="true" title="英語回答の日本語訳を表示/非表示">🌐 日本語訳: ON</button>
       <button type="button" class="btn pri" id="btnRefresh">↻ 更新</button>
       <button type="button" class="btn csv" id="btnCsv" title="SupabaseからエクスポートしたCSVを読み込んで全項目＋自由記述を表示">📄 CSV読込</button>
       <input type="file" id="csvInput" accept=".csv,text/csv" style="display:none">
@@ -393,6 +397,185 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
   const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kcGV4cmVkY3N5anluYmV4c3RqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MDU3NDIsImV4cCI6MjExMDM4MTc0Mn0.mkyk8E9ih7VL8CksmlBZMsSeEkfXYNggHeZ2U56V0cA';
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const URL_QS = new URLSearchParams(location.search);
+  const IS_EN = (URL_QS.get('lang') || '').toLowerCase() === 'en';
+  const T = (ja, en) => IS_EN ? en : ja;
+
+  // Japanese translation toggle (default ON in Japanese mode, OFF in ?lang=en mode)
+  let showJa = !IS_EN;
+  const syncJaBtn = () => {
+    document.body.classList.toggle('hide-ja', !showJa);
+    const b = $('btnJa');
+    if (!b) return;
+    b.classList.toggle('ja-on', showJa);
+    b.setAttribute('aria-pressed', String(showJa));
+    b.textContent = IS_EN ? (showJa ? '🌐 JP Trans: ON' : '🌐 JP Trans: OFF') : (showJa ? '🌐 日本語訳: ON' : '🌐 日本語訳: OFF');
+  };
+  $('btnJa').addEventListener('click', () => { showJa = !showJa; syncJaBtn(); });
+  syncJaBtn();
+
+  // Apply full English UI when ?lang=en is passed
+  if (IS_EN) {
+    document.documentElement.lang = 'en';
+    const setText = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+    const mapText = [
+      ['#sessPreset option[value="cadt2"]', 'cadt2 (Live)'],
+      ['#sessPreset option[value="test"]', 'test (Practice)'],
+      ['#sessPreset option[value="__custom"]', 'Custom…'],
+      ['#autoInt option[value="0"]', 'OFF (Low load)'],
+      ['#autoInt option[value="30"]', '30s'],
+      ['#autoInt option[value="60"]', '60s'],
+      ['#btnRefresh', '↻ Refresh'],
+      ['#btnCsv', '📄 Load CSV'],
+      ['#loadTip', 'Auto-refresh pauses when tab is hidden (1 lightweight RPC per refresh)'],
+      ['#panelSummary .kpis .kpi:nth-child(1) .kl', 'Responses'],
+      ['#panelSummary .kpis .kpi:nth-child(2) .kl', 'Q2 Overall Usefulness'],
+      ['#panelSummary .kpis .kpi:nth-child(2) .ks', 'Out of 5'],
+      ['#panelSummary .kpis .kpi:nth-child(3) .kl', 'Q3 Interest in Japan'],
+      ['#panelSummary .kpis .kpi:nth-child(4) .kl', 'Q8 Session 3 / Trial'],
+      ['#panelSummary .kpis .kpi:nth-child(5) .kl', 'Q5 / Q6 / Q7 Avg'],
+      ['#panelSummary .kpis .kpi:nth-child(5) .ks', 'Workshop / JP / Sathya'],
+      ['#likedNote', '% of respondents']
+    ];
+    mapText.forEach(([sel, txt]) => setText(sel, txt));
+    const sumSecs = document.querySelectorAll('#panelSummary > .sec');
+    ['Part A · Profile & Interest Shift', 'Part B · Today’s Activities', 'Part C · Session 3 & Free Text']
+      .forEach((t, i) => { if (sumSecs[i]) sumSecs[i].textContent = t; });
+    const anaSecs = document.querySelectorAll('#panelAnalysis > .sec');
+    [
+      'Executive Insights · Auto-Generated Summary',
+      'Activity Impact · New Initiatives Comparison',
+      'Questions for TITH SATHYA & CADT Seniors (Q7b)',
+      'Other Questions & Topics for Session 3 (Q11)',
+      'Valid Takeaways & Impressions (Q10)'
+    ].forEach((t, i) => { if (anaSecs[i]) anaSecs[i].textContent = t; });
+    const ctrlSpans = document.querySelectorAll('.topbar .ctrl > span');
+    if (ctrlSpans[1]) ctrlSpans[1].textContent = 'Auto';
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    if (tabBtns[0]) tabBtns[0].innerHTML = '📊 Summary <span class="tbadge" id="tbSum">—</span>';
+    if (tabBtns[1]) tabBtns[1].innerHTML = '🔍 Analysis &amp; Categorized Voices <span class="tbadge" id="tbAna">—</span>';
+    const sumH2 = document.querySelectorAll('#panelSummary .ch h2');
+    const enSumH2 = [
+      '1. Year & Major', '2. Overall Usefulness (Q2)',
+      '4. Most Interesting / Useful Parts (Multi-select)',
+      '5. Live Workshop', '6. Try Basic Japanese!',
+      '7. TITH SATHYA & CADT Seniors',
+      '8. Session 3 / Japanese Trial Interest', '9. What to Experience in Session 3 (Multi-select)',
+      '10. Biggest Takeaway / Surprise (Free Text)', '11. Questions / Topics for Session 3 (Free Text)'
+    ];
+    sumH2.forEach((h, i) => { if (enSumH2[i]) h.textContent = enSumH2[i]; });
+    const subhs = document.querySelectorAll('#panelSummary .subh');
+    const enSubh = [
+      'Major (Optional)',
+      '3. Interest in Working in Japan (Q3) ',
+      'Change in Interest vs. Session 1',
+      '5b. Helped imagine Japanese IT work?',
+      '6b. Feeling about learning Japanese',
+      '7a. How helpful was hearing from TITH SATHYA?',
+      '7b. What else to ask CADT seniors (Multi-select)'
+    ];
+    subhs.forEach((el, i) => {
+      if (i === 1) el.innerHTML = '3. Interest in Working in Japan (Q3) <span id="avgInt" style="float:right;color:var(--sky)"></span>';
+      else if (enSubh[i]) el.textContent = enSubh[i];
+    });
+    const ths = document.querySelectorAll('#actTbl thead th');
+    ['Activity', 'Avg Score', 'Top-2 Box (4–5)', 'Q4 Highlighted %', 'Impact Insight'].forEach((t, i) => { if (ths[i]) ths[i].textContent = t; });
+    const anaH2 = document.querySelectorAll('#panelAnalysis .ch h2');
+    if (anaH2[0]) anaH2[0].textContent = '🎓 Questions for TITH SATHYA & CADT Seniors (Q7b Ranked + Free Text)';
+    if (anaH2[1]) anaH2[1].textContent = '❓ Valid Questions & Topics for Session 3 (Noise Filtered)';
+    if (anaH2[2]) anaH2[2].textContent = '💡 Valid Takeaways & Reflections (Noise Filtered)';
+    const anaSub = document.querySelector('#panelAnalysis .subh');
+    if (anaSub) anaSub.textContent = 'Additional Free-Text Questions for Seniors (Noise Filtered & Categorized)';
+  }
+
+  // Natural Japanese translations for English free-text answers (zero API cost, instant ON/OFF)
+  const normKey = s => String(s || '')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/[’‘]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+    .replace(/[.!?。！？\s]+$/g, '');
+
+  const JA_MAP = {
+    // Q11 Questions
+    'how to apply or get in to the program': 'プログラムへの応募・参加方法は？',
+    'can you apply for the program even after year 4': '4年生を卒業した後でもこのプログラムに応募できますか？',
+    'how to join this program': 'このプログラムへの参加方法',
+    '1. since the program is free now and i will pay it back once i work in japan, how many years does it take to finish repaying the program? 2. if i do not pass jlpt n3 or the job interview and cannot go to japan, do i still have to pay for the 2 years of japanese and it training? 3. what is the daily study schedule, and': '①今は無料で日本で働いてから返済する仕組みですが、完済に何年かかりますか？ ②JLPT N3や面接に合格できず日本に行けなかった場合、2年間の日本語・IT研修費は支払う必要がありますか？ ③日々の学習スケジュールは？',
+    'it career in japan': '日本でのITキャリアについて',
+    'daily life, interview and program detail': '日本での日常生活、面接、プログラム詳細',
+    'still wanna know how can i apply and go to study and work at japan': '応募して日本で学び・働くための方法を詳しく知りたい',
+    'can we work during study in university': '大学在学中にアルバイト／仕事をすることはできますか？',
+    'interviews': '面接について',
+    'interview': '面接について',
+    'the schedule': 'スケジュールについて',
+    'daily life, job opportunities, and accommodations': '日常生活、仕事の機会、住まい（寮・住居）について',
+    'how to ready for internship': 'インターンシップに向けてどう準備すればよいか',
+    'about the living cost and expenses': '日本での生活費や諸費用について',
+    'interview and daily life': '面接と日常生活について',
+    'how to design a users friendly app with real time queue updates and notifications to reduce waiting times': '待ち時間を減らすため、リアルタイムの順番更新や通知を備えた使いやすいアプリをどう設計するか？',
+    'more about that program': 'プログラムについてもっと詳しく知りたい',
+    'interview in japan': '日本での面接について',
+    'more about the interview': '面接についてもっと詳しく',
+    'i think it anout the interview': '面接について聞きたいです',
+    "i don't know maybe how to not give up on it? because sometimes dream disapper for no reason": '途中で諦めずに続ける方法は？（時々、理由もなく夢が消えそうになることがあるので）',
+    'program detail': 'プログラムの詳細',
+    'program details': 'プログラムの詳細',
+    'daily life': '日本での日常生活',
+    'how to enroll for this program and how does it work': 'このプログラムへの登録方法と仕組み',
+    'how to get this opportunity to japan': '日本へ行くチャンスをどう掴むか',
+    'ai question': 'AIに関する質問',
+    'how to join': '参加方法',
+    'daily life in japan': '日本での日常生活',
+    'how to interview to get a shop': '面接の受け方・合格のコツ（就職面接）',
+    'more detail about it career in ai era': 'AI時代のITキャリアについてもっと詳しく',
+    'interview, income and tax': '面接、収入（給与）、税金について',
+    // Q10 Takeaways
+    'the workshop, the use of ai in the presentation, i learn something new': 'ワークショップやプレゼンでのAI活用から新しいことを学べた',
+    'know how to ask client what they want': 'クライアントが本当に求めていることをどう質問するか分かった',
+    'the slide is so good. i want to which ai you use for this slide': 'スライドがとても良かった！どのAIで作ったのか知りたい',
+    'gain more experience about ai field in japan': '日本のAI分野についてより多くの知見を得られた',
+    'i can learn how to speak japanese': '日本語を話せるようになれると感じた',
+    'the most surprising me is worker in japan': '一番驚いたのは日本での働き方・労働環境',
+    'how can i apply for this program': 'このプログラムにどう応募できるか気になった',
+    'learning japanese': '日本語学習について',
+    'ask before build an app or else. 5h1w': 'アプリを作る前にまず聞くことが大事（5W1H）',
+    'living in japan': '日本での生活について',
+    'work with ai': 'AIと一緒に働くこと',
+    'learning japanese word': '日本語の単語を学べたこと',
+    'clearly picture about guide line in job': '仕事に向けた道筋・ガイドラインが明確にイメージできた',
+    'imagine aeon4': 'AEONA Mall 4 のケースを想像できたこと',
+    'japanese speaking': '日本語を話す体験',
+    'learnings japanese effectively': '効率的な日本語の学び方',
+    'i have opportunity': '自分にもチャンスがあると感じられた',
+    '2025 ai vs 2026 ai': '2025年のAIと2026年のAIの進化の違い',
+    'about live workshop ( aeon 4 )': 'ライブワークショップ（AEONA Mall 4）の内容',
+    'learning basic japan languages and listening to all the tips that they have shared': '基本的な日本語を学べたことと、共有してくれたアドバイス全部',
+    'that everything is possible': '何でも可能だと思えたこと',
+    'know more knowledge': '多くの新しい知識を得られた',
+    'language that they mostly used and gain big salary': 'よく使われる言語（日本語）と高い給与を得られること',
+    'about ai era and practicing japenese': 'AI時代の話と日本語の実践',
+    'learning basic japanese': '基礎的な日本語を学んだこと',
+    'how can i enroll for this program': 'このプログラムへの登録方法',
+    'i got more knowledge about work in japan': '日本で働くことについてより深い知識を得られた',
+    'alot of things have opened my eyes': '多くのことに目を開かされた（新しい発見が多かった）',
+    "i'm fell happy": 'とても嬉しく感じた',
+    "i'm surprised about the workshop because it's so fun": 'ワークショップがとても楽しくて驚いた',
+    'want to internship at japan': '日本でインターンシップをしたいと思った',
+    'japanese language': '日本語について',
+    'ai usage': 'AIの活用法',
+    'how we work in ai era': 'AI時代における私たちの働き方',
+    "it's sound interesting": 'とても面白そうに感じた',
+    'the sharing of our senior': '先輩（サティアさん）の体験談の共有',
+    'japanese it pathway guide': 'Japanese IT Pathway のプログラム案内',
+    'japanese practicing': '日本語の練習体験'
+  };
+
+  function jaHtml(text) {
+    const ja = JA_MAP[normKey(text)];
+    return ja ? `<span class="ja-tr">🇯🇵 ${esc(ja)}</span>` : '';
+  }
 
   const EMOJIS = { 1: '😕', 2: '🙂', 3: '😊', 4: '😃', 5: '🤩' };
   const LABELS = {
@@ -405,9 +588,9 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       ['Sec', 'CyberSecurity', '#7C5CFF'], ['Other', 'Other', '#94A3B8']
     ],
     change: [
-      ['higher', 'Higher ↗（高まった）', '#12B886'],
-      ['same', 'About the same →（変わらない）', '#2F7BFF'],
-      ['lower', 'Lower ↘（下がった）', '#FF4D6D']
+      ['higher', T('Higher ↗（高まった）', 'Higher ↗'), '#12B886'],
+      ['same', T('About the same →（変わらない）', 'About the same →'), '#2F7BFF'],
+      ['lower', T('Lower ↘（下がった）', 'Lower ↘'), '#FF4D6D']
     ],
     liked: [
       ['ai', 'IT Jobs & Skills in the AI Era', '#FF4D6D'],
@@ -436,9 +619,9 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       ['jp_prep', 'How to prepare for working & living in Japan', '#FF4D6D']
     ],
     trial: [
-      ['yes', 'Yes!（参加したい）', '#12B886'],
-      ['maybe', 'Depends on content / schedule（内容・日程次第）', '#E9A400'],
-      ['no', 'Not now（今は見送る）', '#94A3B8']
+      ['yes', T('Yes!（参加したい）', 'Yes!'), '#12B886'],
+      ['maybe', T('Depends on content / schedule（内容・日程次第）', 'Depends on content / schedule'), '#E9A400'],
+      ['no', T('Not now（今は見送る）', 'Not now'), '#94A3B8']
     ],
     s3_want: [
       ['jp_it_ws', 'Workshop about working at a Japanese IT company', '#FF4D6D'],
@@ -450,7 +633,7 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
   };
 
   // Session state
-  const qs = new URLSearchParams(location.search).get('s') || '';
+  const qs = URL_QS.get('s') || '';
   let currentSession = /^[A-Za-z0-9_-]{1,40}$/.test(qs) ? qs : 'cadt2';
   if (currentSession === 'cadt2' || currentSession === 'session2-v2' || currentSession === 'test') {
     $('sessPreset').value = currentSession;
@@ -477,12 +660,12 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
   function renderBars(elId, spec, dataMap, denom, isMulti) {
     const el = $(elId);
     if (!dataMap) {
-      el.innerHTML = '<div class="empty">データ未取得（v2 RPC または CSV 読込で表示）</div>';
+      el.innerHTML = `<div class="empty">${T('データ未取得（v2 RPC または CSV 読込で表示）', 'Not loaded (requires v2 RPC or CSV import)')}</div>`;
       return;
     }
     const total = denom || Object.values(dataMap).reduce((a, b) => a + Number(b || 0), 0);
     if (!total) {
-      el.innerHTML = '<div class="empty">まだ回答がありません</div>';
+      el.innerHTML = `<div class="empty">${T('まだ回答がありません', 'No responses yet')}</div>`;
       return;
     }
     el.innerHTML = spec.map(([key, label, color]) => {
@@ -500,7 +683,7 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
   function renderScale(elId, dataMap, color) {
     const el = $(elId);
     if (!dataMap) {
-      el.innerHTML = '<div class="empty" style="grid-column:1/-1">データ未取得（v2 RPC または CSV 読込で表示）</div>';
+      el.innerHTML = `<div class="empty" style="grid-column:1/-1">${T('データ未取得（v2 RPC または CSV 読込で表示）', 'Not loaded (requires v2 RPC or CSV import)')}</div>`;
       return;
     }
     const vals = [1, 2, 3, 4, 5].map(i => Number(dataMap[String(i)] || 0));
@@ -520,16 +703,16 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
     const el = $(elId);
     if (locked) {
       $(cntId).textContent = '—';
-      el.innerHTML = '<div class="empty">v2 RPC または CSV 読込で自由記述を表示</div>';
+      el.innerHTML = `<div class="empty">${T('v2 RPC または CSV 読込で自由記述を表示', 'Requires v2 RPC or CSV import')}</div>`;
       return;
     }
     const arr = (items || []).filter(Boolean);
-    $(cntId).textContent = `${arr.length}件`;
+    $(cntId).textContent = T(`${arr.length}件`, `${arr.length}`);
     if (!arr.length) {
-      el.innerHTML = '<div class="empty">まだ自由記述の回答はありません</div>';
+      el.innerHTML = `<div class="empty">${T('まだ自由記述の回答はありません', 'No free-text responses yet')}</div>`;
       return;
     }
-    el.innerHTML = arr.map(t => `<div class="ft-item">${esc(t)}</div>`).join('');
+    el.innerHTML = arr.map(t => `<div class="ft-item">${esc(t)}${jaHtml(t)}</div>`).join('');
   }
 
   function renderAll(d, mode) {
@@ -546,14 +729,14 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
 
     const uAvg = calcAvg(d.useful);
     $('kUseful').textContent = uAvg !== null ? uAvg.toFixed(2) : '—';
-    $('avgUseful').textContent = uAvg !== null ? `平均 ${uAvg.toFixed(2)} / 5` : '—';
+    $('avgUseful').textContent = uAvg !== null ? T(`平均 ${uAvg.toFixed(2)} / 5`, `Avg ${uAvg.toFixed(2)} / 5`) : '—';
 
     const iAvg = calcAvg(d.interest);
     $('kInt').textContent = iAvg !== null ? iAvg.toFixed(2) : '—';
-    $('avgInt').textContent = iAvg !== null ? `平均 ${iAvg.toFixed(2)} / 5` : '';
+    $('avgInt').textContent = iAvg !== null ? T(`平均 ${iAvg.toFixed(2)} / 5`, `Avg ${iAvg.toFixed(2)} / 5`) : '';
     const chHigh = Number(d.change?.higher || 0);
     const chTot = d.change ? Object.values(d.change).reduce((a, b) => a + Number(b || 0), 0) : 0;
-    $('kIntSub').textContent = chTot ? `Higher ↗ ${Math.round((chHigh / chTot) * 100)}% (${chHigh}/${chTot})` : '前回比 Higher の割合';
+    $('kIntSub').textContent = chTot ? `Higher ↗ ${Math.round((chHigh / chTot) * 100)}% (${chHigh}/${chTot})` : T('前回比 Higher の割合', '% Higher vs. Session 1');
 
     const tYes = Number(d.trial?.yes || 0);
     const tMaybe = Number(d.trial?.maybe || 0);
@@ -564,10 +747,10 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
     if (isFull && (wsA !== null || jpA !== null || saA !== null)) {
       const f = v => v !== null ? v.toFixed(1) : '—';
       $('kAct').textContent = `${f(wsA)} / ${f(jpA)} / ${f(saA)}`;
-      $('kActSub').textContent = 'WS / 日本語 / Sathya';
+      $('kActSub').textContent = T('WS / 日本語 / Sathya', 'Workshop / JP / Sathya');
     } else {
       $('kAct').textContent = '—';
-      $('kActSub').textContent = isFull ? '回答待ち' : 'v2 RPC / CSVで表示';
+      $('kActSub').textContent = isFull ? T('回答待ち', 'Waiting') : T('v2 RPC / CSVで表示', 'v2 RPC / CSV');
     }
 
     // Part A
@@ -580,15 +763,15 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
 
     // Part B
     renderBars('cLiked', LABELS.liked, d.liked || {}, n, true);
-    $('avgWs').textContent = wsA !== null ? `平均 ${wsA.toFixed(2)} / 5` : '—';
+    $('avgWs').textContent = wsA !== null ? T(`平均 ${wsA.toFixed(2)} / 5`, `Avg ${wsA.toFixed(2)} / 5`) : '—';
     renderScale('cWsSat', isFull ? (d.ws_sat || {}) : null, '#FF8E3C');
     renderBars('cWsImg', LABELS.ws_img, isFull ? (d.ws_img || {}) : null, 0, false);
 
-    $('avgJp').textContent = jpA !== null ? `平均 ${jpA.toFixed(2)} / 5` : '—';
+    $('avgJp').textContent = jpA !== null ? T(`平均 ${jpA.toFixed(2)} / 5`, `Avg ${jpA.toFixed(2)} / 5`) : '—';
     renderScale('cJpSat', isFull ? (d.jp_sat || {}) : null, '#2F7BFF');
     renderBars('cJpFeel', LABELS.jp_feel, isFull ? (d.jp_feel || {}) : null, 0, false);
 
-    $('avgSathya').textContent = saA !== null ? `平均 ${saA.toFixed(2)} / 5` : '—';
+    $('avgSathya').textContent = saA !== null ? T(`平均 ${saA.toFixed(2)} / 5`, `Avg ${saA.toFixed(2)} / 5`) : '—';
     renderScale('cSathya', isFull ? (d.sathya || {}) : null, '#7C5CFF');
     renderBars('cAskSeniors', LABELS.ask_seniors, isFull ? (d.ask_seniors || {}) : null, n, true);
 
@@ -600,7 +783,7 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
     renderFreeText('listNextQ', 'cntNextQ', d.next_qs, !isFull);
 
     // Tab badges & Analysis tab (zero extra DB calls)
-    $('tbSum').textContent = `${n}件`;
+    $('tbSum').textContent = T(`${n}件`, `${n}`);
     renderAnalysis(d, isFull);
   }
 
@@ -628,28 +811,28 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
   }
 
   const Q_CATS = [
-    { key: 'life', label: '🏠 日本での生活・住まい・生活費', color: '#12B886',
+    { key: 'life', label: T('🏠 日本での生活・住まい・生活費', '🏠 Daily Life, Housing & Living Costs'), color: '#12B886',
       re: /\b(daily\s*life|living\s*cost|living|expenses?|accommodat\w*|housing|house|osaka)\b|生活|住まい|大阪/i },
-    { key: 'program', label: '📝 応募方法・条件・費用・スケジュール', color: '#FF4D6D',
+    { key: 'program', label: T('📝 応募方法・条件・費用・スケジュール', '📝 Application, Fees, Repayment & Schedule'), color: '#FF4D6D',
       re: /\b(apply|enroll|join|repay\w*|pay\s*back|free|fee|year\s*4|jlpt|n3|schedule|program|opportunity|how\s+does\s+it\s+work)\b|応募|費用|返済|スケジュール/i },
-    { key: 'career', label: '💼 面接・就職・インターン・給与', color: '#2F7BFF',
+    { key: 'career', label: T('💼 面接・就職・インターン・給与', '💼 Interviews, IT Career, Internships & Salary'), color: '#2F7BFF',
       re: /\b(interviews?|careers?|jobs?|interns?|internships?|salary|income|tax|shop|work\s+in\s+japan|it\s*career)\b|面接|就職|インターン|給与/i },
-    { key: 'tech', label: '🤖 AI・システム設計・技術', color: '#FF8E3C',
+    { key: 'tech', label: T('🤖 AI・システム設計・技術', '🤖 AI, App Design & Technical Topics'), color: '#FF8E3C',
       re: /\b(ai|app|design|queue|notifications?|real\s*time|code|tech|software)\b|AI|設計|技術/i },
-    { key: 'study', label: '📚 大学との両立・学習・モチベーション', color: '#7C5CFF',
+    { key: 'study', label: T('📚 大学との両立・学習・モチベーション', '📚 University Balance, Study & Motivation'), color: '#7C5CFF',
       re: /\b(university|study|give\s+up|dream|manage\s+time|busy|senior|sathya|japanese|language|motivat\w*)\b|両立|勉強|先輩|日本語/i }
   ];
 
   const T_CATS = [
-    { key: 'ws', label: '🛠️ ライブワークショップ・要件定義（5W1H / AEONA 4）', color: '#FF8E3C',
+    { key: 'ws', label: T('🛠️ ライブワークショップ・要件定義（5W1H / AEONA 4）', '🛠️ Live Workshop & Requirements (5W1H / AEONA 4)'), color: '#FF8E3C',
       re: /\b(workshop|client|5w1h|5h1w|ask\s+before|aeon\w*|queue|requirement|prototype|build\s+an\s+app)\b|ワークショップ|要件/i },
-    { key: 'career', label: '🌟 サティアさん（先輩）・日本キャリア＆応募意欲', color: '#12B886',
+    { key: 'career', label: T('🌟 サティアさん（先輩）・日本キャリア＆応募意欲', '🌟 Senior Story (TITH SATHYA), Japan Career & Program'), color: '#12B886',
       re: /\b(senior|sathya|sharing|pathway|intern\w*|apply|enroll|program|guide|worker\s+in\s+japan|work\s+in\s+japan|living\s+in\s+japan|opportunity|possible|opened\s+my\s+eyes)\b|先輩|サティア/i },
-    { key: 'jp', label: '🗣️ 日本語体験・学習への気づき', color: '#2F7BFF',
+    { key: 'jp', label: T('🗣️ 日本語体験・学習への気づき', '🗣️ Basic Japanese Experience & Learning'), color: '#2F7BFF',
       re: /\b(japanese|japenese|japan\s+languages?|speak\s+japanese|languages?|pronunciation|word)\b|日本語/i },
-    { key: 'ai', label: '🤖 AI時代・スライド・技術トレンド', color: '#FF4D6D',
+    { key: 'ai', label: T('🤖 AI時代・スライド・技術トレンド', '🤖 AI Era, Slides & Tech Trends'), color: '#FF4D6D',
       re: /\b(ai|2025|2026|slide|presentation|tech)\b/i },
-    { key: 'other', label: '✨ その他の前向きな感想', color: '#7C5CFF',
+    { key: 'other', label: T('✨ その他の前向きな感想', '✨ Other Positive Reflections'), color: '#7C5CFF',
       re: /.*/ }
   ];
 
@@ -694,19 +877,22 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
   function mountCategorizedSection(cfg) {
     const { filterEl, groupsEl, badgeEl, noiseBoxEl, noiseSumEl, noiseChipsEl, cats, res, locked } = cfg;
     if (locked) {
-      badgeEl.textContent = 'v2 RPC / CSVで表示';
+      badgeEl.textContent = T('v2 RPC / CSVで表示', 'v2 RPC / CSV');
       filterEl.innerHTML = '';
-      groupsEl.innerHTML = '<div class="empty" style="grid-column:1/-1">survey_summary_v2 または CSV 読込で有効コメントを自動分類します</div>';
+      groupsEl.innerHTML = `<div class="empty" style="grid-column:1/-1">${T('survey_summary_v2 または CSV 読込で有効コメントを自動分類します', 'Requires survey_summary_v2 or CSV import')}</div>`;
       noiseBoxEl.style.display = 'none';
       return;
     }
-    badgeEl.textContent = `有効 ${res.validCount}件 / 全${res.totalCount}件（ノイズ ${res.noise.length}件除外）`;
+    badgeEl.textContent = T(
+      `有効 ${res.validCount}件 / 全${res.totalCount}件（ノイズ ${res.noise.length}件除外）`,
+      `${res.validCount} valid / ${res.totalCount} total (${res.noise.length} noise filtered)`
+    );
     const activeCats = cats.filter(c => res.grouped[c.key].length > 0);
     let selected = 'all';
 
     const draw = () => {
       filterEl.innerHTML = [
-        `<button type="button" class="cf-btn ${selected === 'all' ? 'on' : ''}" data-cf="all">すべて <span class="cc">${res.validCount}</span></button>`,
+        `<button type="button" class="cf-btn ${selected === 'all' ? 'on' : ''}" data-cf="all">${T('すべて', 'All')} <span class="cc">${res.validCount}</span></button>`,
         ...activeCats.map(c => {
           const cnt = res.grouped[c.key].reduce((a, b) => a + b.count, 0);
           return `<button type="button" class="cf-btn ${selected === c.key ? 'on' : ''}" data-cf="${c.key}">${esc(c.label)} <span class="cc">${cnt}</span></button>`;
@@ -715,16 +901,16 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
 
       const showCats = selected === 'all' ? activeCats : activeCats.filter(c => c.key === selected);
       if (!showCats.length) {
-        groupsEl.innerHTML = '<div class="empty" style="grid-column:1/-1">有効な自由記述コメントはまだありません</div>';
+        groupsEl.innerHTML = `<div class="empty" style="grid-column:1/-1">${T('有効な自由記述コメントはまだありません', 'No valid free-text comments yet')}</div>`;
       } else {
         groupsEl.innerHTML = showCats.map(c => {
           const list = res.grouped[c.key];
           const tot = list.reduce((a, b) => a + b.count, 0);
           return `<div class="cg" style="--c:${c.color}">
-            <div class="cg-h"><b>${esc(c.label)}</b><span>${tot}件</span></div>
+            <div class="cg-h"><b>${esc(c.label)}</b><span>${T(tot + '件', String(tot))}</span></div>
             <div class="cg-list">
               ${list.map(it => `<div class="cg-item ${it.detailed ? 'hi' : ''}">
-                <span>${it.tag ? `<span class="cg-tag" style="margin-right:6px">${esc(it.tag)}</span>` : ''}${esc(it.text)}</span>
+                <span>${it.tag ? `<span class="cg-tag" style="margin-right:6px">${esc(it.tag)}</span>` : ''}${esc(it.text)}${jaHtml(it.text)}</span>
                 ${it.count > 1 ? `<span class="cg-cnt">×${it.count}</span>` : ''}
               </div>`).join('')}
             </div>
@@ -739,7 +925,10 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
 
     if (res.noise.length) {
       noiseBoxEl.style.display = 'block';
-      noiseSumEl.textContent = `除外された回答を確認（${res.noise.length}件：No / N/A / Nothing / 単語のみ等）`;
+      noiseSumEl.textContent = T(
+        `除外された回答を確認（${res.noise.length}件：No / N/A / Nothing / 単語のみ等）`,
+        `View filtered-out responses (${res.noise.length}: No / N/A / Nothing / 1-word)`
+      );
       noiseChipsEl.innerHTML = res.noise.map(x => `<span class="noise-chip">${esc(x)}</span>`).join('');
     } else {
       noiseBoxEl.style.display = 'none';
@@ -774,35 +963,53 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
     const insCards = [
       {
         c: '#FF4D6D', tag: 'Overall & Retention',
-        num: n ? `参加意欲 ${tPosPct}%` : '—',
-        title: uAvg !== null ? `総合満足度 ${uAvg.toFixed(2)}/5・次回参加「Not now」は ${tNo}名` : '回答待ち',
+        num: n ? T(`参加意欲 ${tPosPct}%`, `${tPosPct}% Interested`) : '—',
+        title: uAvg !== null
+          ? T(`総合満足度 ${uAvg.toFixed(2)}/5・次回参加「Not now」は ${tNo}名`, `Overall Usefulness ${uAvg.toFixed(2)}/5 · Only ${tNo} "Not now"`)
+          : T('回答待ち', 'Waiting for data'),
         body: n
-          ? `Q2 高評価（4–5）は ${uHi}%。Q8 Session 3 / 日本語体験は「Yes!」${tYes}名（${Math.round(tYes/n*100)}%）＋「内容・日程次第」${tMaybe}名（${Math.round(tMaybe/n*100)}%）で、${tPosPct}% が前向きです。`
-          : '回答が集まると自動でサマリーを生成します。'
+          ? T(
+              `Q2 高評価（4–5）は ${uHi}%。Q8 Session 3 / 日本語体験は「Yes!」${tYes}名（${Math.round(tYes/n*100)}%）＋「内容・日程次第」${tMaybe}名（${Math.round(tMaybe/n*100)}%）で、${tPosPct}% が前向きです。`,
+              `Q2 Top-2 Box (4–5): ${uHi}%. For Session 3 / Japanese Trial (Q8), ${tYes} (${Math.round(tYes/n*100)}%) answered "Yes!" and ${tMaybe} (${Math.round(tMaybe/n*100)}%) answered "Depends" (${tPosPct}% positive).`
+            )
+          : T('回答が集まると自動でサマリーを生成します。', 'Insights will appear once responses arrive.')
       },
       {
         c: '#2F7BFF', tag: 'Interest Shift',
         num: chTot ? `Higher ${Math.round(chHigh/chTot*100)}%` : '—',
-        title: iAvg !== null ? `日本就労への関心 ${iAvg.toFixed(2)}/5（高関心層 ${iHi}%）` : '回答待ち',
+        title: iAvg !== null
+          ? T(`日本就労への関心 ${iAvg.toFixed(2)}/5（高関心層 ${iHi}%）`, `Japan Career Interest ${iAvg.toFixed(2)}/5 (${iHi}% High)`)
+          : T('回答待ち', 'Waiting for data'),
         body: chTot
-          ? `Session 1 からの変化を回答した ${chTot}名中、${chHigh}名（${Math.round(chHigh/chTot*100)}%）が「関心が高まった（Higher ↗）」、${chSame}名が「変わらない」、関心低下（Lower）は ${chLow}名でした。`
-          : '前回比データが集まると自動で算出します。'
+          ? T(
+              `Session 1 からの変化を回答した ${chTot}名中、${chHigh}名（${Math.round(chHigh/chTot*100)}%）が「関心が高まった（Higher ↗）」、${chSame}名が「変わらない」、関心低下（Lower）は ${chLow}名でした。`,
+              `Among ${chTot} respondents comparing with Session 1, ${chHigh} (${Math.round(chHigh/chTot*100)}%) became MORE interested (Higher ↗), ${chSame} stayed the same, and ${chLow} dropped (Lower).`
+            )
+          : T('前回比データが集まると自動で算出します。', 'Will calculate once Session 1 comparison data arrives.')
       },
       {
         c: '#12B886', tag: 'Session 3 Priority',
-        num: topS3.length ? `1位 ${Math.round(topS3[0].c/(n||1)*100)}%` : '—',
-        title: topS3.length ? `次回最優先：${topS3[0].label}` : 'Session 3 希望（v2/CSV）',
+        num: topS3.length ? T(`1位 ${Math.round(topS3[0].c/(n||1)*100)}%`, `#1: ${Math.round(topS3[0].c/(n||1)*100)}%`) : '—',
+        title: topS3.length ? T(`次回最優先：${topS3[0].label}`, `Top Request: ${topS3[0].label}`) : 'Session 3 Priority',
         body: topS3.length
-          ? `Q9 TOP3：` + topS3.map((x, i) => `①②③`[i] + `${x.label}（${x.c}名 / ${Math.round(x.c/(n||1)*100)}%）`).join(' ／ ')
-          : 'v2 RPC または CSV 読込で Q9 の優先度を表示します。'
+          ? T(
+              `Q9 TOP3：` + topS3.map((x, i) => `①②③`[i] + `${x.label}（${x.c}名 / ${Math.round(x.c/(n||1)*100)}%）`).join(' ／ '),
+              `Q9 Top 3: ` + topS3.map((x, i) => `${i+1}. ${x.label} (${x.c} / ${Math.round(x.c/(n||1)*100)}%)`).join(' · ')
+            )
+          : T('v2 RPC または CSV 読込で Q9 の優先度を表示します。', 'Requires v2 RPC or CSV import.')
       },
       {
         c: '#7C5CFF', tag: 'Senior Q&A Needs',
-        num: topSen.length ? `TOP ${topSen[0].c}名` : '—',
-        title: topSen.length ? `先輩に聞きたいこと：学習法・IT実践・時間管理` : '先輩への質問ニーズ（v2/CSV）',
+        num: topSen.length ? T(`TOP ${topSen[0].c}名`, `Top: ${topSen[0].c}`) : '—',
+        title: topSen.length
+          ? T('先輩に聞きたいこと：学習法・IT実践・時間管理', 'Top Senior Q&A: Japanese Study, IT Lab & Time Mgmt')
+          : 'Senior Q&A Needs',
         body: topSen.length
-          ? `Q7b TOP3：` + topSen.map((x, i) => `①②③`[i] + `${x.label}（${x.c}名）`).join(' ／ ') + `。次回は具体的な勉強スケジュールとインターン実体験が刺さります。`
-          : 'v2 RPC または CSV 読込で Q7b のニーズを表示します。'
+          ? T(
+              `Q7b TOP3：` + topSen.map((x, i) => `①②③`[i] + `${x.label}（${x.c}名）`).join(' ／ ') + `。次回は具体的な勉強スケジュールとインターン実体験が刺さります。`,
+              `Q7b Top 3: ` + topSen.map((x, i) => `${i+1}. ${x.label} (${x.c})`).join(' · ') + `. Practical study routines & internship stories will resonate most.`
+            )
+          : T('v2 RPC または CSV 読込で Q7b のニーズを表示します。', 'Requires v2 RPC or CSV import.')
       }
     ];
     $('insGrid').innerHTML = insCards.map(x => `<div class="ins-card" style="--c:${x.c}">
@@ -820,11 +1027,14 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
 
     const actRows = [
       {
-        name: '🛠️ Live Workshop（AEONA Mall 4）',
+        name: T('🛠️ Live Workshop（AEONA Mall 4）', '🛠️ Live Workshop (AEONA Mall 4)'),
         avg: wsA, hi: pct45(d.ws_sat),
         q4: Number(d.liked?.exercise || 0),
         insight: wsImgTot
-          ? `日本のIT業務イメージ化：<b>${Math.round((wsClear + wsSome) / wsImgTot * 100)}%</b>（Clear ${Math.round(wsClear / wsImgTot * 100)}% + Somewhat ${Math.round(wsSome / wsImgTot * 100)}%）`
+          ? T(
+              `日本のIT業務イメージ化：<b>${Math.round((wsClear + wsSome) / wsImgTot * 100)}%</b>（Clear ${Math.round(wsClear / wsImgTot * 100)}% + Somewhat ${Math.round(wsSome / wsImgTot * 100)}%）`,
+              `Imagined Japanese IT work: <b>${Math.round((wsClear + wsSome) / wsImgTot * 100)}%</b> (Clear ${Math.round(wsClear / wsImgTot * 100)}% + Somewhat ${Math.round(wsSome / wsImgTot * 100)}%)`
+            )
           : '—'
       },
       {
@@ -832,15 +1042,21 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
         avg: jpA, hi: pct45(d.jp_sat),
         q4: Number(d.liked?.japan || 0),
         insight: jpFeelTot
-          ? `学習への前向き度：<b>${Math.round(jpPos / jpFeelTot * 100)}%</b>（Easier ${Math.round(Number(d.jp_feel?.easier || 0) / jpFeelTot * 100)}% / Want to try ${Math.round(Number(d.jp_feel?.try || 0) / jpFeelTot * 100)}%）`
+          ? T(
+              `学習への前向き度：<b>${Math.round(jpPos / jpFeelTot * 100)}%</b>（Easier ${Math.round(Number(d.jp_feel?.easier || 0) / jpFeelTot * 100)}% / Want to try ${Math.round(Number(d.jp_feel?.try || 0) / jpFeelTot * 100)}%）`,
+              `Positive toward learning JP: <b>${Math.round(jpPos / jpFeelTot * 100)}%</b> (Easier ${Math.round(Number(d.jp_feel?.easier || 0) / jpFeelTot * 100)}% / Want to try ${Math.round(Number(d.jp_feel?.try || 0) / jpFeelTot * 100)}%)`
+            )
           : '—'
       },
       {
-        name: '🎓 Hearing from TITH SATHYA（先輩）',
+        name: T('🎓 Hearing from TITH SATHYA（先輩）', '🎓 Hearing from TITH SATHYA (Senior)'),
         avg: saA, hi: pct45(d.sathya),
         q4: Number(d.liked?.security || 0),
         insight: topSen.length
-          ? `先輩への最多質問希望：「${esc(topSen[0].label)}」（${topSen[0].c}名）`
+          ? T(
+              `先輩への最多質問希望：「${esc(topSen[0].label)}」（${topSen[0].c}名）`,
+              `Top Q7b topic: "${esc(topSen[0].label)}" (${topSen[0].c})`
+            )
           : '—'
       }
     ];
@@ -848,7 +1064,7 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       <td>${r.name}</td>
       <td><span class="s-pill">${r.avg !== null ? r.avg.toFixed(2) + ' / 5' : '—'}</span></td>
       <td>${r.hi !== null ? r.hi + '%' : '—'}</td>
-      <td>${n ? `${r.q4}名 (${Math.round(r.q4 / n * 100)}%)` : '—'}</td>
+      <td>${n ? T(`${r.q4}名 (${Math.round(r.q4 / n * 100)}%)`, `${r.q4} (${Math.round(r.q4 / n * 100)}%)`) : '—'}</td>
       <td>${r.insight}</td>
     </tr>`).join('');
 
@@ -862,8 +1078,8 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       cats: Q_CATS, res: sRes, locked: !isFull
     });
     if (isFull && sRes.validCount === 0) {
-      $('sValidBadge').textContent = `選択回答あり / 自由記述 0件`;
-      $('sGroups').innerHTML = '<div class="empty" style="grid-column:1/-1">自由記述の追加質問はまだありません（上の Q7b 選択項目に回答が集まっています）</div>';
+      $('sValidBadge').textContent = T('選択回答あり / 自由記述 0件', 'Choices recorded / 0 free-text');
+      $('sGroups').innerHTML = `<div class="empty" style="grid-column:1/-1">${T('自由記述の追加質問はまだありません（上の Q7b 選択項目に回答が集まっています）', 'No additional free-text questions yet (responses are captured in the Q7b choices above).')}</div>`;
     }
 
     // 2. Other Questions for Session 3 (Q11 next_qs ONLY)
@@ -882,7 +1098,7 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       cats: T_CATS, res: tRes, locked: !isFull
     });
 
-    $('tbAna').textContent = isFull ? `有効声 ${sRes.validCount + qRes.validCount + tRes.validCount}件` : '分析';
+    $('tbAna').textContent = isFull ? T(`有効声 ${sRes.validCount + qRes.validCount + tRes.validCount}件`, `${sRes.validCount + qRes.validCount + tRes.validCount} voices`) : T('分析', 'Insights');
   }
 
   // Tab switching (100% client-side, zero extra Supabase requests)
@@ -954,9 +1170,9 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       renderAll(data || { n: 0 }, mode);
       setStatus(mode === 'v2' ? '' : 'v1', mode === 'v2' ? 'Live · Full (survey_summary_v2)' : 'Live · Basic (survey_summary)');
       const d = new Date();
-      $('lastUpdated').textContent = `最終更新: ${d.toLocaleTimeString('ja-JP')}`;
+      $('lastUpdated').textContent = T(`最終更新: ${d.toLocaleTimeString('ja-JP')}`, `Last updated: ${d.toLocaleTimeString('en-US')}`);
     } catch (err) {
-      setStatus('err', '接続エラー: ' + (err.message || err));
+      setStatus('err', T('接続エラー: ', 'Connection error: ') + (err.message || err));
     } finally {
       setTimeout(() => { $('btnRefresh').disabled = false; }, 1200);
     }
