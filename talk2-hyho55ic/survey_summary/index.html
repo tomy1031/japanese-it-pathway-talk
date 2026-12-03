@@ -102,6 +102,56 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
 .ft-item{background:#F7F9FD;border:1px solid #E6ECF5;border-radius:13px;padding:10px 13px;font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink)}
 .empty{font-size:13.5px;color:var(--muted);font-weight:600;padding:12px 0;text-align:center}
 
+/* Tabs */
+.tabs{display:flex;align-items:center;gap:8px;margin-bottom:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 8px 22px rgba(20,33,61,.05)}
+.tab-btn{flex:1;appearance:none;border:0;border-radius:12px;padding:11px 16px;background:transparent;color:var(--muted);font:800 14.5px var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .16s}
+.tab-btn:hover{color:var(--ink);background:#F5F8FD}
+.tab-btn.on{background:linear-gradient(120deg,var(--ink),#24355B);color:#fff;box-shadow:0 8px 20px rgba(20,33,61,.18)}
+.tab-btn .tbadge{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(20,33,61,.08);color:var(--muted)}
+.tab-btn.on .tbadge{background:rgba(255,255,255,.22);color:#fff}
+.panel{display:none}
+.panel.on{display:block}
+
+/* Analysis Tab */
+.ins-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:860px){.ins-grid{grid-template-columns:1fr}}
+.ins-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--coral));border-radius:18px;padding:16px 20px;box-shadow:0 8px 22px rgba(20,33,61,.05)}
+.ins-card .itop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ins-card .itag{font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--coral))}
+.ins-card .inum{font-size:13px;font-weight:900;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--coral)) 12%,#fff);color:var(--c,var(--coral))}
+.ins-card h3{margin:0 0 6px;font-size:16.5px;font-weight:900;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
+.ins-card p{margin:0;font-size:13.5px;line-height:1.58;color:#42506B;font-weight:600}
+
+/* Activity Scorecard Table */
+.score-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.score-tbl th{text-align:left;padding:10px 12px;font-size:12px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--line)}
+.score-tbl td{padding:12px 12px;border-bottom:1px solid #EEF2F8;font-weight:700;vertical-align:middle}
+.score-tbl tr:last-child td{border-bottom:0}
+.s-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:900;background:#F1F5FA;color:var(--ink)}
+
+/* Categorized Voices */
+.cat-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.cf-btn{appearance:none;border:1.5px solid #DCE3EE;background:#fff;color:#475569;border-radius:99px;padding:6px 12px;font:800 12.5px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .14s}
+.cf-btn:hover{border-color:var(--sky);color:var(--sky)}
+.cf-btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cf-btn .cc{font-size:11px;padding:1px 6px;border-radius:99px;background:rgba(20,33,61,.08)}
+.cf-btn.on .cc{background:rgba(255,255,255,.22)}
+.cat-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:860px){.cat-groups{grid-template-columns:1fr}}
+.cg{background:#F9FBFE;border:1.5px solid #E6ECF5;border-top:4px solid var(--c,var(--sky));border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.cg-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cg-h b{font-size:14.5px;font-weight:900;color:var(--ink)}
+.cg-h span{font-size:12px;font-weight:900;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--sky)) 14%,#fff);color:var(--c,var(--sky))}
+.cg-list{display:flex;flex-direction:column;gap:7px}
+.cg-item{background:#fff;border:1px solid #E8EDF6;border-radius:11px;padding:9px 12px;font-size:13px;line-height:1.5;font-weight:600;color:var(--ink);display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.cg-item.hi{border-color:color-mix(in srgb,var(--c,var(--coral)) 45%,#fff);background:color-mix(in srgb,var(--c,var(--coral)) 4%,#fff)}
+.cg-cnt{flex:none;font-size:11.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:#EEF2F8;color:#475569}
+.cg-tag{flex:none;font-size:11px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--coral);color:#fff}
+.noise-box{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:12.5px;color:var(--muted)}
+.noise-box summary{cursor:pointer;font-weight:800;user-select:none}
+.noise-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.noise-chip{background:#F1F5F9;border:1px solid #E2E8F0;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600;color:#64748B}
+
 /* Drop overlay */
 .drop-hint{display:none;position:fixed;inset:0;background:rgba(20,33,61,.55);backdrop-filter:blur(4px);z-index:50;place-items:center;color:#fff;font-size:24px;font-weight:900}
 .drop-hint.on{display:grid}
@@ -119,7 +169,8 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       <label class="ctrl" title="Session ID (?s=...)">
         <span>Session</span>
         <select id="sessPreset">
-          <option value="session2-v2">session2-v2 (本番)</option>
+          <option value="cadt2">cadt2 (本番)</option>
+          <option value="session2-v2">session2-v2</option>
           <option value="test">test (テスト)</option>
           <option value="__custom">その他…</option>
         </select>
@@ -155,6 +206,13 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
     右上の <b>「📄 CSV読込」</b> から Supabase の <code>survey_responses</code> CSV を読み込んでください（個人情報列は表示しません）。
   </div>
 
+  <div class="tabs" role="tablist" aria-label="View mode">
+    <button type="button" class="tab-btn on" data-tab="summary" role="tab" aria-selected="true">📊 集計サマリー <span class="tbadge" id="tbSum">—</span></button>
+    <button type="button" class="tab-btn" data-tab="analysis" role="tab" aria-selected="false">🔍 分析・インサイト ＆ 有効コメント分類 <span class="tbadge" id="tbAna">—</span></button>
+  </div>
+
+  <!-- TAB 1: SUMMARY -->
+  <div id="panelSummary" class="panel on">
   <!-- KPI HERO STRIP -->
   <section class="kpis">
     <div class="kpi" style="--c:var(--coral)">
@@ -260,6 +318,57 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       <div class="ft-list" id="listNextQ"></div>
     </div>
   </section>
+  </div><!-- /panelSummary -->
+
+  <!-- TAB 2: ANALYSIS & CATEGORIZED VOICES -->
+  <div id="panelAnalysis" class="panel">
+    <div class="sec" style="margin-top:4px">Executive Insights · 定量データからの自動分析</div>
+    <div class="ins-grid" id="insGrid"></div>
+
+    <div class="sec c2">Activity Impact · 新企画3本柱の効果比較</div>
+    <div class="card" style="overflow-x:auto">
+      <table class="score-tbl" id="actTbl">
+        <thead>
+          <tr>
+            <th>企画 / Activity</th>
+            <th>平均評価</th>
+            <th>高評価率 (4–5)</th>
+            <th>Q4 印象に残った率</th>
+            <th>行動・意識変容インサイト</th>
+          </tr>
+        </thead>
+        <tbody id="actTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="sec c3">Valid Questions · サティアさん（先輩）＆ 次回への質問（有効抽出・自動分類）</div>
+    <div class="card">
+      <div class="ch">
+        <h2>🎓 有効な質問・知りたいトピック一覧（ノイズ除外済）</h2>
+        <span class="avg" id="qValidBadge">—</span>
+      </div>
+      <div class="cat-filters" id="qFilters"></div>
+      <div class="cat-groups" id="qGroups"></div>
+      <details class="noise-box" id="qNoiseBox">
+        <summary id="qNoiseSum">除外された回答を確認</summary>
+        <div class="noise-chips" id="qNoiseChips"></div>
+      </details>
+    </div>
+
+    <div class="sec">Valid Takeaways · 参加者の感想・印象に残ったこと（有効抽出・自動分類）</div>
+    <div class="card">
+      <div class="ch">
+        <h2>💡 有効な感想・気づき一覧（ノイズ除外済）</h2>
+        <span class="avg" id="tValidBadge">—</span>
+      </div>
+      <div class="cat-filters" id="tFilters"></div>
+      <div class="cat-groups" id="tGroups"></div>
+      <details class="noise-box" id="tNoiseBox">
+        <summary id="tNoiseSum">除外された回答を確認</summary>
+        <div class="noise-chips" id="tNoiseChips"></div>
+      </details>
+    </div>
+  </div><!-- /panelAnalysis -->
 </div>
 
 <script>
@@ -326,8 +435,8 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
 
   // Session state
   const qs = new URLSearchParams(location.search).get('s') || '';
-  let currentSession = /^[A-Za-z0-9_-]{1,40}$/.test(qs) ? qs : 'session2-v2';
-  if (currentSession === 'session2-v2' || currentSession === 'test') {
+  let currentSession = /^[A-Za-z0-9_-]{1,40}$/.test(qs) ? qs : 'cadt2';
+  if (currentSession === 'cadt2' || currentSession === 'session2-v2' || currentSession === 'test') {
     $('sessPreset').value = currentSession;
   } else {
     $('sessPreset').value = '__custom';
@@ -447,7 +556,8 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
 
     // Part A
     renderBars('cYear', LABELS.year, d.year || {}, n, false);
-    renderBars('cMajor', LABELS.major, isFull ? (d.major || {}) : null, 0, false);
+    const cleanMajor = d.major ? Object.fromEntries(Object.entries(d.major).filter(([k]) => k && k.trim() !== '-')) : null;
+    renderBars('cMajor', LABELS.major, isFull ? (cleanMajor || {}) : null, 0, false);
     renderScale('cUseful', d.useful || {}, '#FF4D6D');
     renderScale('cInterest', d.interest || {}, '#2F7BFF');
     renderBars('cChange', LABELS.change, d.change || {}, chTot || n, false);
@@ -476,7 +586,298 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       ...(d.next_qs || [])
     ];
     renderFreeText('listNextQ', 'cntNextQ', mergedNext, !isFull);
+
+    // Tab badges & Analysis tab (zero extra DB calls)
+    $('tbSum').textContent = `${n}件`;
+    renderAnalysis(d, isFull);
   }
+
+  /* ---------- Analysis Tab & Valid-Only Categorization ---------- */
+  function pct45(map) {
+    if (!map) return null;
+    let hi = 0, tot = 0;
+    for (let i = 1; i <= 5; i++) {
+      const c = Number(map[String(i)] || 0);
+      tot += c;
+      if (i >= 4) hi += c;
+    }
+    return tot ? Math.round((hi / tot) * 100) : null;
+  }
+
+  const NOISE_RE = /^(no|nah|nope|none|nothing|n\/?a|nil|null|-+|\.+|no\s+questions?|i\s+don['’]?t\s+have(\s+(one|any|anything|questions?))?|i\s+do\s+not(\s+(have(\s+(one|any))?)?)?|not\s+(really|yet)(\s+\w+){0,4}|nothing\s+(yet|for\s+now|else)|no\s+comments?|ok|okay|good|nice|interesting|konnichiwa|hello|hi|thanks?|thank\s+you)$/i;
+
+  function isNoiseText(raw, strictShort) {
+    const s = String(raw || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+    if (!s || s.length <= 1) return true;
+    const stripped = s.replace(/[.!?。！？\s]+$/g, '').trim();
+    if (NOISE_RE.test(stripped)) return true;
+    if (strictShort && /^(ai|workshop|live\s+workshop)$/i.test(stripped)) return true;
+    return false;
+  }
+
+  const Q_CATS = [
+    { key: 'life', label: '🏠 日本での生活・住まい・生活費', color: '#12B886',
+      re: /\b(daily\s*life|living\s*cost|living|expenses?|accommodat\w*|housing|house|osaka)\b|生活|住まい|大阪/i },
+    { key: 'program', label: '📝 応募方法・条件・費用・スケジュール', color: '#FF4D6D',
+      re: /\b(apply|enroll|join|repay\w*|pay\s*back|free|fee|year\s*4|jlpt|n3|schedule|program|opportunity|how\s+does\s+it\s+work)\b|応募|費用|返済|スケジュール/i },
+    { key: 'career', label: '💼 面接・就職・インターン・給与', color: '#2F7BFF',
+      re: /\b(interviews?|careers?|jobs?|interns?|internships?|salary|income|tax|shop|work\s+in\s+japan|it\s*career)\b|面接|就職|インターン|給与/i },
+    { key: 'tech', label: '🤖 AI・システム設計・技術', color: '#FF8E3C',
+      re: /\b(ai|app|design|queue|notifications?|real\s*time|code|tech|software)\b|AI|設計|技術/i },
+    { key: 'study', label: '📚 大学との両立・学習・モチベーション', color: '#7C5CFF',
+      re: /\b(university|study|give\s+up|dream|manage\s+time|busy|senior|sathya|japanese|language|motivat\w*)\b|両立|勉強|先輩|日本語/i }
+  ];
+
+  const T_CATS = [
+    { key: 'ws', label: '🛠️ ライブワークショップ・要件定義（5W1H / AEONA 4）', color: '#FF8E3C',
+      re: /\b(workshop|client|5w1h|5h1w|ask\s+before|aeon\w*|queue|requirement|prototype|build\s+an\s+app)\b|ワークショップ|要件/i },
+    { key: 'career', label: '🌟 サティアさん（先輩）・日本キャリア＆応募意欲', color: '#12B886',
+      re: /\b(senior|sathya|sharing|pathway|intern\w*|apply|enroll|program|guide|worker\s+in\s+japan|work\s+in\s+japan|living\s+in\s+japan|opportunity|possible|opened\s+my\s+eyes)\b|先輩|サティア/i },
+    { key: 'jp', label: '🗣️ 日本語体験・学習への気づき', color: '#2F7BFF',
+      re: /\b(japanese|japenese|japan\s+languages?|speak\s+japanese|languages?|pronunciation|word)\b|日本語/i },
+    { key: 'ai', label: '🤖 AI時代・スライド・技術トレンド', color: '#FF4D6D',
+      re: /\b(ai|2025|2026|slide|presentation|tech)\b/i },
+    { key: 'other', label: '✨ その他の前向きな感想', color: '#7C5CFF',
+      re: /.*/ }
+  ];
+
+  function categorizeVoices(items, cats, strictShort) {
+    const valid = [];
+    const noise = [];
+    items.forEach(item => {
+      const text = typeof item === 'string' ? item : item.text;
+      const tag = typeof item === 'string' ? '' : (item.tag || '');
+      const clean = String(text || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
+      if (isNoiseText(clean, strictShort)) {
+        if (clean) noise.push(clean);
+        return;
+      }
+      let matched = cats[cats.length - 1].key;
+      for (const c of cats) {
+        if (c.re.test(clean)) { matched = c.key; break; }
+      }
+      valid.push({ text: clean, tag, cat: matched });
+    });
+
+    // Group by category and deduplicate identical/near-identical short entries with count
+    const grouped = {};
+    cats.forEach(c => { grouped[c.key] = []; });
+    valid.forEach(v => {
+      const norm = v.text.toLowerCase().replace(/[.!?。！？\s]+$/g, '');
+      const arr = grouped[v.cat];
+      const existing = arr.find(x => x.norm === norm && x.tag === v.tag);
+      if (existing) {
+        existing.count++;
+      } else {
+        arr.push({ text: v.text, norm, tag: v.tag, count: 1, detailed: v.text.length >= 42 || !!v.tag });
+      }
+    });
+    // Sort detailed / higher-count items first inside each category
+    Object.values(grouped).forEach(arr => {
+      arr.sort((a, b) => Number(b.detailed) - Number(a.detailed) || b.count - a.count || b.text.length - a.text.length);
+    });
+    return { validCount: valid.length, totalCount: items.length, noise, grouped };
+  }
+
+  function mountCategorizedSection(cfg) {
+    const { filterEl, groupsEl, badgeEl, noiseBoxEl, noiseSumEl, noiseChipsEl, cats, res, locked } = cfg;
+    if (locked) {
+      badgeEl.textContent = 'v2 RPC / CSVで表示';
+      filterEl.innerHTML = '';
+      groupsEl.innerHTML = '<div class="empty" style="grid-column:1/-1">survey_summary_v2 または CSV 読込で有効コメントを自動分類します</div>';
+      noiseBoxEl.style.display = 'none';
+      return;
+    }
+    badgeEl.textContent = `有効 ${res.validCount}件 / 全${res.totalCount}件（ノイズ ${res.noise.length}件除外）`;
+    const activeCats = cats.filter(c => res.grouped[c.key].length > 0);
+    let selected = 'all';
+
+    const draw = () => {
+      filterEl.innerHTML = [
+        `<button type="button" class="cf-btn ${selected === 'all' ? 'on' : ''}" data-cf="all">すべて <span class="cc">${res.validCount}</span></button>`,
+        ...activeCats.map(c => {
+          const cnt = res.grouped[c.key].reduce((a, b) => a + b.count, 0);
+          return `<button type="button" class="cf-btn ${selected === c.key ? 'on' : ''}" data-cf="${c.key}">${esc(c.label)} <span class="cc">${cnt}</span></button>`;
+        })
+      ].join('');
+
+      const showCats = selected === 'all' ? activeCats : activeCats.filter(c => c.key === selected);
+      if (!showCats.length) {
+        groupsEl.innerHTML = '<div class="empty" style="grid-column:1/-1">有効な自由記述コメントはまだありません</div>';
+      } else {
+        groupsEl.innerHTML = showCats.map(c => {
+          const list = res.grouped[c.key];
+          const tot = list.reduce((a, b) => a + b.count, 0);
+          return `<div class="cg" style="--c:${c.color}">
+            <div class="cg-h"><b>${esc(c.label)}</b><span>${tot}件</span></div>
+            <div class="cg-list">
+              ${list.map(it => `<div class="cg-item ${it.detailed ? 'hi' : ''}">
+                <span>${it.tag ? `<span class="cg-tag" style="margin-right:6px">${esc(it.tag)}</span>` : ''}${esc(it.text)}</span>
+                ${it.count > 1 ? `<span class="cg-cnt">×${it.count}</span>` : ''}
+              </div>`).join('')}
+            </div>
+          </div>`;
+        }).join('');
+      }
+      filterEl.querySelectorAll('button[data-cf]').forEach(b => {
+        b.addEventListener('click', () => { selected = b.dataset.cf; draw(); });
+      });
+    };
+    draw();
+
+    if (res.noise.length) {
+      noiseBoxEl.style.display = 'block';
+      noiseSumEl.textContent = `除外された回答を確認（${res.noise.length}件：No / N/A / Nothing / 単語のみ等）`;
+      noiseChipsEl.innerHTML = res.noise.map(x => `<span class="noise-chip">${esc(x)}</span>`).join('');
+    } else {
+      noiseBoxEl.style.display = 'none';
+    }
+  }
+
+  function renderAnalysis(d, isFull) {
+    const n = Number(d.n || 0);
+    const uAvg = calcAvg(d.useful), uHi = pct45(d.useful);
+    const iAvg = calcAvg(d.interest), iHi = pct45(d.interest);
+    const chHigh = Number(d.change?.higher || 0);
+    const chSame = Number(d.change?.same || 0);
+    const chLow = Number(d.change?.lower || 0);
+    const chTot = chHigh + chSame + chLow;
+    const tYes = Number(d.trial?.yes || 0);
+    const tMaybe = Number(d.trial?.maybe || 0);
+    const tNo = Number(d.trial?.no || 0);
+    const tPosPct = n ? Math.round(((tYes + tMaybe) / n) * 100) : 0;
+
+    // Top Session 3 & Senior Q&A rankings
+    const rankTop = (spec, map, k) => {
+      if (!map) return [];
+      return spec
+        .map(([key, label]) => ({ key, label, c: Number(map[key] || 0) }))
+        .filter(x => x.c > 0)
+        .sort((a, b) => b.c - a.c)
+        .slice(0, k);
+    };
+    const topS3 = rankTop(LABELS.s3_want, d.s3_want, 3);
+    const topSen = rankTop(LABELS.ask_seniors, d.ask_seniors, 3);
+
+    const insCards = [
+      {
+        c: '#FF4D6D', tag: 'Overall & Retention',
+        num: n ? `参加意欲 ${tPosPct}%` : '—',
+        title: uAvg !== null ? `総合満足度 ${uAvg.toFixed(2)}/5・次回参加「Not now」は ${tNo}名` : '回答待ち',
+        body: n
+          ? `Q2 高評価（4–5）は ${uHi}%。Q8 Session 3 / 日本語体験は「Yes!」${tYes}名（${Math.round(tYes/n*100)}%）＋「内容・日程次第」${tMaybe}名（${Math.round(tMaybe/n*100)}%）で、${tPosPct}% が前向きです。`
+          : '回答が集まると自動でサマリーを生成します。'
+      },
+      {
+        c: '#2F7BFF', tag: 'Interest Shift',
+        num: chTot ? `Higher ${Math.round(chHigh/chTot*100)}%` : '—',
+        title: iAvg !== null ? `日本就労への関心 ${iAvg.toFixed(2)}/5（高関心層 ${iHi}%）` : '回答待ち',
+        body: chTot
+          ? `Session 1 からの変化を回答した ${chTot}名中、${chHigh}名（${Math.round(chHigh/chTot*100)}%）が「関心が高まった（Higher ↗）」、${chSame}名が「変わらない」、関心低下（Lower）は ${chLow}名でした。`
+          : '前回比データが集まると自動で算出します。'
+      },
+      {
+        c: '#12B886', tag: 'Session 3 Priority',
+        num: topS3.length ? `1位 ${Math.round(topS3[0].c/(n||1)*100)}%` : '—',
+        title: topS3.length ? `次回最優先：${topS3[0].label}` : 'Session 3 希望（v2/CSV）',
+        body: topS3.length
+          ? `Q9 TOP3：` + topS3.map((x, i) => `①②③`[i] + `${x.label}（${x.c}名 / ${Math.round(x.c/(n||1)*100)}%）`).join(' ／ ')
+          : 'v2 RPC または CSV 読込で Q9 の優先度を表示します。'
+      },
+      {
+        c: '#7C5CFF', tag: 'Senior Q&A Needs',
+        num: topSen.length ? `TOP ${topSen[0].c}名` : '—',
+        title: topSen.length ? `先輩に聞きたいこと：学習法・IT実践・時間管理` : '先輩への質問ニーズ（v2/CSV）',
+        body: topSen.length
+          ? `Q7b TOP3：` + topSen.map((x, i) => `①②③`[i] + `${x.label}（${x.c}名）`).join(' ／ ') + `。次回は具体的な勉強スケジュールとインターン実体験が刺さります。`
+          : 'v2 RPC または CSV 読込で Q7b のニーズを表示します。'
+      }
+    ];
+    $('insGrid').innerHTML = insCards.map(x => `<div class="ins-card" style="--c:${x.c}">
+      <div class="itop"><span class="itag">${esc(x.tag)}</span><span class="inum">${esc(x.num)}</span></div>
+      <h3>${esc(x.title)}</h3>
+      <p>${esc(x.body)}</p>
+    </div>`).join('');
+
+    // Activity Impact Scorecard
+    const wsA = calcAvg(d.ws_sat), jpA = calcAvg(d.jp_sat), saA = calcAvg(d.sathya);
+    const wsClear = Number(d.ws_img?.clear || 0), wsSome = Number(d.ws_img?.somewhat || 0);
+    const wsImgTot = d.ws_img ? Object.values(d.ws_img).reduce((a, b) => a + Number(b || 0), 0) : 0;
+    const jpPos = Number(d.jp_feel?.easier || 0) + Number(d.jp_feel?.try || 0) + Number(d.jp_feel?.confident || 0);
+    const jpFeelTot = d.jp_feel ? Object.values(d.jp_feel).reduce((a, b) => a + Number(b || 0), 0) : 0;
+
+    const actRows = [
+      {
+        name: '🛠️ Live Workshop（AEONA Mall 4）',
+        avg: wsA, hi: pct45(d.ws_sat),
+        q4: Number(d.liked?.exercise || 0),
+        insight: wsImgTot
+          ? `日本のIT業務イメージ化：<b>${Math.round((wsClear + wsSome) / wsImgTot * 100)}%</b>（Clear ${Math.round(wsClear / wsImgTot * 100)}% + Somewhat ${Math.round(wsSome / wsImgTot * 100)}%）`
+          : '—'
+      },
+      {
+        name: '🗣️ Try Basic Japanese!',
+        avg: jpA, hi: pct45(d.jp_sat),
+        q4: Number(d.liked?.japan || 0),
+        insight: jpFeelTot
+          ? `学習への前向き度：<b>${Math.round(jpPos / jpFeelTot * 100)}%</b>（Easier ${Math.round(Number(d.jp_feel?.easier || 0) / jpFeelTot * 100)}% / Want to try ${Math.round(Number(d.jp_feel?.try || 0) / jpFeelTot * 100)}%）`
+          : '—'
+      },
+      {
+        name: '🎓 Hearing from TITH SATHYA（先輩）',
+        avg: saA, hi: pct45(d.sathya),
+        q4: Number(d.liked?.security || 0),
+        insight: topSen.length
+          ? `先輩への最多質問希望：「${esc(topSen[0].label)}」（${topSen[0].c}名）`
+          : '—'
+      }
+    ];
+    $('actTbody').innerHTML = actRows.map(r => `<tr>
+      <td>${r.name}</td>
+      <td><span class="s-pill">${r.avg !== null ? r.avg.toFixed(2) + ' / 5' : '—'}</span></td>
+      <td>${r.hi !== null ? r.hi + '%' : '—'}</td>
+      <td>${n ? `${r.q4}名 (${Math.round(r.q4 / n * 100)}%)` : '—'}</td>
+      <td>${r.insight}</td>
+    </tr>`).join('');
+
+    // Categorize Questions (senior_others + next_qs) and Takeaways (takeaways)
+    const rawQs = [
+      ...(d.senior_others || []).map(t => ({ text: t, tag: '先輩へ' })),
+      ...(d.next_qs || []).map(t => ({ text: t, tag: '' }))
+    ];
+    const qRes = categorizeVoices(rawQs, Q_CATS, false);
+    const tRes = categorizeVoices(d.takeaways || [], T_CATS, true);
+
+    $('tbAna').textContent = isFull ? `有効声 ${qRes.validCount + tRes.validCount}件` : '分析';
+
+    mountCategorizedSection({
+      filterEl: $('qFilters'), groupsEl: $('qGroups'), badgeEl: $('qValidBadge'),
+      noiseBoxEl: $('qNoiseBox'), noiseSumEl: $('qNoiseSum'), noiseChipsEl: $('qNoiseChips'),
+      cats: Q_CATS, res: qRes, locked: !isFull
+    });
+    mountCategorizedSection({
+      filterEl: $('tFilters'), groupsEl: $('tGroups'), badgeEl: $('tValidBadge'),
+      noiseBoxEl: $('tNoiseBox'), noiseSumEl: $('tNoiseSum'), noiseChipsEl: $('tNoiseChips'),
+      cats: T_CATS, res: tRes, locked: !isFull
+    });
+  }
+
+  // Tab switching (100% client-side, zero extra Supabase requests)
+  function setTab(name) {
+    const isAna = name === 'analysis';
+    $('panelSummary').classList.toggle('on', !isAna);
+    $('panelAnalysis').classList.toggle('on', isAna);
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      const on = b.dataset.tab === (isAna ? 'analysis' : 'summary');
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if (history.replaceState) {
+      history.replaceState(null, '', location.pathname + location.search + (isAna ? '#analysis' : '#summary'));
+    }
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  if (location.hash === '#analysis') setTab('analysis');
 
   function setStatus(cls, text) {
     const p = $('modePill');
