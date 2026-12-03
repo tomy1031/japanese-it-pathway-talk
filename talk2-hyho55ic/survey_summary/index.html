@@ -314,7 +314,7 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       <div class="ft-list" id="listTake"></div>
     </div>
     <div class="card" id="cardNextQ">
-      <div class="ch"><h2>11. 次回聞きたいこと・先輩への質問（自由記述）</h2><span class="avg" id="cntNextQ">0件</span></div>
+      <div class="ch"><h2>11. 次回（Session 3）で聞きたいこと・その他の質問（自由記述）</h2><span class="avg" id="cntNextQ">0件</span></div>
       <div class="ft-list" id="listNextQ"></div>
     </div>
   </section>
@@ -341,10 +341,26 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       </table>
     </div>
 
-    <div class="sec c3">Valid Questions · サティアさん（先輩）＆ 次回への質問（有効抽出・自動分類）</div>
+    <div class="sec" style="color:var(--violet)">Questions for TITH SATHYA &amp; Seniors · サティアさん（CADT先輩）への質問</div>
     <div class="card">
       <div class="ch">
-        <h2>🎓 有効な質問・知りたいトピック一覧（ノイズ除外済）</h2>
+        <h2>🎓 サティアさん（CADT先輩）に聞いてみたいこと（Q7b ランキング ＆ 自由記述）</h2>
+        <span class="avg" id="sValidBadge">—</span>
+      </div>
+      <div class="bars" id="anaAskSeniors" style="margin-bottom:16px"></div>
+      <div class="subh">先輩への自由記述の追加質問（ノイズ除外・自動分類）</div>
+      <div class="cat-filters" id="sFilters"></div>
+      <div class="cat-groups" id="sGroups"></div>
+      <details class="noise-box" id="sNoiseBox">
+        <summary id="sNoiseSum">除外された回答を確認</summary>
+        <div class="noise-chips" id="sNoiseChips"></div>
+      </details>
+    </div>
+
+    <div class="sec c3">Other Questions · 次回（Session 3）で聞きたいこと・その他の質問（Q11）</div>
+    <div class="card">
+      <div class="ch">
+        <h2>❓ その他の質問・次回知りたいトピック一覧（ノイズ除外済）</h2>
         <span class="avg" id="qValidBadge">—</span>
       </div>
       <div class="cat-filters" id="qFilters"></div>
@@ -581,11 +597,7 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
     renderBars('cS3', LABELS.s3_want, isFull ? (d.s3_want || {}) : null, n, true);
 
     renderFreeText('listTake', 'cntTake', d.takeaways, !isFull);
-    const mergedNext = [
-      ...(d.senior_others || []).map(x => `[先輩へ] ${x}`),
-      ...(d.next_qs || [])
-    ];
-    renderFreeText('listNextQ', 'cntNextQ', mergedNext, !isFull);
+    renderFreeText('listNextQ', 'cntNextQ', d.next_qs, !isFull);
 
     // Tab badges & Analysis tab (zero extra DB calls)
     $('tbSum').textContent = `${n}件`;
@@ -840,26 +852,37 @@ html,body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);
       <td>${r.insight}</td>
     </tr>`).join('');
 
-    // Categorize Questions (senior_others + next_qs) and Takeaways (takeaways)
-    const rawQs = [
-      ...(d.senior_others || []).map(t => ({ text: t, tag: '先輩へ' })),
-      ...(d.next_qs || []).map(t => ({ text: t, tag: '' }))
-    ];
-    const qRes = categorizeVoices(rawQs, Q_CATS, false);
-    const tRes = categorizeVoices(d.takeaways || [], T_CATS, true);
+    // 1. Questions for TITH SATHYA & CADT Seniors (Q7b ranked bars + senior_others free-text)
+    const sortedSenSpec = LABELS.ask_seniors.slice().sort((a, b) => Number(d.ask_seniors?.[b[0]] || 0) - Number(d.ask_seniors?.[a[0]] || 0));
+    renderBars('anaAskSeniors', sortedSenSpec, isFull ? (d.ask_seniors || {}) : null, n, true);
+    const sRes = categorizeVoices(d.senior_others || [], Q_CATS, false);
+    mountCategorizedSection({
+      filterEl: $('sFilters'), groupsEl: $('sGroups'), badgeEl: $('sValidBadge'),
+      noiseBoxEl: $('sNoiseBox'), noiseSumEl: $('sNoiseSum'), noiseChipsEl: $('sNoiseChips'),
+      cats: Q_CATS, res: sRes, locked: !isFull
+    });
+    if (isFull && sRes.validCount === 0) {
+      $('sValidBadge').textContent = `選択回答あり / 自由記述 0件`;
+      $('sGroups').innerHTML = '<div class="empty" style="grid-column:1/-1">自由記述の追加質問はまだありません（上の Q7b 選択項目に回答が集まっています）</div>';
+    }
 
-    $('tbAna').textContent = isFull ? `有効声 ${qRes.validCount + tRes.validCount}件` : '分析';
-
+    // 2. Other Questions for Session 3 (Q11 next_qs ONLY)
+    const qRes = categorizeVoices(d.next_qs || [], Q_CATS, false);
     mountCategorizedSection({
       filterEl: $('qFilters'), groupsEl: $('qGroups'), badgeEl: $('qValidBadge'),
       noiseBoxEl: $('qNoiseBox'), noiseSumEl: $('qNoiseSum'), noiseChipsEl: $('qNoiseChips'),
       cats: Q_CATS, res: qRes, locked: !isFull
     });
+
+    // 3. Takeaways (Q10 takeaways)
+    const tRes = categorizeVoices(d.takeaways || [], T_CATS, true);
     mountCategorizedSection({
       filterEl: $('tFilters'), groupsEl: $('tGroups'), badgeEl: $('tValidBadge'),
       noiseBoxEl: $('tNoiseBox'), noiseSumEl: $('tNoiseSum'), noiseChipsEl: $('tNoiseChips'),
       cats: T_CATS, res: tRes, locked: !isFull
     });
+
+    $('tbAna').textContent = isFull ? `有効声 ${sRes.validCount + qRes.validCount + tRes.validCount}件` : '分析';
   }
 
   // Tab switching (100% client-side, zero extra Supabase requests)
